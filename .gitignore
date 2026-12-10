@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Virtual environments and containers
+.venv/
+venv/
+*.ext3
+*.sif
+
+# Model weights and checkpoints
+checkpoints/
+*.safetensors
+*.pt
+*.pth
+*.bin
+
+# Datasets and caches
+data/train/
+data/eval/
+cache/
+
+# Runtime outputs
+logs/
+results/
+figures/
+wandb/
+slurm-*.out
+
+# Credentials
+.env
+.env.*
+*.token
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
