@@ -6,7 +6,7 @@ A factorial study of draft distillation and execution efficiency.
 
 - Platform: NYU HPC
 - GPU: NVIDIA A100-SXM4-40GB
-- Target: LLaMA-3-8B
+- Target: LLaMA-3.1-8B
 - Draft: LLaMA-3.2-1B
 - Precision: BF16
 - Inference batch size: 1
