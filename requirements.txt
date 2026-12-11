@@ -1,0 +1,27 @@
+--extra-index-url https://download.pytorch.org/whl/cu126
+
+# Deep learning
+torch==2.7.1+cu126
+triton==3.3.1
+
+# Language models and distillation
+transformers==4.51.3
+accelerate==1.6.0
+peft==0.15.2
+huggingface-hub==0.30.2
+safetensors==0.5.3
+
+# Data processing
+numpy==1.26.4
+pyarrow==19.0.1
+datasets==3.5.0
+pandas==2.2.3
+
+# Statistical analysis and visualization
+scipy==1.15.2
+matplotlib==3.10.1
+
+# Development and configuration
+pytest==8.3.5
+pyyaml==6.0.4
+tqdm==4.70.1

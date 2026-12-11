@@ -1,0 +1,41 @@
+platform:
+  institution: NYU
+  cluster: slurm-cloud
+  scheduler: slurm
+  account: csci_ga_3033-2026fa
+  partition: c12m85-a100-1
+
+hardware:
+  gpu: NVIDIA A100-SXM4-40GB
+  gpu_count: 1
+  gpu_memory_gib: 39.52
+  compute_capability: "8.0"
+  bf16_supported: true
+
+container:
+  runtime: apptainer
+  runtime_version: "1.5.5"
+  image: cuda12.6.3-cudnn9.5.1-ubuntu22.04.5.sif
+  overlay: speculative.ext3
+  environment: speculative
+
+software:
+  python: "3.11.18"
+  pytorch: "2.7.1+cu126"
+  cuda_runtime: "12.6"
+  triton: "3.3.1"
+  transformers: "4.51.3"
+  accelerate: "1.6.0"
+  peft: "0.15.2"
+  numpy: "1.26.4"
+  pyarrow: "19.0.1"
+  datasets: "3.5.0"
+
+research:
+  gpu_hour_budget: 200
+  inference_batch_size: 1
+  precision: bfloat16
+  target_model: meta-llama/Meta-Llama-3-8B
+  draft_model: meta-llama/Llama-3.2-1B
+  primary_gamma: 4
+  gamma_sweep: [1, 2, 4, 6, 8]
