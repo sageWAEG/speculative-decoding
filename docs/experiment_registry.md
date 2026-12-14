@@ -1,0 +1,306 @@
+# Experiment Registry
+
+## 1. Research objective
+
+Investigate how draft-model knowledge distillation and
+profiling-guided execution optimization, individually and
+jointly, affect end-to-end speculative decoding latency
+at batch size 1.
+
+## 2. Research questions
+
+- RQ1: Where are the primary speculative decoding
+  latency bottlenecks, and how do they change with
+  speculation length?
+- RQ2: How does draft-model distillation affect
+  acceptance behavior and end-to-end inference latency?
+- RQ3: Can profiling-guided execution optimization
+  reduce component-level and end-to-end latency?
+- RQ4: How do distillation and execution optimization
+  interact when combined?
+
+## 3. Experimental conventions
+
+- Primary decoding mode: greedy.
+- Secondary decoding mode: stochastic.
+- Primary speculation length: gamma = 4.
+- Planned gamma sweep: 1, 2, 4, 6, 8.
+- Inference batch size: 1.
+- Target: LLaMA 3.1 8B.
+- Original draft: LLaMA 3.2 1B.
+- Precision: BF16.
+- Primary hardware: single NVIDIA A100-SXM4-40GB.
+- Primary metric: synchronized wall-clock milliseconds
+  per generated token.
+- Model loading, tokenization, input transfer, warm-up,
+  and result serialization are excluded from measured
+  generation latency.
+- Prefill is included.
+- CUDA event elapsed time is not equivalent to the sum
+  of individual GPU kernel execution times.
+
+## 4. Completed experiments
+
+### E01-E03: Initial setup diagnostics
+
+Artifacts:
+
+- results/setup/initial_smoke_test.json
+- results/setup/smoke_test_20261213_210138_614189.json
+
+Runner for integrated smoke test:
+
+- scripts/smoke_test_models.py
+
+Results:
+
+| Experiment | AR ms/token | SD ms/token | Speedup |
+|---|---:|---:|---:|
+| Initial smoke test | 34.1853 | 30.3034 | 1.1281x |
+| Integrated smoke test | 34.9682 | 32.0733 | 1.0903x |
+
+Both experiments verified greedy output equivalence.
+
+Classification: setup diagnostics.
+
+Limitations:
+
+- Single prompt.
+- One measured trial per method in each experiment.
+- No acceptance statistics.
+- No component-level profiling.
+- Initial interactive runner was not saved independently.
+
+These measurements are not dataset-level benchmark results.
+
+### E04a: Target-only AR baseline validation
+
+Artifact:
+
+- results/baseline/ar_validation_20261214_010727_006015.json
+
+Recovered runner:
+
+- experiments/baseline/validate_ar.py
+
+Original execution:
+
+- Host: b-19-148
+- Slurm job: 77535
+- GPU: NVIDIA A100-SXM4-40GB
+- Target only; no draft loaded.
+- Greedy decoding.
+- One prompt.
+- Five measured repetitions.
+- 64 generated tokens per repetition.
+- Two warm-up runs of eight tokens.
+
+Results:
+
+| Metric | Value |
+|---|---:|
+| Mean latency (ms/token) | 34.34453859062501 |
+| Median latency (ms/token) | 34.37612521875 |
+| Standard deviation (ms/token) | 0.09823705989058282 |
+| Latency CV (%) | 0.28603400692475306 |
+| Mean throughput (tokens/s) | 29.11690160403211 |
+| Peak allocated memory (GiB) | 14.975600719451904 |
+
+Correctness:
+
+- All five repetitions produced identical token sequences.
+- All outputs matched the initial AR smoke-test reference.
+
+Implementation subsequently validated and committed:
+
+- 82e458d
+
+Reproducibility status:
+
+- Original experiment executed interactively.
+- Standalone runner recovered retrospectively.
+- Syntax and safe import verified.
+- Historical configuration checks passed.
+- Full GPU rerun not performed.
+
+Classification: single-prompt baseline validation.
+
+### E04b: Matched greedy AR/SD validation
+
+Artifact:
+
+- results/baseline/paired_validation_20261214_040402_196268.json
+
+Recovered runner:
+
+- experiments/baseline/validate_greedy.py
+
+Original execution:
+
+- Host: b-19-12
+- Slurm job: 77658
+- GPU: NVIDIA A100-SXM4-40GB
+- Both models resident during AR and SD.
+- Shared target model.
+- Greedy decoding.
+- Gamma = 4.
+- One prompt.
+- Five paired repetitions.
+- Alternating execution order.
+- 64 generated tokens per method per trial.
+
+Results:
+
+| Metric | AR | SD |
+|---|---:|---:|
+| Mean latency (ms/token) | 34.58113414062467 | 31.16346435937558 |
+| Standard deviation (ms/token) | 0.33422697587722383 | 0.27688308580255533 |
+| Mean throughput (tokens/s) | 28.919654281089763 | 32.09089597815134 |
+| Latency CV (%) | 0.9665009091896325 | 0.888486217737389 |
+| Peak allocated memory (GiB) | 17.277484893798828 | 17.28887414932251 |
+
+Additional statistics:
+
+- Ratio-of-means speedup: 1.109669122207874
+- Mean paired speedup: 1.1096759287250813
+- Paired speedup SD: 0.005995144421541694
+- Latency reduction: 9.883047118556277%
+
+Correctness:
+
+- All five paired trials produced identical AR and SD
+  token sequences.
+- All outputs matched the original AR reference.
+
+Reproducibility status:
+
+- Original experiment executed interactively.
+- Standalone runner recovered retrospectively.
+- Historical configuration checks passed.
+- Execution order verified.
+- Historical statistics independently recalculated.
+- All six recorded historical source hashes matched.
+- Full GPU rerun not performed.
+
+Classification: single-prompt paired baseline validation.
+
+Limitations:
+
+- No dataset-level generalization.
+- Actual candidate lengths not measured.
+- Acceptance statistics not measured.
+- Component-level latency not measured.
+- The observed speedup does not establish the underlying
+  system bottleneck.
+
+## 5. Automated correctness validation
+
+| Test module | Passed tests |
+|---|---:|
+| tests/test_model_loading.py | 23 |
+| tests/test_generation.py | 29 |
+| tests/test_metrics.py | 19 |
+| tests/test_autoregressive.py | 20 |
+| tests/test_speculative.py | 20 |
+| Total | 111 |
+
+Complete regression suite runtime: 25.62 seconds.
+
+The speculative correctness suite covers identical and
+independently initialized draft models, greedy output
+equivalence, gamma configuration, warm-up, input
+compatibility, and generation metadata.
+
+Stochastic argument propagation is tested, but statistical
+distributional equivalence has not been established.
+
+## 6. Next experiment
+
+### E20a: Preliminary stochastic execution validation
+
+Runner:
+
+- experiments/baseline/validate_stochastic.py
+
+Configuration:
+
+- Gamma: 4.
+- Temperature: 0.7.
+- Top-p: 0.9.
+- Configured top-k: 0.
+- Seeds: 42, 123, 2026.
+- Maximum new tokens: 64.
+- Three paired trials.
+- Repeat seed 42 separately for each method.
+
+Status:
+
+- Runner created before execution.
+- Syntax and safe import passed.
+- Experiment configuration verified.
+- Model-level sampling configuration verified.
+- GPU execution pending.
+
+Limitations:
+
+- Single-prompt execution validation.
+- Effective internal sampling distributions not audited.
+- Same-seed AR/SD token equality is not required.
+- Distributional equivalence is not established.
+
+## 7. Planned evidence collection
+
+| ID | Evidence | Status |
+|---|---|---|
+| E01 | Initial inference latency | Collected |
+| E02 | GPU memory footprint | Collected |
+| E03 | Initial greedy correctness | Collected |
+| E04a | Target-only AR validation | Collected |
+| E04b | Matched greedy AR/SD validation | Collected |
+| E04c | Dataset-level baseline performance | Pending |
+| E05 | Multi-prompt correctness | Pending |
+| E06 | Latency across gamma values | Pending |
+| E07 | Draft execution latency | Pending |
+| E08 | Target verification latency | Pending |
+| E09 | Acceptance-processing latency | Pending |
+| E10 | GPU execution traces | Pending |
+| E11 | Original draft acceptance distribution | Pending |
+| E12 | Stochastic rejection-resampling overhead | Pending |
+| E13 | Teacher response generation statistics | Pending |
+| E14 | Distillation training and validation loss | Pending |
+| E15 | Distilled draft acceptance behavior | Pending |
+| E16 | Execution optimization correctness | Pending |
+| E17 | Isolated optimization speedup | Pending |
+| E18 | Factorial evaluation results | Pending |
+| E19 | Bottleneck shifts after distillation | Pending |
+| E20a | Stochastic execution validation | Pending |
+| E20b | Extended stochastic evaluation | Pending |
+| E21 | Interaction effects and uncertainty | Pending |
+
+## 8. Reproducibility policy
+
+For future formal experiments:
+
+1. Save executable experiment code.
+2. Record experimental settings.
+3. Validate syntax and configuration.
+4. Commit the experiment implementation.
+5. Execute the experiment.
+6. Save raw measurements and provenance.
+7. Register the resulting evidence.
+8. Preserve analysis and plotting scripts.
+
+Original result artifacts must not be overwritten.
+
+Historical runners reconstructed after execution must be
+explicitly identified as retrospective reconstructions.
+
+Experimental figures and reported measurements must be
+derived from actual recorded data.
+
+Raw artifacts and runner checksums are maintained in:
+
+- docs/evidence_manifest.json
+
+Large datasets, checkpoints, caches and profiling traces
+are excluded from ordinary Git tracking.

@@ -64,6 +64,18 @@ class AutoregressiveGenerator:
 
         self.model.eval()
 
+    @property
+    def method(self) -> str:
+        """Generation method identifier."""
+
+        return "autoregressive"
+
+    @property
+    def gamma(self) -> int | None:
+        """Speculation length, if applicable."""
+
+        return None
+
     @classmethod
     def from_pretrained(
         cls,
@@ -318,7 +330,7 @@ class AutoregressiveGenerator:
         )
 
         return GenerationResult(
-            method="autoregressive",
+            method=self.method,
 
             prompt_id=prompt_id,
             prompt=prompt,
@@ -349,5 +361,5 @@ class AutoregressiveGenerator:
                 else None
             ),
 
-            gamma=None,
+            gamma=self.gamma,
         )

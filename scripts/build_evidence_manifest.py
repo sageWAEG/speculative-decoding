@@ -1,0 +1,209 @@
+"""Build a checksum inventory of initial experimental evidence."""
+
+import hashlib
+import json
+
+from datetime import datetime, timezone
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+OUTPUT = ROOT / "docs/evidence_manifest.json"
+
+ARTIFACTS = [
+    {
+        "evidence_id": "E01-E03",
+        "path": (
+            "results/setup/"
+            "initial_smoke_test.json"
+        ),
+        "runner": None,
+        "classification": "setup_diagnostic",
+        "runner_recovered_retrospectively": False,
+    },
+    {
+        "evidence_id": "E01-E03",
+        "path": (
+            "results/setup/"
+            "smoke_test_20261213_210138_614189.json"
+        ),
+        "runner": "scripts/smoke_test_models.py",
+        "classification": "setup_diagnostic",
+        "runner_recovered_retrospectively": False,
+    },
+    {
+        "evidence_id": "E04a",
+        "path": (
+            "results/baseline/"
+            "ar_validation_20261214_010727_006015.json"
+        ),
+        "runner": (
+            "experiments/baseline/validate_ar.py"
+        ),
+        "classification": "single_prompt_validation",
+        "runner_recovered_retrospectively": True,
+    },
+    {
+        "evidence_id": "E04b",
+        "path": (
+            "results/baseline/"
+            "paired_validation_20261214_040402_196268.json"
+        ),
+        "runner": (
+            "experiments/baseline/validate_greedy.py"
+        ),
+        "classification": "single_prompt_paired_validation",
+        "runner_recovered_retrospectively": True,
+    },
+]
+
+PENDING_RUNNERS = [
+    {
+        "evidence_id": "E20a",
+        "runner": (
+            "experiments/baseline/validate_stochastic.py"
+        ),
+        "status": "not_executed",
+    }
+]
+
+
+def sha256(path):
+
+    return hashlib.sha256(
+        path.read_bytes()
+    ).hexdigest()
+
+
+def main():
+
+    records = []
+
+    for entry in ARTIFACTS:
+
+        artifact_path = ROOT / entry["path"]
+
+        assert artifact_path.is_file(), artifact_path
+
+        with artifact_path.open(
+            "r",
+            encoding="utf-8",
+        ) as f:
+
+            artifact = json.load(f)
+
+        record = dict(entry)
+
+        record.update({
+            "artifact_sha256": sha256(artifact_path),
+
+            "artifact_size_bytes": (
+                artifact_path.stat().st_size
+            ),
+
+            "original_timestamp_utc": (
+                artifact.get("timestamp_utc")
+                or artifact.get("timestamp")
+            ),
+
+            "original_git_commit": (
+                artifact.get("git_commit")
+            ),
+
+            "original_git_status": (
+                artifact.get("git_status")
+            ),
+        })
+
+        if entry["runner"] is not None:
+
+            runner_path = ROOT / entry["runner"]
+
+            assert runner_path.is_file(), runner_path
+
+            record["current_runner_sha256"] = (
+                sha256(runner_path)
+            )
+
+        else:
+
+            record["current_runner_sha256"] = None
+
+        records.append(record)
+
+        print(
+            f"{record['evidence_id']}: "
+            f"{record['path']} — PASS"
+        )
+
+    pending = []
+
+    for entry in PENDING_RUNNERS:
+
+        record = dict(entry)
+
+        runner_path = ROOT / entry["runner"]
+
+        assert runner_path.is_file(), runner_path
+
+        record["current_runner_sha256"] = (
+            sha256(runner_path)
+        )
+
+        pending.append(record)
+
+    manifest = {
+        "manifest_version": 1,
+
+        "generated_at_utc": (
+            datetime.now(timezone.utc).isoformat()
+        ),
+
+        "artifacts": records,
+
+        "pending_experiments": pending,
+
+        "notes": [
+            "Original result files are not modified.",
+            "Runner checksums describe current saved runners.",
+            "Recovered runners were saved retrospectively.",
+            "Missing historical provenance remains null.",
+            "This manifest covers initial validation evidence.",
+        ],
+    }
+
+    if OUTPUT.exists():
+
+        with OUTPUT.open("r", encoding="utf-8") as f:
+            previous = json.load(f)
+
+        known_hashes = {
+            record["path"]: record["artifact_sha256"]
+            for record in previous["artifacts"]
+        }
+
+        for record in records:
+
+            previous_hash = known_hashes.get(record["path"])
+
+            if previous_hash is not None:
+
+                assert (
+                    previous_hash
+                    == record["artifact_sha256"]
+                ), f"Historical artifact changed: {record['path']}"
+
+    OUTPUT.write_text(
+        json.dumps(manifest, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+    print("\nArtifacts registered:", len(records))
+    print("Pending experiments:", len(pending))
+    print("Manifest:", OUTPUT)
+    print("Evidence manifest generation: PASS")
+
+
+if __name__ == "__main__":
+    main()
