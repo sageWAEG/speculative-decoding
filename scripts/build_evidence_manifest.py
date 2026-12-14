@@ -80,6 +80,17 @@ ARTIFACTS.append({
     "runner_recovered_retrospectively": False,
 })
 
+ARTIFACTS.append({
+    "evidence_id": "E06/E11b",
+    "path": (
+        "results/profiling/"
+        "gamma_sweep_20261214_095558_943075.json"
+    ),
+    "runner": "experiments/profiling/sweep_gamma.py",
+    "classification": "preliminary_controlled_gamma_sweep",
+    "runner_recovered_retrospectively": False,
+})
+
 PENDING_RUNNERS = []
 
 

@@ -400,3 +400,118 @@ Configuration:
   historical internal candidate trajectories.
 - Distributional equivalence was not tested.
 - Component-level latency remains unmeasured.
+
+
+---
+
+## E06/E11b: Controlled speculation-length sweep
+
+Artifact: results/profiling/gamma_sweep_20261214_095558_943075.json
+
+Runner: experiments/profiling/sweep_gamma.py
+
+Execution revision: 10faef3c286888653412054e5fea884a379ddd34
+
+Execution log:
+logs/profiling/gamma_sweep_20261214_095057.log
+
+Derived artifact manifest:
+docs/gamma_sweep_derived_manifest.json
+
+### Experimental design
+
+- Single NVIDIA A100-SXM4-40GB.
+- Original pretrained LLaMA-3.1-8B target.
+- Original pretrained LLaMA-3.2-1B draft.
+- Batch size one, BF16, SDPA.
+- Greedy decoding with seed 42.
+- Gamma in {1, 2, 4, 6, 8}.
+- 64 generated tokens per measured generation.
+- Five paired timing repetitions per gamma.
+- Counterbalanced gamma execution positions.
+- Approximately balanced within-pair method order.
+- Both pretrained models resident.
+- Separate instrumented acceptance diagnostic per gamma.
+
+### Clean performance results
+
+Latency units: milliseconds per generated token.
+SD columns denote sample standard deviation.
+
+| Gamma | AR mean | AR SD | SD mean | SD SD | Speedup | Latency reduction (%) | Faster trials |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 34.808707 | 0.345763 | 33.850632 | 0.139907 | 1.028303 | 2.752402 | 5/5 |
+| 2 | 34.707804 | 0.384861 | 33.243248 | 0.484219 | 1.044056 | 4.219674 | 5/5 |
+| 4 | 34.836425 | 0.456183 | 31.501970 | 0.541200 | 1.105849 | 9.571748 | 5/5 |
+| 6 | 34.699276 | 0.457513 | 35.676737 | 0.434284 | 0.972602 | -2.816948 | 0/5 |
+| 8 | 34.755777 | 0.441231 | 37.091474 | 0.451996 | 0.937029 | -6.720314 | 0/5 |
+
+### Acceptance results
+
+| Gamma | Proposed | Accepted | Unaccepted | Acceptance (%) | Iterations | Tokens/iteration |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 35 | 28 | 7 | 80.000000 | 36 | 1.777778 |
+| 2 | 53 | 36 | 17 | 67.924528 | 28 | 2.285714 |
+| 4 | 67 | 45 | 22 | 67.164179 | 19 | 3.368421 |
+| 6 | 87 | 47 | 40 | 54.022989 | 17 | 3.764706 |
+| 8 | 97 | 49 | 48 | 50.515464 | 15 | 4.266667 |
+
+### Derived metrics
+
+| Gamma | Derived iteration cost (ms) | Target iteration reduction (%) |
+|---:|---:|---:|
+| 1 | 60.178901 | 43.750000 |
+| 2 | 75.984567 | 56.250000 |
+| 4 | 106.111899 | 70.312500 |
+| 6 | 134.312421 | 73.437500 |
+| 8 | 158.256957 | 76.562500 |
+
+Derived iteration cost combines clean generation
+latency with separately measured iteration counts.
+It is not direct component-level profiling.
+
+### Correctness and reproducibility
+
+- 25 clean paired trials completed.
+- 50 clean generated outputs matched the AR reference.
+- Five instrumented outputs matched the AR reference.
+- All acceptance accounting checks passed.
+- All instrumentation hooks were restored.
+- All nine execution-source hashes matched.
+- Independent statistics validation passed.
+- Complete gamma-4 iteration records matched E11a
+  across GPU allocations.
+
+### Main preliminary result
+
+Gamma 4 achieved the minimum measured SD latency
+and maximum matched speedup.
+
+Mean SD latency: 31.501970 ms/token.
+
+Speedup: 1.105849x.
+
+Latency reduction:
+9.571748%.
+
+Gamma 6 and gamma 8 were slower than matched AR
+in every timing repetition.
+
+### Derived outputs
+
+- Nine PDF figure files.
+- Nine PNG figure files.
+- Five-row numerical CSV summary.
+- Reproducible plotting implementation:
+  analysis/plot_gamma_sweep.py.
+
+### Limitations
+
+- Single prompt and one timing allocation.
+- Greedy decoding only.
+- One acceptance diagnostic per gamma.
+- Five repeated timings are not five independent workloads.
+- No direct component-level latency measurements.
+- Error bars describe sample standard deviation.
+- The best gamma is specific to the tested configuration.
+- Final visual inspection of figures remains pending.

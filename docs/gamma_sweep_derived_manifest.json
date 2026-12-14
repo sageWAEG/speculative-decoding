@@ -1,0 +1,137 @@
+{
+  "evidence_ids": [
+    "E06",
+    "E11b"
+  ],
+  "created_utc": "2026-12-14T10:13:35.160511+00:00",
+  "source_artifact": {
+    "path": "results/profiling/gamma_sweep_20261214_095558_943075.json",
+    "bytes": 239316,
+    "sha256": "f4f76be372efc09888074026a9c958e87e353ca518fac3dfaceb4868262f9357"
+  },
+  "execution_log": {
+    "path": "logs/profiling/gamma_sweep_20261214_095057.log",
+    "bytes": 12869,
+    "sha256": "efb5d8a6b778c8542ab4dffe839242c08176c3004be1a7074e4d7ce5b2893245"
+  },
+  "plotting_script": {
+    "path": "analysis/plot_gamma_sweep.py",
+    "bytes": 17505,
+    "sha256": "4f74a0c421b48de7f8812789fe93c6cdfd9362e80deffac1417798cdbac5388d"
+  },
+  "regeneration_command": "MPLBACKEND=Agg python analysis/plot_gamma_sweep.py",
+  "software": {
+    "matplotlib": "3.10.1",
+    "numpy": "1.26.4"
+  },
+  "derived_artifacts": {
+    "summary_csv": {
+      "path": "results/profiling/gamma_sweep_summary.csv",
+      "bytes": 1787,
+      "sha256": "b6eaf0fe3d179c8255ffddc18dadcff2fb3dd70a0b3c256b536f2df14bae94fa"
+    },
+    "pdf_figures": [
+      {
+        "path": "figures/gamma_sweep/F03a_latency_vs_gamma.pdf",
+        "bytes": 20291,
+        "sha256": "6ebec764043f1bf13b71fcbe6d2374ba779da5a8891caf9d7627f8e21fb488d1"
+      },
+      {
+        "path": "figures/gamma_sweep/F03b_speedup_vs_gamma.pdf",
+        "bytes": 20484,
+        "sha256": "f50a85181f80a10d686d6255468e95bd7f4d08573ba3f234cb0f0ae37867ab56"
+      },
+      {
+        "path": "figures/gamma_sweep/F03c_derived_iteration_cost.pdf",
+        "bytes": 18128,
+        "sha256": "4d6f9ec87eec0fd943859a99e6d1354b94ac1da5ba21e708fdf20dde71d20893"
+      },
+      {
+        "path": "figures/gamma_sweep/F06_accepted_length_distribution.pdf",
+        "bytes": 19473,
+        "sha256": "298db0c3859642b27a120a602c1b9224018c0ef8d37ecc4291525593c0f1775a"
+      },
+      {
+        "path": "figures/gamma_sweep/F07a_acceptance_vs_gamma.pdf",
+        "bytes": 18902,
+        "sha256": "df5e6d8bb7b701922b0c8b0abccf7926fc0b308edd526ee35b7f5ad35f843e74"
+      },
+      {
+        "path": "figures/gamma_sweep/F07b_candidate_utilization.pdf",
+        "bytes": 18412,
+        "sha256": "0d6ab8f58b88dccf4347e13230ea93057b6fbfba382ce83cbc4981f1148c8ac7"
+      },
+      {
+        "path": "figures/gamma_sweep/F07c_effective_progress.pdf",
+        "bytes": 20235,
+        "sha256": "f9640596a49cea2441441a61209cf8d8a85bdf1d62cb700f61cf4c58e11bc627"
+      },
+      {
+        "path": "figures/gamma_sweep/F07d_verification_iterations.pdf",
+        "bytes": 18963,
+        "sha256": "6b5e6dc647d3b0855ca1d38d0ac322b11ced0fd4c4d6753b647838e1ff28ac82"
+      },
+      {
+        "path": "figures/gamma_sweep/F14a_paired_speedup_distribution.pdf",
+        "bytes": 20524,
+        "sha256": "0210cf4b5aeec2d25ae8984f0fa0fd26c4cd01b6139d6fc5dcf06147f341130c"
+      }
+    ],
+    "png_figures": [
+      {
+        "path": "figures/gamma_sweep/F03a_latency_vs_gamma.png",
+        "bytes": 110397,
+        "sha256": "4acb51e61b45d692343266ae4b7b736ed46a5bd33238774d60d53ee81cc8d43a"
+      },
+      {
+        "path": "figures/gamma_sweep/F03b_speedup_vs_gamma.png",
+        "bytes": 122403,
+        "sha256": "ca0c3fb3dac575245e539b9bd0b3789dd2411152db84b79c0d111bdbb73ccb75"
+      },
+      {
+        "path": "figures/gamma_sweep/F03c_derived_iteration_cost.png",
+        "bytes": 90819,
+        "sha256": "76684cc0e44008a2c34842ca09e10e2c7959230e2678856a66fc6d28c5ad50ef"
+      },
+      {
+        "path": "figures/gamma_sweep/F06_accepted_length_distribution.png",
+        "bytes": 87264,
+        "sha256": "56a3d5a997b7e1ef55f2271c4b4d91065223ae23c17d60a8ce2b5b2e64b71db0"
+      },
+      {
+        "path": "figures/gamma_sweep/F07a_acceptance_vs_gamma.png",
+        "bytes": 108951,
+        "sha256": "54b52d25f12968444e89fd8491ed6b0df50988c7756015bdc0e83ea20858d4b8"
+      },
+      {
+        "path": "figures/gamma_sweep/F07b_candidate_utilization.png",
+        "bytes": 68256,
+        "sha256": "671068c776fc8c98251d50293e665dc5be3a6a0e9877f202780feb427bcd8148"
+      },
+      {
+        "path": "figures/gamma_sweep/F07c_effective_progress.png",
+        "bytes": 128127,
+        "sha256": "a97c14d698424dfd1a3a832df85d0a3676e45e8fbde26f72c2eb436ce2ffc149"
+      },
+      {
+        "path": "figures/gamma_sweep/F07d_verification_iterations.png",
+        "bytes": 84365,
+        "sha256": "8256445e0477392467b04f1f88fa9b3a417810f31f17e501be0bc966282cf1f0"
+      },
+      {
+        "path": "figures/gamma_sweep/F14a_paired_speedup_distribution.png",
+        "bytes": 104185,
+        "sha256": "afd9a5d78b5eeed9272f41c094f59dee0695ccc752ed83f2a46f265531d02858"
+      }
+    ]
+  },
+  "interpretation_notes": [
+    "All primary latency values originate from clean runs.",
+    "Error bars represent sample standard deviations.",
+    "Acceptance diagnostics are separate from clean timing.",
+    "Derived iteration cost is not directly profiled latency.",
+    "Results describe a single preliminary greedy workload.",
+    "File-format validation does not establish visual quality.",
+    "Regenerated PDF metadata may change file checksums."
+  ]
+}

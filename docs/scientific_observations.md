@@ -743,3 +743,269 @@ H01 and H03-H07 remain untested.
 - Historical internal candidate trajectories are unavailable.
 - No component-level timing.
 - Distributional equivalence remains untested.
+
+
+---
+
+# 10. Controlled speculation-length sweep
+
+Evidence: E06 and E11b.
+
+Artifact: results/profiling/gamma_sweep_20261214_095558_943075.json
+
+Execution revision: 10faef3c286888653412054e5fea884a379ddd34
+
+## 10.1. Verified performance measurements
+
+| Gamma | AR mean | AR SD | SD mean | SD SD | Speedup | Latency reduction (%) | Faster trials |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 34.808707 | 0.345763 | 33.850632 | 0.139907 | 1.028303 | 2.752402 | 5/5 |
+| 2 | 34.707804 | 0.384861 | 33.243248 | 0.484219 | 1.044056 | 4.219674 | 5/5 |
+| 4 | 34.836425 | 0.456183 | 31.501970 | 0.541200 | 1.105849 | 9.571748 | 5/5 |
+| 6 | 34.699276 | 0.457513 | 35.676737 | 0.434284 | 0.972602 | -2.816948 | 0/5 |
+| 8 | 34.755777 | 0.441231 | 37.091474 | 0.451996 | 0.937029 | -6.720314 | 0/5 |
+
+Latency units: milliseconds per generated token.
+
+## 10.2. Verified acceptance measurements
+
+| Gamma | Proposed | Accepted | Unaccepted | Acceptance (%) | Iterations | Tokens/iteration |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 35 | 28 | 7 | 80.000000 | 36 | 1.777778 |
+| 2 | 53 | 36 | 17 | 67.924528 | 28 | 2.285714 |
+| 4 | 67 | 45 | 22 | 67.164179 | 19 | 3.368421 |
+| 6 | 87 | 47 | 40 | 54.022989 | 17 | 3.764706 |
+| 8 | 97 | 49 | 48 | 50.515464 | 15 | 4.266667 |
+
+## 10.3. Scientific observations
+
+### Observation O26: Latency is non-monotonic in gamma
+
+Across the tested settings, SD latency decreases
+from gamma 1 through gamma 4, then increases
+at gamma 6 and gamma 8.
+
+Gamma 4 achieves the lowest mean latency:
+31.501970 ms/token.
+
+Its matched speedup is
+1.105849x.
+
+Its matched latency reduction is
+9.571748%.
+
+This establishes a preliminary gamma trade-off,
+not a universally optimal speculation length.
+
+### Observation O27: Candidate utilization decreases
+with increasing gamma
+
+Measured candidate acceptance decreases from
+80.00% at gamma 1 to approximately 50.52%
+at gamma 8.
+
+Full-proposal acceptance also decreases,
+from 80.00% to approximately 28.57%.
+
+The tested workload supports H02a.
+
+### Observation O28: Effective generation progress
+increases despite declining utilization
+
+Effective emitted tokens per verification iteration
+increase from approximately 1.778 at gamma 1
+to 4.267 at gamma 8.
+
+A lower aggregate acceptance rate therefore does
+not necessarily imply less progress per iteration.
+
+The tested workload supports H02b.
+
+### Observation O29: Larger gamma reduces target
+verification iterations
+
+Verification iterations decrease monotonically:
+
+36, 28, 19, 17, 15.
+
+Gamma 8 produces all 64 output tokens using
+15 verification iterations.
+
+This is a 76.5625% algorithm-level iteration reduction
+relative to ordinary AR.
+
+Nevertheless, gamma 8 is slower than AR.
+
+The tested workload supports H02c.
+
+### Observation O30: Unused candidate counts grow
+substantially at larger gamma
+
+Comparing gamma 4 and gamma 8:
+
+- Proposed tokens: 67 to 97.
+- Accepted tokens: 45 to 49.
+- Unaccepted tokens: 22 to 48.
+- Effective progress increases by
+  26.666667%.
+- Unaccepted candidate count increases by
+  118.181818%.
+- Derived iteration cost increases by
+  49.141574%.
+- End-to-end SD latency increases by
+  17.743348%.
+
+The greater speculative computation is consistent
+with the observed slowdown, but its individual
+timing contribution is not yet directly measured.
+
+The tested workload supports H02d and H02e.
+
+### Observation O31: Gamma-4 aggregate acceptance
+is reproducible across allocations
+
+E11a and E11b both record:
+
+- 67 proposed tokens.
+- 45 accepted tokens.
+- 22 unaccepted tokens.
+- 19 verification iterations.
+- 64 emitted tokens.
+- Acceptance rate approximately 67.1642%.
+
+Historical E04b and current E06 gamma-4 speedups
+are also descriptively similar.
+
+### Observation O32: Greedy target correctness
+holds across all five tested gamma values
+
+All 50 clean generations and all five
+instrumented diagnostic generations reproduce
+the historical AR reference token IDs and text.
+
+This supports correctness of the tested
+gamma comparison.
+
+### Observation O33: Acceleration and slowdown
+are consistent across timing repetitions
+
+All five paired trials at gamma 1, 2 and 4
+are faster than matched AR.
+
+All five paired trials at gamma 6 and 8
+are slower than matched AR.
+
+Gamma 4 individual speedups range from
+1.096990x to
+1.115950x.
+
+This is descriptive within-allocation
+reproducibility, not workload-level inference.
+
+### Observation O34: Matched AR performance is
+relatively stable across gamma groups
+
+AR group mean latency varies between
+34.699276 and
+34.836425 ms/token.
+
+The difference is 0.137149 ms/token,
+or 0.395249% relative to the
+smallest AR group mean.
+
+SD latency varies much more substantially
+across the tested gamma values.
+
+The stable baseline is consistent with
+speculative configuration being the main
+source of the observed differences.
+
+### Observation O35: Complete recorded gamma-4
+iteration statistics reproduce across allocations
+
+Independent comparison confirms identical
+iteration records between E11a and E11b.
+
+This includes candidate lengths, acceptance
+counts, emitted lengths, sequence lengths
+and boundary accounting.
+
+The recorded behavior reproduces on hosts
+b-19-16 and b-19-11.
+
+This does not establish reproducibility of
+unrecorded rejected candidate token identities
+or individual GPU kernel execution.
+
+## 10.4. Questions generated by actual evidence
+
+| Question | Future evidence | RQ |
+|---|---|---|
+| Which stage explains the growth in iteration cost? | Draft, verification and acceptance timing | RQ1 |
+| How much execution cost is associated with unused candidates? | Candidate-dependent draft profiling | RQ1 |
+| Does verification cost increase with gamma? | Attention and non-attention profiling | RQ1 |
+| Does optimal gamma vary across domains? | Dataset-level evaluation | RQ1 |
+| Can distillation make larger gamma useful? | Original/distilled acceptance comparison | RQ2 |
+| Does better acceptance shift latency bottlenecks? | Before/after component timing | RQ1/RQ2 |
+| Can execution optimization improve large-gamma performance? | Profile-guided implementation | RQ3 |
+| Does combined optimization shift optimal gamma? | Factorial and secondary gamma evaluation | RQ4 |
+| Is timing ordering stable across allocations? | Replicated timing studies | RQ1 |
+
+## 10.5. Hypothesis update
+
+- H02: Preliminary support from E11a and E06/E11b.
+- H02a: Candidate utilization declines with gamma
+  on the tested workload.
+- H02b: Effective progress increases with gamma
+  on the tested workload.
+- H02c: Verification iterations decrease with gamma
+  on the tested workload.
+- H02d: Unused candidates increase with gamma
+  on the tested workload.
+- H02e: End-to-end latency exhibits a non-monotonic
+  gamma trade-off on the tested workload.
+
+H01 and H03-H07 remain unresolved.
+
+The current results do not establish causal
+component-level explanations or generalization
+across different workload domains.
+
+## 10.6. Preliminary configuration decision
+
+Retain gamma 4 as the primary configuration
+for subsequent baseline, distillation and
+factorial experiments.
+
+This choice is supported by preliminary E06
+measurements and is not based on final
+held-out dataset performance.
+
+Retain the five-setting gamma sweep for
+secondary sensitivity analysis.
+
+## 10.7. Derived research figures
+
+Plotting implementation:
+analysis/plot_gamma_sweep.py
+
+Derived artifact manifest:
+docs/gamma_sweep_derived_manifest.json
+
+Generated figure families:
+
+- F03a: Latency versus gamma.
+- F03b: Speedup versus gamma.
+- F03c: Derived average iteration cost.
+- F06: Accepted-length distribution.
+- F07a: Acceptance versus gamma.
+- F07b: Candidate utilization.
+- F07c: Effective generation progress.
+- F07d: Verification iterations.
+- F14a: Individual paired speedups.
+
+The figures describe actual measurements.
+Error bars indicate sample standard deviation,
+not confidence intervals.
+
+Visual inspection remains pending.

@@ -1,6 +1,6 @@
 {
   "manifest_version": 1,
-  "generated_at_utc": "2026-12-14T09:14:01.106411+00:00",
+  "generated_at_utc": "2026-12-14T10:12:43.514957+00:00",
   "artifacts": [
     {
       "evidence_id": "E01-E03",
@@ -79,6 +79,19 @@
       "original_git_commit": "e91bd554e9bb0e732fedc820bc5eacd9e7255bc7",
       "original_git_status": null,
       "current_runner_sha256": "9f4097b37ac0086f9961ddbb11549781d51ea19e8d1996e3fd5356ff0d6e9ae8"
+    },
+    {
+      "evidence_id": "E06/E11b",
+      "path": "results/profiling/gamma_sweep_20261214_095558_943075.json",
+      "runner": "experiments/profiling/sweep_gamma.py",
+      "classification": "preliminary_controlled_gamma_sweep",
+      "runner_recovered_retrospectively": false,
+      "artifact_sha256": "f4f76be372efc09888074026a9c958e87e353ca518fac3dfaceb4868262f9357",
+      "artifact_size_bytes": 239316,
+      "original_timestamp_utc": "2026-12-14T09:55:58.930589+00:00",
+      "original_git_commit": "10faef3c286888653412054e5fea884a379ddd34",
+      "original_git_status": "",
+      "current_runner_sha256": "49846030adf1b29a86cfc2b42c8bcafbfb7a0f62f3d4787887a3fdc87e2d8179"
     }
   ],
   "pending_experiments": [],
