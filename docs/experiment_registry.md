@@ -333,3 +333,70 @@ Raw artifacts and runner checksums are maintained in:
 
 Large datasets, checkpoints, caches and profiling traces
 are excluded from ordinary Git tracking.
+
+
+---
+
+## E11a: Pretrained acceptance instrumentation validation
+
+Artifact: results/profiling/acceptance_validation_20261214_083340_617868.json
+
+Runner: experiments/profiling/validate_acceptance.py
+
+Execution revision: e91bd554e9bb0e732fedc820bc5eacd9e7255bc7
+
+Hardware:
+
+- Host: b-19-16
+- Slurm job: 77870
+- GPU: NVIDIA A100-SXM4-40GB
+
+Configuration:
+
+- Original pretrained target and draft.
+- Gamma: 4.
+- Batch size: 1.
+- BF16 and SDPA.
+- Maximum new tokens: 64.
+- One greedy and three stochastic diagnostic cases.
+- Stochastic seeds: 42, 123, 2026.
+- Clean and instrumented generation for each case.
+
+### Measured acceptance statistics
+
+| Metric | Greedy | Stoch. 42 | Stoch. 123 | Stoch. 2026 |
+|---|---:|---:|---:|---:|
+| Proposed tokens | 67 | 68 | 68 | 73 |
+| Accepted tokens | 45 | 47 | 46 | 45 |
+| Unaccepted tokens | 22 | 21 | 22 | 28 |
+| Emitted tokens | 64 | 64 | 64 | 64 |
+| Target-supplied tokens | 19 | 17 | 18 | 19 |
+| Verification iterations | 19 | 17 | 18 | 19 |
+| Acceptance rate (%) | 67.1642 | 69.1176 | 67.6471 | 61.6438 |
+| Mean candidate length | 3.5263 | 4.0000 | 3.7778 | 3.8421 |
+| Mean accepted length | 2.3684 | 2.7647 | 2.5556 | 2.3684 |
+| Effective tokens/iteration | 3.3684 | 3.7647 | 3.5556 | 3.3684 |
+| Full acceptance rate (%) | 44.4444 | 58.8235 | 58.8235 | 42.1053 |
+
+### Correctness
+
+- All four clean/instrumented token comparisons passed.
+- Greedy output matched the historical target AR reference.
+- All three historical stochastic output trajectories matched.
+- All acceptance accounting identities passed.
+- All temporary hooks were restored.
+- No ambiguous boundary iterations occurred.
+- All 136 CPU regression tests passed before execution.
+
+### Limitations
+
+- Single prompt and single gamma.
+- One diagnostic generation per case.
+- Instrumentation introduces synchronization overhead.
+- Instrumented latency is not a clean performance benchmark.
+- Historical latency and current acceptance measurements
+  were collected on different allocations.
+- Historical output equality does not establish identical
+  historical internal candidate trajectories.
+- Distributional equivalence was not tested.
+- Component-level latency remains unmeasured.

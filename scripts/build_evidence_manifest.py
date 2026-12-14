@@ -69,6 +69,17 @@ ARTIFACTS.append({
     "runner_recovered_retrospectively": False,
 })
 
+ARTIFACTS.append({
+    "evidence_id": "E11a",
+    "path": (
+        "results/profiling/"
+        "acceptance_validation_20261214_083340_617868.json"
+    ),
+    "runner": "experiments/profiling/validate_acceptance.py",
+    "classification": "pretrained_acceptance_diagnostic",
+    "runner_recovered_retrospectively": False,
+})
+
 PENDING_RUNNERS = []
 
 
