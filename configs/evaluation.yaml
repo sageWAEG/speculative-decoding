@@ -1,0 +1,73 @@
+# Held-out evaluation protocol.
+# Dataset revisions are pinned to immutable commits.
+
+protocol_version: 1
+selection:
+  seed: 42
+  samples_per_dataset: 100
+  without_replacement: true
+datasets:
+  humaneval:
+    repository: openai/openai_humaneval
+    configuration: openai_humaneval
+    split: test
+    revision: 7dce6050a7d6d172f3cc5c32aa97f52fa1a2e544
+    domain: code_generation
+    prompt_template: original_prompt
+    test_file: openai_humaneval/test-00000-of-00001.parquet
+    expected_test_records: 164
+  gsm8k:
+    repository: openai/gsm8k
+    configuration: main
+    split: test
+    revision: 740312add88f781978c0658806c59bc2815b9866
+    domain: mathematical_reasoning
+    prompt_template: question_answer
+    test_file: main/test-00000-of-00001.parquet
+    expected_test_records: 1319
+  cnn_dailymail:
+    repository: abisee/cnn_dailymail
+    configuration: 3.0.0
+    split: test
+    revision: 96df5e686bee6baa90b8bee7c28b81fa3fa6223d
+    domain: summarization
+    prompt_template: article_summary
+    test_file: 3.0.0/test-00000-of-00001.parquet
+    expected_test_records: 11490
+generation:
+  batch_size: 1
+  max_new_tokens: 64
+  do_sample: false
+  seed: 42
+  use_cache: true
+speculative:
+  primary_gamma: 4
+  sensitivity_gammas:
+  - 1
+  - 2
+  - 4
+  - 6
+  - 8
+  candidate_schedule: constant
+  assistant_confidence_threshold: 0.0
+execution:
+  precision: bfloat16
+  attention_implementation: sdpa
+  timing_repetitions: 3
+  both_models_resident: true
+correctness:
+  primary_metric: exact_generated_token_equivalence
+  freeze_target_outputs: true
+  preserve_generated_text: true
+input_policy:
+  measure_token_lengths: true
+  max_input_tokens: null
+  truncation_policy: pending_length_analysis
+training_separation:
+  evaluation_prompts_excluded_from_distillation: true
+  check_training_overlap: true
+  use_evaluation_for_checkpoint_selection: false
+output:
+  dataset_directory: data/eval
+  reference_directory: results/references
+  format: jsonl

@@ -1,0 +1,79 @@
+{
+  "protocol_version": 1,
+  "acquisition_timestamp_utc": "2026-12-14T10:41:01.045509+00:00",
+  "acquisition_metadata_sha256": "e45496ebad26db03c22ef34a1c6e64c8ab610855600961dd28df0beebaaa7791",
+  "evaluation_config": {
+    "path": "configs/evaluation.yaml",
+    "sha256": "2210a05d272f9ca0b9ab135840a4ba7a62c9fa9d9f96df8a28be8dc522b64a5b"
+  },
+  "acquisition_script": {
+    "path": "scripts/download_evaluation_datasets.py",
+    "sha256": "56743d7ffb54a219405c41acca6a4cc6663c322f5be762d54a06ab596b87c993"
+  },
+  "software": {
+    "datasets": "3.5.0",
+    "huggingface_hub": "0.30.2",
+    "pyarrow": "19.0.1"
+  },
+  "datasets": [
+    {
+      "dataset": "humaneval",
+      "repository": "openai/openai_humaneval",
+      "configuration": "openai_humaneval",
+      "split": "test",
+      "revision": "7dce6050a7d6d172f3cc5c32aa97f52fa1a2e544",
+      "test_file": "openai_humaneval/test-00000-of-00001.parquet",
+      "file_size_bytes": 83920,
+      "sha256": "2f2871a15fbc95b6c683043359f4ed8e144c5a1c4f24f25f66bc51f598dfcfb6",
+      "num_rows": 164,
+      "columns": [
+        "task_id",
+        "prompt",
+        "canonical_solution",
+        "test",
+        "entry_point"
+      ]
+    },
+    {
+      "dataset": "gsm8k",
+      "repository": "openai/gsm8k",
+      "configuration": "main",
+      "split": "test",
+      "revision": "740312add88f781978c0658806c59bc2815b9866",
+      "test_file": "main/test-00000-of-00001.parquet",
+      "file_size_bytes": 419088,
+      "sha256": "ee7b8da9e381df27b9e3f7758a159ab2bdaa4dbaa910546cbbc47e0cb44e4f59",
+      "num_rows": 1319,
+      "columns": [
+        "question",
+        "answer"
+      ]
+    },
+    {
+      "dataset": "cnn_dailymail",
+      "repository": "abisee/cnn_dailymail",
+      "configuration": "3.0.0",
+      "split": "test",
+      "revision": "96df5e686bee6baa90b8bee7c28b81fa3fa6223d",
+      "test_file": "3.0.0/test-00000-of-00001.parquet",
+      "file_size_bytes": 30000471,
+      "sha256": "04e322d2634a96dba76bf9a6294fbbe48e0b36abeae43f13d86ba2c3bebffe4e",
+      "num_rows": 11490,
+      "columns": [
+        "article",
+        "highlights",
+        "id"
+      ]
+    }
+  ],
+  "total_records": 12973,
+  "total_bytes": 30503479,
+  "evaluation_subset_selected": false,
+  "prompts_preprocessed": false,
+  "limitations": [
+    "Contains source dataset provenance only.",
+    "Final evaluation subsets have not been selected.",
+    "Input token lengths have not been measured.",
+    "Distillation training overlap has not been checked."
+  ]
+}
