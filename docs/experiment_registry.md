@@ -687,3 +687,54 @@ Equal prompt counts do not imply equal computational workloads.
 Sample means alone do not establish representativeness.
 
 No GPU inference or distillation overlap checks performed.
+
+
+---
+
+## E23b: Final frozen benchmark validation
+
+Parent evidence: E23.
+
+Validation artifact:
+results/evaluation/frozen_benchmark_validation.json
+
+Validation manifest:
+docs/evaluation_validation_manifest.json
+
+Implementation:
+src/evaluation_loader.py
+
+Permanent tests:
+tests/test_evaluation_loader.py
+
+Validation runner:
+scripts/validate_frozen_evaluation.py
+
+### Validation results
+
+- 45/45 new loader tests passed.
+- 280/280 complete regression tests passed.
+- All 300 frozen evaluation records loaded successfully.
+- All 300 prompts independently retokenized.
+- 109456 input tokens verified.
+- Zero token-length mismatches.
+- 300 input-token sequence SHA256 hashes established.
+- Frozen dataset and original benchmark manifest unchanged.
+
+### Execution provenance
+
+Validation was performed using uncommitted implementation
+files whose exact source checksums were recorded.
+
+The subsequent Git commit preserves those implementation files.
+
+### Completion status
+
+Evaluation dataset preparation is complete.
+
+GPU execution feasibility, target-output equivalence,
+target reference generation, and distillation overlap
+checks remain outstanding.
+
+No model weights were loaded and no GPU inference
+was performed during this validation.

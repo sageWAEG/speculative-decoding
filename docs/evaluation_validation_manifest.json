@@ -1,0 +1,84 @@
+{
+  "manifest_version": 1,
+  "evidence_id": "E23b",
+  "parent_evidence_id": "E23",
+  "created_utc": "2026-12-14T19:36:21.550239+00:00",
+  "validation_artifact": {
+    "path": "results/evaluation/frozen_benchmark_validation.json",
+    "bytes": 115249,
+    "sha256": "aef67689c94b6fad9c634525f6ad18a10f91c96e8a34dec94f58ea78eeb0149d"
+  },
+  "frozen_benchmark_manifest": {
+    "path": "docs/evaluation_dataset_manifest.json",
+    "bytes": 97201,
+    "sha256": "edbfbe53847840d672824fbea211c56c0881461a5a5dad505c516ed87cd5ce9d"
+  },
+  "loader_implementation": {
+    "path": "src/evaluation_loader.py",
+    "bytes": 10299,
+    "sha256": "dd51e89e96a073e374fa09cbc7589065007128750d6b8cbcfb162359021cb3c0"
+  },
+  "loader_tests": {
+    "path": "tests/test_evaluation_loader.py",
+    "bytes": 12542,
+    "sha256": "1543460f408c8f000455be3639f2e2992d2372aefd28c67e5e0ae24b06eb7966"
+  },
+  "validation_implementation": {
+    "path": "scripts/validate_frozen_evaluation.py",
+    "bytes": 5726,
+    "sha256": "4f8bfcbfdb35af2550a0e183cf63d8494f0694d66590b9c5505d362a925753c1"
+  },
+  "validation_execution_provenance": {
+    "git_commit_before_implementation_commit": "8ecd7653a100f2a69d31a0cab67032db4b42a5b0",
+    "implementation_uncommitted_at_execution": true,
+    "source_sha256": {
+      "scripts/validate_frozen_evaluation.py": "4f8bfcbfdb35af2550a0e183cf63d8494f0694d66590b9c5505d362a925753c1",
+      "src/evaluation_loader.py": "dd51e89e96a073e374fa09cbc7589065007128750d6b8cbcfb162359021cb3c0",
+      "src/evaluation_data.py": "bb8b69d6192e4579ca3b20f5f48bfb9f3a42c6da04517bfbf90a98b9479ee3a8",
+      "src/model_loader.py": "401217a5efbbb9a7bc72ef7faaea1025a119b498e08a51e8e284e601775f736a",
+      "configs/models.yaml": "639690701cbd96f3418bd6b4f5bcbd04012a13600318d2dd7a86ea3aa574d220"
+    }
+  },
+  "regression_tests": {
+    "loader_tests_passed": 45,
+    "loader_tests_failed": 0,
+    "full_suite_passed": 280,
+    "full_suite_failed": 0,
+    "loader_test_runtime_seconds": 1.28,
+    "full_suite_runtime_seconds": 64.91,
+    "results_source": "operator_reported_pytest_output"
+  },
+  "validation_results": {
+    "dataset_counts": {
+      "humaneval": 100,
+      "gsm8k": 100,
+      "cnn_dailymail": 100
+    },
+    "dataset_input_tokens": {
+      "humaneval": 12793,
+      "gsm8k": 6378,
+      "cnn_dailymail": 90285
+    },
+    "verified_records": 300,
+    "verified_input_tokens": 109456,
+    "token_length_mismatches": 0,
+    "input_token_sequence_hashes_recorded": 300,
+    "benchmark_files_unchanged": true,
+    "gpu_execution": false,
+    "model_weights_loaded": false
+  },
+  "dataset_preparation_complete": true,
+  "remaining_experimental_checks": [
+    "GPU memory and execution feasibility",
+    "Greedy target/speculative output equivalence",
+    "Target reference generation",
+    "Distillation training-data overlap",
+    "Scientific figure visual inspection"
+  ],
+  "limitations": [
+    "Validation implementation was uncommitted at execution; exact execution source checksums are preserved.",
+    "Input-token sequence hashes are newly established references, not comparisons against historical complete token sequences.",
+    "CPU validation does not establish GPU inference correctness.",
+    "Regression test results were recorded from terminal output."
+  ]
+}

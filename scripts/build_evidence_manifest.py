@@ -110,6 +110,17 @@ ARTIFACTS.append({
     "runner_recovered_retrospectively": False,
 })
 
+ARTIFACTS.append({
+    "evidence_id": "E23b",
+    "path": (
+        "results/evaluation/"
+        "frozen_benchmark_validation.json"
+    ),
+    "runner": "scripts/validate_frozen_evaluation.py",
+    "classification": "cpu_frozen_benchmark_validation",
+    "runner_recovered_retrospectively": False,
+})
+
 PENDING_RUNNERS = []
 
 
