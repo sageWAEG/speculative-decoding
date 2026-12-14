@@ -1,0 +1,155 @@
+protocol_version: 2
+
+protocol_name: primary_fp16_inference
+
+supersedes:
+  precision: bfloat16
+  attention_implementation: sdpa
+
+amendment:
+  reason: numerical_correctness_validation
+  diagnostic_workload_size: 9
+  bf16_original_equivalence: 4
+  bf16_repeat_equivalence: 4
+  fp16_original_equivalence: 9
+  fp16_repeat_equivalence: 9
+  fp16_ar_repeatability: 9
+  fp16_sd_repeatability: 9
+  fp16_ar_matches_original_bf16_ar: 6
+
+  configuration_selection_used_evaluation_prompts: true
+
+  universal_exact_equivalence_established: false
+
+models:
+  configuration_file: configs/models.yaml
+
+  target:
+    inference_dtype: float16
+
+  draft:
+    inference_dtype: float16
+
+  preserve_checkpoint_revisions: true
+  preserve_tokenizer_configuration: true
+
+execution:
+  batch_size: 1
+  device: cuda:0
+  gpu_family: NVIDIA_A100_40GB
+  attention_implementation: sdpa
+  both_models_resident_during_paired_timing: true
+  timing_repetitions: 3
+
+generation:
+  max_new_tokens: 64
+  do_sample: false
+  temperature: 1.0
+  top_p: 1.0
+  seed: 42
+  use_cache: true
+
+speculative:
+  primary_gamma: 4
+  sensitivity_gammas:
+    - 1
+    - 2
+    - 4
+    - 6
+    - 8
+
+  candidate_schedule: constant
+  assistant_confidence_threshold: 0.0
+
+correctness:
+  primary_reference_method: autoregressive
+  primary_reference_precision: float16
+
+  primary_metric: exact_generated_token_equivalence
+
+  preserve_generated_token_ids: true
+  preserve_generated_text: true
+
+  preserve_actual_output_length: true
+  preserve_first_mismatch_position: true
+
+  report_mismatches: true
+  exclude_mismatches_from_raw_reporting: false
+
+  benchmark_resampling_allowed: false
+
+evaluation:
+  dataset_manifest: docs/evaluation_dataset_manifest.json
+
+  dataset_manifest_sha256: edbfbe53847840d672824fbea211c56c0881461a5a5dad505c516ed87cd5ce9d
+
+  validation_manifest: docs/evaluation_validation_manifest.json
+
+  total_prompts: 300
+
+  diagnostic_subset:
+    count: 9
+    selection:
+      sort_by:
+        - input_tokens
+        - source_index
+      ranks:
+        - 0
+        - 49
+        - 99
+      per_dataset: true
+
+  previously_unused_subset:
+    count: 291
+
+  reporting_subsets:
+    - complete_frozen_benchmark
+    - numerical_diagnostic_subset
+    - previously_unused_subset
+
+  preserve_frozen_prompt_inventory: true
+  use_for_distillation_checkpoint_selection: false
+
+timing:
+  primary_metric: synchronized_wall_time_per_generated_token
+
+  include_model_prefill: true
+  include_generation: true
+
+  exclude_model_loading: true
+  exclude_tokenization: true
+  exclude_input_device_transfer: true
+  exclude_warmup: true
+  exclude_result_serialization: true
+
+  record_cuda_event_time: true
+  record_peak_allocated_memory: true
+  record_peak_reserved_memory: true
+
+  report_total_generation_wall_time: true
+
+historical_evidence:
+  preserve_bf16_experiments: true
+  pool_bf16_and_fp16_primary_timings: false
+
+  fp16_original:
+    path: results/diagnostics/configuration_fp16_sdpa_gamma4_20261214_231402_400683.json
+    sha256: 75cd4f4fe00f82d082d58f0cc56ed120e3e36b16474395c63ba0aeea529e9d1a
+
+  fp16_repeat:
+    path: results/diagnostics/configuration_fp16_sdpa_gamma4_20261214_232824_303276.json
+    sha256: 7f82a03c750e7def15f7d9d61ae8d7c174dbff8a9f9b61822deab3b411369b88
+
+training:
+  inference_precision_does_not_require_identical_training_precision: true
+
+limitations:
+  - FP16 exact equivalence established only on nine diagnostic prompts.
+  - Nine prompts contributed to numerical configuration selection.
+  - Remaining 291 prompts require independent evaluation.
+  - FP16 changes three of nine original BF16 autoregressive sequences.
+  - BF16 kernel-level divergence cause has not been fully isolated.
+  - Exact equivalence for other gamma values is not established.
+  - Exact equivalence for distilled or optimized inference is not established.
+  - Maximum output length of 64 tokens is a controlled workload limit.
+  - Diagnostic timings are not primary benchmark estimates.
