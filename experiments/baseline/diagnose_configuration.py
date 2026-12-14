@@ -21,6 +21,13 @@ from pathlib import Path
 import torch
 import transformers
 
+from transformers import AutoModelForCausalLM
+
+from src.model_loader import (
+    get_model_kwargs,
+    load_tokenizer,
+)
+
 from src.autoregressive import AutoregressiveGenerator
 from src.speculative import SpeculativeGenerator
 from src.generation import GenerationConfig
@@ -54,6 +61,11 @@ REPEAT = Path(
 )
 
 CONFIGURATIONS = {
+    "fp16_sdpa_gamma4": {
+        "attention": "sdpa",
+        "gamma": 4,
+        "precision": "float16",
+    },
     "sdpa_gamma1": {
         "attention": "sdpa",
         "gamma": 1,
@@ -128,6 +140,16 @@ def main():
     attention = settings["attention"]
     gamma = settings["gamma"]
 
+    precision = settings.get(
+        "precision",
+        "bfloat16",
+    )
+
+    dtype = {
+        "bfloat16": torch.bfloat16,
+        "float16": torch.float16,
+    }[precision]
+
     assert torch.cuda.is_available()
     assert torch.cuda.device_count() == 1
     assert torch.cuda.is_bf16_supported()
@@ -168,7 +190,11 @@ def main():
     ]
 
     artifact = {
-        "experiment_id": "E24d",
+        "experiment_id": (
+            "E24e"
+            if precision == "float16"
+            else "E24d"
+        ),
 
         "experiment_type":
             "controlled_configuration_diagnostic",
@@ -201,7 +227,16 @@ def main():
 
         "models": load_model_config(),
 
-        "precision": "bfloat16",
+        "precision": precision,
+
+        "effective_model_dtypes": {
+            "target": precision,
+            "draft": precision,
+        },
+
+        "precision_override": (
+            precision != "bfloat16"
+        ),
         "attention_implementation": attention,
         "gamma": gamma,
 
@@ -250,7 +285,7 @@ def main():
     print("Configuration:", args.configuration)
     print("Attention:", attention)
     print("Gamma:", gamma)
-    print("Precision: BF16")
+    print("Precision:", precision)
     print("Git commit:", commit)
     print("Artifact:", output)
 
@@ -258,11 +293,56 @@ def main():
 
         start = time.perf_counter()
 
-        sd = SpeculativeGenerator.from_pretrained(
-            device=DEVICE,
-            attn_implementation=attention,
-            gamma=gamma,
-        )
+        if precision == "bfloat16":
+
+            sd = SpeculativeGenerator.from_pretrained(
+                device=DEVICE,
+                attn_implementation=attention,
+                gamma=gamma,
+            )
+
+        else:
+
+            tokenizer = load_tokenizer()
+
+            model_config = load_model_config()
+
+            models = {}
+
+            for role in ["target", "draft"]:
+
+                kwargs = get_model_kwargs(
+                    role=role,
+                    device=DEVICE,
+                    attn_implementation=attention,
+                )
+
+                kwargs["torch_dtype"] = dtype
+
+                assert kwargs["local_files_only"]
+
+                print(
+                    "Loading:", role,
+                    "dtype:", kwargs["torch_dtype"],
+                    "revision:", kwargs["revision"],
+                )
+
+                models[role] = (
+                    AutoModelForCausalLM.from_pretrained(
+                        model_config[role]["model_id"],
+                        **kwargs,
+                    )
+                )
+
+                models[role].eval()
+
+            sd = SpeculativeGenerator(
+                target_model=models["target"],
+                draft_model=models["draft"],
+                tokenizer=tokenizer,
+                device=DEVICE,
+                gamma=gamma,
+            )
 
         torch.cuda.synchronize()
 
@@ -282,13 +362,28 @@ def main():
 
         for model in [sd.model, sd.draft_model]:
 
-            assert next(
-                model.parameters()
-            ).dtype == torch.bfloat16
+            assert all(
+                parameter.dtype == dtype
+                for parameter in model.parameters()
+            )
 
             assert model.config._attn_implementation == (
                 attention
             )
+
+        artifact["actual_parameter_dtypes"] = {
+            "target": str(
+                next(sd.model.parameters()).dtype
+            ),
+            "draft": str(
+                next(sd.draft_model.parameters()).dtype
+            ),
+        }
+
+        print(
+            "Actual parameter dtypes:",
+            artifact["actual_parameter_dtypes"],
+        )
 
         artifact["actual_attention_implementation"] = {
             "target":
