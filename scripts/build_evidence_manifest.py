@@ -58,15 +58,19 @@ ARTIFACTS = [
     },
 ]
 
-PENDING_RUNNERS = [
-    {
-        "evidence_id": "E20a",
-        "runner": (
-            "experiments/baseline/validate_stochastic.py"
-        ),
-        "status": "not_executed",
-    }
-]
+ARTIFACTS.append({
+    "evidence_id": "E20a",
+    "path": (
+        "results/baseline/"
+        "stochastic_validation_20261214_052948_729344.json"
+    ),
+    "runner": "experiments/baseline/validate_stochastic.py",
+    "classification": "preliminary_stochastic_validation",
+    "runner_recovered_retrospectively": False,
+})
+
+PENDING_RUNNERS = []
+
 
 
 def sha256(path):

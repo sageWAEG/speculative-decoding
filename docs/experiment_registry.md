@@ -214,39 +214,68 @@ compatibility, and generation metadata.
 Stochastic argument propagation is tested, but statistical
 distributional equivalence has not been established.
 
-## 6. Next experiment
+## 6. Completed stochastic experiment
 
 ### E20a: Preliminary stochastic execution validation
+
+Artifact:
+
+- results/baseline/stochastic_validation_20261214_052948_729344.json
 
 Runner:
 
 - experiments/baseline/validate_stochastic.py
 
-Configuration:
+Original execution:
 
+- Git revision: a774e64d09d285b439b9db0400cf707b61456dc1
+- Host: b-19-2
+- Slurm job: 77729
+- GPU: NVIDIA A100-SXM4-40GB
+- Runner committed before execution.
+- Both models resident during AR and SD.
 - Gamma: 4.
 - Temperature: 0.7.
 - Top-p: 0.9.
 - Configured top-k: 0.
-- Seeds: 42, 123, 2026.
-- Maximum new tokens: 64.
+- Seeds: [42, 123, 2026].
 - Three paired trials.
-- Repeat seed 42 separately for each method.
 
-Status:
+Results:
 
-- Runner created before execution.
-- Syntax and safe import passed.
-- Experiment configuration verified.
-- Model-level sampling configuration verified.
-- GPU execution pending.
+| Metric | AR | SD |
+|---|---:|---:|
+| Mean latency (ms/token) | 34.0071939323 | 31.7004011667 |
+| Latency SD (ms/token) | 0.0684861371 | 1.1106412865 |
+| Latency CV (%) | 0.2013872042 | 3.5035559349 |
+| Mean throughput (tok/s) | 29.4056224672 | 31.5706780519 |
+| Peak allocated memory (GiB) | 17.2819204330 | 17.2926273346 |
+
+Additional statistics:
+
+- Ratio-of-means speedup: 1.0727685670
+- Mean paired speedup: 1.0736787650
+- Paired speedup SD: 0.0389737288
+- Latency reduction: 6.7832493625%
+
+Correctness:
+
+- Both methods executed successfully.
+- All measured generations produced 64 tokens.
+- Same-method seed-42 reproducibility passed for AR and SD.
+- Cross-method token equality is not required.
+- Distributional equivalence was not tested.
+
+Classification: preliminary stochastic execution validation.
 
 Limitations:
 
-- Single-prompt execution validation.
+- Single prompt and three seeds.
+- Different sampled trajectories may affect latency.
 - Effective internal sampling distributions not audited.
-- Same-seed AR/SD token equality is not required.
-- Distributional equivalence is not established.
+- No acceptance or rejection-resampling instrumentation.
+- Not a dataset-level benchmark.
+- Greedy and stochastic experiments used different allocations.
 
 ## 7. Planned evidence collection
 
@@ -273,7 +302,7 @@ Limitations:
 | E17 | Isolated optimization speedup | Pending |
 | E18 | Factorial evaluation results | Pending |
 | E19 | Bottleneck shifts after distillation | Pending |
-| E20a | Stochastic execution validation | Pending |
+| E20a | Stochastic execution validation | Collected |
 | E20b | Extended stochastic evaluation | Pending |
 | E21 | Interaction effects and uncertainty | Pending |
 

@@ -1,6 +1,6 @@
 {
   "manifest_version": 1,
-  "generated_at_utc": "2026-12-14T05:14:08.714184+00:00",
+  "generated_at_utc": "2026-12-14T05:54:16.105859+00:00",
   "artifacts": [
     {
       "evidence_id": "E01-E03",
@@ -53,16 +53,22 @@
       "original_git_commit": "82e458d042317b06dae979086c9dad05a1678c74",
       "original_git_status": "M src/autoregressive.py\n?? src/speculative.py",
       "current_runner_sha256": "69602e427a2a82e31596aa979b739ed01f48aa25a8a08864f541a68047662c42"
-    }
-  ],
-  "pending_experiments": [
+    },
     {
       "evidence_id": "E20a",
+      "path": "results/baseline/stochastic_validation_20261214_052948_729344.json",
       "runner": "experiments/baseline/validate_stochastic.py",
-      "status": "not_executed",
+      "classification": "preliminary_stochastic_validation",
+      "runner_recovered_retrospectively": false,
+      "artifact_sha256": "aca811f95d7bc8476158dec9628f26349dfba2b77aefe8cceede146dbb710ea2",
+      "artifact_size_bytes": 28256,
+      "original_timestamp_utc": "2026-12-14T05:29:48.724513+00:00",
+      "original_git_commit": "a774e64d09d285b439b9db0400cf707b61456dc1",
+      "original_git_status": "",
       "current_runner_sha256": "4aa92bd6cb6a22ae1c133a2ef578e1d44e6766dae4fb3842e699bfb098e909d7"
     }
   ],
+  "pending_experiments": [],
   "notes": [
     "Original result files are not modified.",
     "Runner checksums describe current saved runners.",
