@@ -599,3 +599,91 @@ Input length and domain are partially confounded.
 
 No inference latency, acceptance, speedup,
 or component costs were measured.
+
+
+---
+
+## E23: Deterministic evaluation workload selection
+
+Execution revision:
+a4ede130d48351eaa5bd9b5e8ceaa5f0c4555413
+
+Original selection metadata:
+data/eval/selection_metadata.json
+
+Final dataset manifest:
+docs/evaluation_dataset_manifest.json
+
+Preparation implementation:
+scripts/prepare_evaluation_subsets.py
+
+Selection implementation:
+src/evaluation_selection.py
+
+Distribution analysis:
+analysis/plot_evaluation_subsets.py
+
+### Selection protocol
+
+- Seed 42.
+- Python random.Random.sample.
+- Independent RNG initialization per dataset.
+- Sampling without replacement.
+- Preserve original source text.
+- Retain lowest source index for exact duplicate prompts.
+- No input truncation.
+- Enforce the shared model context limit.
+- No acceptance-based or latency-based sample filtering.
+
+### Source accounting
+
+Source records: 12973.
+
+Exact duplicate exclusions: 2.
+
+Context exclusions: 0.
+
+Eligible records: 12971.
+
+Selected prompts: 300, comprising 100 per dataset.
+
+Globally distinct selected prompt hashes: 300.
+
+### Measured selected workload
+
+| Dataset | Eligible | Selected | Eligible mean | Selected mean | Relative difference | Selected tokens |
+|---|---:|---:|---:|---:|---:|---:|
+| humaneval | 164 | 100 | 132.292683 | 127.930000 | -3.297751% | 12793 |
+| gsm8k | 1319 | 100 | 63.695982 | 63.780000 | +0.131905% | 6378 |
+| cnn_dailymail | 11488 | 100 | 859.209088 | 902.850000 | +5.079196% | 90285 |
+
+Total selected input tokens: 109456.
+
+Maximum selected input length: 2180.
+
+Maximum planned sequence length: 2244.
+
+### Derived figures
+
+- F15d: Eligible versus selected input-length ECDFs.
+- F15e: Selected workload composition.
+
+### Validation
+
+Deterministic selection independently reproduced.
+
+Independent descriptive statistics verified.
+
+All frozen JSONL checksums verified.
+
+No frozen evaluation records modified.
+
+### Limitations
+
+Input length alone does not establish inference cost.
+
+Equal prompt counts do not imply equal computational workloads.
+
+Sample means alone do not establish representativeness.
+
+No GPU inference or distillation overlap checks performed.

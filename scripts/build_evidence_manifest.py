@@ -102,6 +102,14 @@ ARTIFACTS.append({
     "runner_recovered_retrospectively": False,
 })
 
+ARTIFACTS.append({
+    "evidence_id": "E23",
+    "path": "data/eval/selection_metadata.json",
+    "runner": "scripts/prepare_evaluation_subsets.py",
+    "classification": "deterministic_evaluation_workload_selection",
+    "runner_recovered_retrospectively": False,
+})
+
 PENDING_RUNNERS = []
 
 

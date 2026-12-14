@@ -1,6 +1,6 @@
 {
   "manifest_version": 1,
-  "generated_at_utc": "2026-12-14T18:32:10.455081+00:00",
+  "generated_at_utc": "2026-12-14T19:07:20.782763+00:00",
   "artifacts": [
     {
       "evidence_id": "E01-E03",
@@ -105,6 +105,19 @@
       "original_git_commit": "02c7a6ed983deb6682359983c5910ccca147a9d0",
       "original_git_status": "",
       "current_runner_sha256": "e622db0e88036c79fa7654f389f210a291ad401d5980eeee13358a8b82cd7544"
+    },
+    {
+      "evidence_id": "E23",
+      "path": "data/eval/selection_metadata.json",
+      "runner": "scripts/prepare_evaluation_subsets.py",
+      "classification": "deterministic_evaluation_workload_selection",
+      "runner_recovered_retrospectively": false,
+      "artifact_sha256": "4bc4a02b5c2cebfcadf37c29dd6f041503e0b809066930d57d346db4ecfc3c1a",
+      "artifact_size_bytes": 93287,
+      "original_timestamp_utc": "2026-12-14T18:55:54.954251+00:00",
+      "original_git_commit": "a4ede130d48351eaa5bd9b5e8ceaa5f0c4555413",
+      "original_git_status": null,
+      "current_runner_sha256": "67cbf8501c38616d0cc2a38d674b1bbbfd0d8dff3dc8c7d9bfb97e7f49a47e99"
     }
   ],
   "pending_experiments": [],
