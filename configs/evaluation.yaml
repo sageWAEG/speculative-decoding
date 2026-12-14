@@ -6,6 +6,14 @@ selection:
   seed: 42
   samples_per_dataset: 100
   without_replacement: true
+  algorithm: python_random_sample
+  rng_scope: independent_per_dataset
+  duplicate_policy: keep_lowest_source_index
+  duplicate_scope: within_dataset
+  sampling_population_order: ascending_source_index
+  serialization_order: ascending_source_index
+  performance_based_selection: false
+  allow_posthoc_resampling: false
 datasets:
   humaneval:
     repository: openai/openai_humaneval
