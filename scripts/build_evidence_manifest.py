@@ -91,6 +91,17 @@ ARTIFACTS.append({
     "runner_recovered_retrospectively": False,
 })
 
+ARTIFACTS.append({
+    "evidence_id": "E22",
+    "path": (
+        "results/evaluation/"
+        "input_lengths_20261214_181342_154898.json"
+    ),
+    "runner": "analysis/analyze_input_lengths.py",
+    "classification": "cpu_evaluation_workload_characterization",
+    "runner_recovered_retrospectively": False,
+})
+
 PENDING_RUNNERS = []
 
 

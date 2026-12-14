@@ -1,0 +1,309 @@
+{
+  "evidence_id": "E22",
+  "classification": "cpu_evaluation_workload_characterization",
+  "created_utc": "2026-12-14T18:32:20.552899+00:00",
+  "source_artifact": {
+    "path": "results/evaluation/input_lengths_20261214_181342_154898.json",
+    "bytes": 4120321,
+    "sha256": "7e18d6158bb9f3ac7d087f7a544fe0857957529af05b7718cd6bce42b5e82c1d"
+  },
+  "execution_revision": "02c7a6ed983deb6682359983c5910ccca147a9d0",
+  "execution_working_tree_clean": true,
+  "analysis_implementation": {
+    "path": "analysis/analyze_input_lengths.py",
+    "bytes": 11716,
+    "sha256": "e622db0e88036c79fa7654f389f210a291ad401d5980eeee13358a8b82cd7544"
+  },
+  "plotting_implementation": {
+    "path": "analysis/plot_input_lengths.py",
+    "bytes": 6210,
+    "sha256": "8469cbbacf79a2eb2f1e58f3cfc47f22452968ef268f8c5b72ec3bb0746a2146"
+  },
+  "historical_evaluation_configuration": {
+    "path": "configs/evaluation.yaml",
+    "git_commit": "02c7a6ed983deb6682359983c5910ccca147a9d0",
+    "sha256": "2210a05d272f9ca0b9ab135840a4ba7a62c9fa9d9f96df8a28be8dc522b64a5b"
+  },
+  "updated_evaluation_configuration": {
+    "path": "configs/evaluation.yaml",
+    "bytes": 2185,
+    "sha256": "89aa2594712a3d048298909d7961f92a7061ab8bd2dbc7dfff6e763015d2657d"
+  },
+  "input_policy": {
+    "measure_token_lengths": true,
+    "max_input_tokens": null,
+    "truncation_policy": "none",
+    "enforce_model_context_limit": true,
+    "shared_model_context_limit": 131072,
+    "length_analysis_artifact": "results/evaluation/input_lengths_20261214_181342_154898.json",
+    "length_analysis_sha256": "7e18d6158bb9f3ac7d087f7a544fe0857957529af05b7718cd6bce42b5e82c1d"
+  },
+  "software": {
+    "matplotlib": "3.10.1",
+    "numpy": "1.26.4"
+  },
+  "dataset_summaries": {
+    "humaneval": {
+      "num_records": 164,
+      "min": 39,
+      "max": 392,
+      "mean": 132.29268292682926,
+      "median": 118.0,
+      "sample_std": 64.3509335248408,
+      "p25": 87.75,
+      "p50": 118.0,
+      "p75": 155.75,
+      "p90": 226.70000000000002,
+      "p95": 271.09999999999997,
+      "p99": 312.07000000000005,
+      "iqr": 68.0,
+      "total_input_tokens": 21696,
+      "context_limit_violations": 0,
+      "above_input_thresholds": {
+        "128": {
+          "count": 68,
+          "percent": 41.46341463414634
+        },
+        "256": {
+          "count": 11,
+          "percent": 6.7073170731707314
+        },
+        "512": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "1024": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "2048": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "4096": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "8192": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "16384": {
+          "count": 0,
+          "percent": 0.0
+        }
+      },
+      "unique_prompt_hashes": 164,
+      "duplicate_prompt_occurrences": 0
+    },
+    "gsm8k": {
+      "num_records": 1319,
+      "min": 27,
+      "max": 190,
+      "mean": 63.69598180439727,
+      "median": 60.0,
+      "sample_std": 21.77459171227766,
+      "p25": 47.0,
+      "p50": 60.0,
+      "p75": 75.0,
+      "p90": 94.0,
+      "p95": 107.09999999999991,
+      "p99": 129.0,
+      "iqr": 28.0,
+      "total_input_tokens": 84015,
+      "context_limit_violations": 0,
+      "above_input_thresholds": {
+        "128": {
+          "count": 15,
+          "percent": 1.1372251705837755
+        },
+        "256": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "512": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "1024": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "2048": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "4096": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "8192": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "16384": {
+          "count": 0,
+          "percent": 0.0
+        }
+      },
+      "unique_prompt_hashes": 1319,
+      "duplicate_prompt_occurrences": 0
+    },
+    "cnn_dailymail": {
+      "num_records": 11490,
+      "min": 70,
+      "max": 3099,
+      "mean": 859.2586597040905,
+      "median": 772.0,
+      "sample_std": 438.49126546773164,
+      "p25": 527.0,
+      "p50": 772.0,
+      "p75": 1094.0,
+      "p90": 1492.0,
+      "p95": 1749.5499999999993,
+      "p99": 2140.0,
+      "iqr": 567.0,
+      "total_input_tokens": 9872882,
+      "context_limit_violations": 0,
+      "above_input_thresholds": {
+        "128": {
+          "count": 11476,
+          "percent": 99.8781549173194
+        },
+        "256": {
+          "count": 11213,
+          "percent": 97.58920800696258
+        },
+        "512": {
+          "count": 8800,
+          "percent": 76.58833768494343
+        },
+        "1024": {
+          "count": 3352,
+          "percent": 29.17319408181027
+        },
+        "2048": {
+          "count": 198,
+          "percent": 1.723237597911227
+        },
+        "4096": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "8192": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "16384": {
+          "count": 0,
+          "percent": 0.0
+        }
+      },
+      "unique_prompt_hashes": 11488,
+      "duplicate_prompt_occurrences": 2
+    }
+  },
+  "combined_summary": {
+    "num_records": 12973,
+    "min": 27,
+    "max": 3099,
+    "mean": 769.1816079549834,
+    "median": 705.0,
+    "sample_std": 483.02781337736565,
+    "p25": 433.0,
+    "p50": 705.0,
+    "p75": 1039.0,
+    "p90": 1444.0,
+    "p95": 1706.3999999999996,
+    "p99": 2119.1200000000026,
+    "iqr": 606.0,
+    "total_input_tokens": 9978593,
+    "context_limit_violations": 0,
+    "above_input_thresholds": {
+      "128": {
+        "count": 11559,
+        "percent": 89.10043937408464
+      },
+      "256": {
+        "count": 11224,
+        "percent": 86.51815308718106
+      },
+      "512": {
+        "count": 8800,
+        "percent": 67.8331920141833
+      },
+      "1024": {
+        "count": 3352,
+        "percent": 25.838279503584367
+      },
+      "2048": {
+        "count": 198,
+        "percent": 1.5262468203191244
+      },
+      "4096": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "8192": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "16384": {
+        "count": 0,
+        "percent": 0.0
+      }
+    }
+  },
+  "derived_artifacts": {
+    "pdf_figures": [
+      {
+        "path": "figures/input_lengths/F15a_input_length_histograms.pdf",
+        "bytes": 18210,
+        "sha256": "3338a8ab972e14d5187773479bb92418e32ea3b37314f2b8be11b6c8c03b7c6f"
+      },
+      {
+        "path": "figures/input_lengths/F15b_input_length_boxplots.pdf",
+        "bytes": 14331,
+        "sha256": "7157d5617e6fccac41e3bd9172f0daab41fbd4543005b9d4c916970bbc9c7d56"
+      },
+      {
+        "path": "figures/input_lengths/F15c_input_length_ecdf.pdf",
+        "bytes": 35872,
+        "sha256": "c664bc1495d5d0e5cf9de295fb8baea54ed73c7f09bb00f220635e24b80260d8"
+      }
+    ],
+    "png_figures": [
+      {
+        "path": "figures/input_lengths/F15a_input_length_histograms.png",
+        "bytes": 198207,
+        "sha256": "3dcd036bb0c5673e6ea506e20ac3d37491d94ae5ef125fbccab3224c85ebab02"
+      },
+      {
+        "path": "figures/input_lengths/F15b_input_length_boxplots.png",
+        "bytes": 52680,
+        "sha256": "c7e594e61317cb5a6209a7a97b994c5b805526b3fc3b285ac6ebe33f3309de5c"
+      },
+      {
+        "path": "figures/input_lengths/F15c_input_length_ecdf.png",
+        "bytes": 114424,
+        "sha256": "707350883811c82f1ec4cc5e12a5d7e4da62143cf8737167f3583793dc82e7fc"
+      }
+    ],
+    "summary_csv": {
+      "path": "figures/input_lengths/input_length_summary.csv",
+      "bytes": 606,
+      "sha256": "32ac2ab0d96f7ce9fe1aa0d8b359e26f015ce27300c783905b2b3b18f3a869f1"
+    }
+  },
+  "regeneration_command": "MPLBACKEND=Agg python -m analysis.plot_input_lengths",
+  "limitations": [
+    "CPU-based descriptive analysis, not inference timing.",
+    "All source records included, including duplicates.",
+    "Final evaluation subsets not yet selected.",
+    "Combined statistics weighted by source dataset sizes.",
+    "Input length and task domain are partially confounded.",
+    "Context validity does not establish GPU memory feasibility.",
+    "Figure visual inspection remains pending.",
+    "Regenerated PDF metadata may change checksums."
+  ]
+}

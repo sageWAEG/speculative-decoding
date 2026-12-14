@@ -1,6 +1,6 @@
 {
   "manifest_version": 1,
-  "generated_at_utc": "2026-12-14T10:12:43.514957+00:00",
+  "generated_at_utc": "2026-12-14T18:32:10.455081+00:00",
   "artifacts": [
     {
       "evidence_id": "E01-E03",
@@ -92,6 +92,19 @@
       "original_git_commit": "10faef3c286888653412054e5fea884a379ddd34",
       "original_git_status": "",
       "current_runner_sha256": "49846030adf1b29a86cfc2b42c8bcafbfb7a0f62f3d4787887a3fdc87e2d8179"
+    },
+    {
+      "evidence_id": "E22",
+      "path": "results/evaluation/input_lengths_20261214_181342_154898.json",
+      "runner": "analysis/analyze_input_lengths.py",
+      "classification": "cpu_evaluation_workload_characterization",
+      "runner_recovered_retrospectively": false,
+      "artifact_sha256": "7e18d6158bb9f3ac7d087f7a544fe0857957529af05b7718cd6bce42b5e82c1d",
+      "artifact_size_bytes": 4120321,
+      "original_timestamp_utc": "2026-12-14T18:13:42.154898+00:00",
+      "original_git_commit": "02c7a6ed983deb6682359983c5910ccca147a9d0",
+      "original_git_status": "",
+      "current_runner_sha256": "e622db0e88036c79fa7654f389f210a291ad401d5980eeee13358a8b82cd7544"
     }
   ],
   "pending_experiments": [],

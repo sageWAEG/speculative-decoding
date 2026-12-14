@@ -62,7 +62,11 @@ correctness:
 input_policy:
   measure_token_lengths: true
   max_input_tokens: null
-  truncation_policy: pending_length_analysis
+  truncation_policy: none
+  enforce_model_context_limit: true
+  shared_model_context_limit: 131072
+  length_analysis_artifact: results/evaluation/input_lengths_20261214_181342_154898.json
+  length_analysis_sha256: 7e18d6158bb9f3ac7d087f7a544fe0857957529af05b7718cd6bce42b5e82c1d
 training_separation:
   evaluation_prompts_excluded_from_distillation: true
   check_training_overlap: true

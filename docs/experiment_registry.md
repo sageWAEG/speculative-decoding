@@ -515,3 +515,87 @@ in every timing repetition.
 - Error bars describe sample standard deviation.
 - The best gamma is specific to the tested configuration.
 - Final visual inspection of figures remains pending.
+
+
+---
+
+## E22: Evaluation workload characterization
+
+Artifact: results/evaluation/input_lengths_20261214_181342_154898.json
+
+Execution revision: 02c7a6ed983deb6682359983c5910ccca147a9d0
+
+Analysis implementation:
+analysis/analyze_input_lengths.py
+
+Plotting implementation:
+analysis/plot_input_lengths.py
+
+Derived artifact manifest:
+docs/input_length_analysis_manifest.json
+
+### Method
+
+- CPU-only analysis.
+- Pinned target tokenizer.
+- Identical tokenizer arguments to the inference pipeline.
+- All 12973 source records included.
+- Original source text and formatting preserved.
+- No model weights loaded.
+- No truncation or sample selection.
+- Linear percentile interpolation.
+
+### Measured input token lengths
+
+| Dataset | Records | Min | Mean | Median | SD | P95 | P99 | Max |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| humaneval | 164 | 39 | 132.2927 | 118.00 | 64.3509 | 271.10 | 312.07 | 392 |
+| gsm8k | 1319 | 27 | 63.6960 | 60.00 | 21.7746 | 107.10 | 129.00 | 190 |
+| cnn_dailymail | 11490 | 70 | 859.2587 | 772.00 | 438.4913 | 1749.55 | 2140.00 | 3099 |
+
+### Hypothetical context filtering
+
+| Input cap | HumanEval excluded | GSM8K excluded | CNN/DM excluded |
+|---:|---:|---:|---:|
+| 128 | 68 (41.4634%) | 15 (1.1372%) | 11476 (99.8782%) |
+| 256 | 11 (6.7073%) | 0 (0.0000%) | 11213 (97.5892%) |
+| 512 | 0 (0.0000%) | 0 (0.0000%) | 8800 (76.5883%) |
+| 1024 | 0 (0.0000%) | 0 (0.0000%) | 3352 (29.1732%) |
+| 2048 | 0 (0.0000%) | 0 (0.0000%) | 198 (1.7232%) |
+| 4096 | 0 (0.0000%) | 0 (0.0000%) | 0 (0.0000%) |
+
+### Context validation
+
+Shared configured model context limit: 131072.
+
+Maximum measured input: 3099 tokens.
+
+Maximum new tokens: 64.
+
+Maximum possible sequence length: 3163.
+
+Context-limit violations: 0.
+
+### Configuration decision
+
+Preserve complete prompts without truncation.
+Enforce the shared model context limit.
+
+Actual GPU memory feasibility will be checked
+during a long-input inference pilot.
+
+### Derived figures
+
+- F15a: Per-domain input token-length histograms.
+- F15b: Cross-domain token-length box plots.
+- F15c: Empirical cumulative distributions.
+
+### Limitations
+
+This analysis describes the full source datasets,
+not the final selected evaluation subsets.
+
+Input length and domain are partially confounded.
+
+No inference latency, acceptance, speedup,
+or component costs were measured.
