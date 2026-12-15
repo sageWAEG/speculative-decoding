@@ -1,0 +1,147 @@
+{
+  "decision_id": "phase4_final_draft_selection",
+  "status": "selected",
+  "selected_model": "B1",
+  "method": "hard_target_response_ce",
+  "model_path": "checkpoints/distillation/student_merged_fp16",
+  "model_weights_sha256": "605c2248932857ad56f2d0cc7e6c6661b332622b74c5ef78be087ea3383dfa0b",
+  "selected_training_checkpoint": 312,
+  "factorial_configurations": [
+    "B",
+    "D"
+  ],
+  "original_selection_rule_satisfied": false,
+  "original_eligible_models": [],
+  "original_selection_result": null,
+  "selection_policy": "post_hoc_parsimony",
+  "selection_rationale": [
+    "No established hybrid latency advantage on development workload.",
+    "Hard KD has lower training cost.",
+    "Hard KD preserves the original research treatment.",
+    "Hard KD has stronger pooled performance point estimates in E15b."
+  ],
+  "development_results": {
+    "B1": {
+      "prompts": 250,
+      "reference_matches": 239,
+      "total_emitted_tokens": 12457,
+      "total_generation_seconds": 379.6151537770023,
+      "pooled_latency_ms_per_token": 30.47404301011498,
+      "mean_latency_ms_per_token": 33.048211796370005,
+      "pooled_tokens_per_second": 32.814812254090434,
+      "maximum_peak_allocated_gib": 17.405532360076904
+    },
+    "B2": {
+      "prompts": 250,
+      "reference_matches": 240,
+      "total_emitted_tokens": 12457,
+      "total_generation_seconds": 378.90445259999683,
+      "pooled_latency_ms_per_token": 30.41699065585589,
+      "mean_latency_ms_per_token": 33.41349150402789,
+      "pooled_tokens_per_second": 32.876362139641174,
+      "maximum_peak_allocated_gib": 17.405532360076904
+    }
+  },
+  "development_correctness": {
+    "B1_mismatches": 11,
+    "B2_mismatches": 10,
+    "shared_mismatches": 10,
+    "B1_only_mismatches": 1,
+    "B2_only_mismatches": 0,
+    "both_match_reference": 239,
+    "at_least_one_matches_reference": 240,
+    "B1_B2_exact_output_agreement": 249
+  },
+  "development_all_prompts_performance": {
+    "prompts": 250,
+    "bootstrap_replicates": 10000,
+    "seed": 42,
+    "metrics": {
+      "B1_pooled_latency": {
+        "estimate": 30.474043010114983,
+        "ci95_low": 29.81662084478553,
+        "ci95_high": 31.164109632145465
+      },
+      "B2_pooled_latency": {
+        "estimate": 30.41699065585589,
+        "ci95_low": 29.77167200822878,
+        "ci95_high": 31.07429761270822
+      },
+      "B1_to_B2_pooled_speedup": {
+        "estimate": 1.001875673859541,
+        "ci95_low": 0.9937036532198352,
+        "ci95_high": 1.010237386169411
+      },
+      "B1_mean_latency": {
+        "estimate": 33.04821179636998,
+        "ci95_low": 31.84268801447637,
+        "ci95_high": 34.423530126575855
+      },
+      "B2_mean_latency": {
+        "estimate": 33.413491504027895,
+        "ci95_low": 32.02744899827132,
+        "ci95_high": 35.01201657724378
+      },
+      "B1_to_B2_mean_speedup": {
+        "estimate": 0.9890678976899532,
+        "ci95_low": 0.9692301734785106,
+        "ci95_high": 1.0056292292074864
+      }
+    },
+    "B1_faster_prompts": 136,
+    "B2_faster_prompts": 114
+  },
+  "development_common_correct_performance": {
+    "prompts": 239,
+    "bootstrap_replicates": 10000,
+    "seed": 42,
+    "metrics": {
+      "B1_pooled_latency": {
+        "estimate": 30.439936053164757,
+        "ci95_low": 29.754482639099596,
+        "ci95_high": 31.160098404432052
+      },
+      "B2_pooled_latency": {
+        "estimate": 30.36574834253137,
+        "ci95_low": 29.70561390988525,
+        "ci95_high": 31.066990862720733
+      },
+      "B1_to_B2_pooled_speedup": {
+        "estimate": 1.0024431378998646,
+        "ci95_low": 0.994018565803046,
+        "ci95_high": 1.0109739729866325
+      },
+      "B1_mean_latency": {
+        "estimate": 33.07247259003354,
+        "ci95_low": 31.78286686408893,
+        "ci95_high": 34.53059009944517
+      },
+      "B2_mean_latency": {
+        "estimate": 33.44131290774346,
+        "ci95_low": 31.95056333967896,
+        "ci95_high": 35.13590055205931
+      },
+      "B1_to_B2_mean_speedup": {
+        "estimate": 0.9889705192278946,
+        "ci95_low": 0.9686138212455113,
+        "ci95_high": 1.0067434112561644
+      }
+    },
+    "B1_faster_prompts": 130,
+    "B2_faster_prompts": 109
+  },
+  "development_artifact_sha256": "c8cc08a92d7223681838c0a929cde06d6035d11b508b6e179ee2cf9d2bc0177f",
+  "development_analysis_sha256": "8bcc035764fa66b8085b985d72e68c2bf10d5f5b2f2125a1d027ba3ad122893e",
+  "universal_exact_equivalence_established": false,
+  "mismatch_cause_confirmed": false,
+  "additional_kd_training_planned": false,
+  "hybrid_model_preserved": true,
+  "factorial_reporting_requirements": [
+    "Report all-prompt performance.",
+    "Report exact target-reference agreement.",
+    "Report common-correct subset performance.",
+    "Use fresh matched timing measurements.",
+    "Retain divergent prompts in raw evidence.",
+    "Preserve the original primary latency metric."
+  ]
+}

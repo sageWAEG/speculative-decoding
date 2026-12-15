@@ -432,3 +432,108 @@ Full merged model weights remain in scratch.
 
 Final model selection and final evidence inventory
 update remain pending E15c.
+
+## E15c development evaluation and final model selection
+
+The development evaluation used 250 existing validation
+prompts, with fresh FP16 autoregressive target references.
+
+A total of 750 generation runs completed.
+
+Neither distilled model satisfied the original strict
+250/250 exact-reference eligibility requirement.
+
+### Development results
+
+| Metric | Hard KD | Hybrid KD |
+|---|---:|---:|
+| Exact reference matches | 239/250 | 240/250 |
+| Pooled latency (ms/token) | 30.474043 | 30.416991 |
+| Mean latency (ms/token) | 33.048212 | 33.413492 |
+| Total emitted tokens | 12457 | 12457 |
+
+The models produced identical output sequences on
+249 of 250 prompts.
+
+Ten mismatches were shared by both models, one occurred
+only in hard KD, and none occurred only in hybrid KD.
+
+There were 239 common-correct prompts.
+
+Four shared mismatches changed output length.
+
+The shared divergences suggest a common verification
+or numerical mechanism, but their precise cause
+has not been established.
+
+### Paired development bootstrap
+
+10,000 paired prompt-level bootstrap replicates,
+seed 42, percentile 95% confidence intervals.
+
+| Population | Metric | B1/B2 speedup | 95% CI |
+|---|---|---:|---:|
+| All 250 | Pooled | 1.001876 | [0.993704, 1.010237] |
+| All 250 | Mean | 0.989068 | [0.969230, 1.005629] |
+| Common-correct 239 | Pooled | 1.002443 | [0.994019, 1.010974] |
+| Common-correct 239 | Mean | 0.988971 | [0.968614, 1.006743] |
+
+No interval establishes a clear latency advantage
+for either distilled variant.
+
+The development prompts were also used for checkpoint
+selection, so they are not an independent test set.
+
+Only one timing repetition was used per prompt.
+The bootstrap does not capture allocation-level
+timing variation.
+
+### Final model-selection decision
+
+Select B1, the hard-target distilled draft, for
+configurations B and D.
+
+This is an explicitly post-hoc parsimony decision
+because the original strict eligibility rule failed.
+
+Hard KD is selected for its lower training cost,
+simpler objective, continuity with the original
+research treatment, and absence of an established
+hybrid performance advantage on development data.
+
+This decision does not establish that hard KD
+is statistically superior or universally preferable.
+
+The original E15c null selection is preserved.
+
+See docs/final_draft_selection.json for the frozen
+model identity and complete selection rationale.
+
+Hybrid KD remains a completed scientific ablation.
+
+No further KD training or evaluation experiments
+are planned before execution optimization.
+
+### Correctness policy for subsequent experiments
+
+Report all evaluated prompts and their exact
+reference agreement.
+
+Also report performance on the common-correct
+subset shared across factorial configurations.
+
+Do not silently discard divergent prompts.
+
+Do not claim universal exact greedy equivalence.
+
+### Development evidence
+
+Evaluation:
+results/distillation/development_selection/development_selection.json
+
+Analysis:
+results/distillation/development_selection/development_analysis.json
+
+Analysis source:
+analysis/analyze_development_selection.py
+
