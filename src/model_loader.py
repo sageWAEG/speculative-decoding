@@ -32,6 +32,7 @@ def get_model_kwargs(
     role: str,
     device: str = "cuda:0",
     attn_implementation: str = "sdpa",
+    dtype_override: str | None = None,
 ) -> dict[str, Any]:
     """Build reproducible model-loading arguments."""
 
@@ -44,7 +45,11 @@ def get_model_kwargs(
 
     return {
         "revision": entry["revision"],
-        "torch_dtype": resolve_dtype(entry["dtype"]),
+        "torch_dtype": resolve_dtype(
+            entry["dtype"]
+            if dtype_override is None
+            else dtype_override
+        ),
         "device_map": {"": device},
         "local_files_only": True,
         "trust_remote_code": loading["trust_remote_code"],
@@ -82,6 +87,7 @@ def load_model(
     role: str,
     device: str = "cuda:0",
     attn_implementation: str = "sdpa",
+    dtype_override: str | None = None,
 ):
     """Load a pinned causal language model for inference."""
 
@@ -89,6 +95,7 @@ def load_model(
         role=role,
         device=device,
         attn_implementation=attn_implementation,
+        dtype_override=dtype_override,
     )
 
     config = load_model_config()
@@ -114,6 +121,8 @@ def load_model(
 def load_model_pair(
     device: str = "cuda:0",
     attn_implementation: str = "sdpa",
+    target_dtype_override: str | None = None,
+    draft_dtype_override: str | None = None,
 ):
     """Load target, draft, and shared tokenizer."""
 
@@ -123,12 +132,14 @@ def load_model_pair(
         role="target",
         device=device,
         attn_implementation=attn_implementation,
+        dtype_override=target_dtype_override,
     )
 
     draft = load_model(
         role="draft",
         device=device,
         attn_implementation=attn_implementation,
+        dtype_override=draft_dtype_override,
     )
 
     if target.config.vocab_size != draft.config.vocab_size:
