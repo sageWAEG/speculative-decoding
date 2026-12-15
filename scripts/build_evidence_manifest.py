@@ -121,6 +121,53 @@ ARTIFACTS.append({
     "runner_recovered_retrospectively": False,
 })
 
+ARTIFACTS.extend([
+    {
+        "evidence_id": "E25",
+        "path": (
+            "results/diagnostics/"
+            "primary_inference_validation_"
+            "20261215_012153_430747.json"
+        ),
+        "runner": (
+            "experiments/baseline/"
+            "validate_primary_inference.py"
+        ),
+        "classification": "primary_fp16_implementation_validation",
+        "runner_recovered_retrospectively": False,
+        "primary_performance_measurement": False,
+    },
+    {
+        "evidence_id": "E05a",
+        "path": (
+            "results/references/"
+            "reference_generation_metadata.json"
+        ),
+        "runner": (
+            "experiments/baseline/"
+            "generate_references.py"
+        ),
+        "classification": "frozen_target_ar_references",
+        "runner_recovered_retrospectively": False,
+        "primary_performance_measurement": False,
+    },
+    {
+        "evidence_id": "E04c/E05b",
+        "path": (
+            "results/baseline/primary_gamma4/"
+            "benchmark_gamma4.json"
+        ),
+        "runner": (
+            "experiments/baseline/"
+            "benchmark_primary.py"
+        ),
+        "classification": "primary_paired_latency_correctness_benchmark",
+        "runner_recovered_retrospectively": False,
+        "primary_performance_measurement": True,
+    },
+])
+
+
 NUMERICAL_MANIFEST = (
     ROOT / "docs/numerical_correctness_manifest.json"
 )

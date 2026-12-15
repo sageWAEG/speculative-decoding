@@ -1107,3 +1107,127 @@ not final held-out benchmark performance.
 
 The original numerical correctness manifest remains
 unchanged as the historical source for this analysis.
+
+
+## E25: Primary FP16 inference implementation validation
+
+Status: Completed.
+
+Runner:
+experiments/baseline/validate_primary_inference.py
+
+Raw artifact:
+results/diagnostics/primary_inference_validation_20261215_012153_430747.json
+
+Completed generations: 27.
+Historical token matches: 27/27.
+Historical decoded-text matches: 27/27.
+
+Target-only AR versus paired AR: 9/9.
+Paired AR versus paired SD: 9/9.
+
+Classification: implementation diagnostic.
+Not a primary performance benchmark.
+
+
+## E05a: Frozen target AR references
+
+Status: Completed.
+
+Runner:
+experiments/baseline/generate_references.py
+
+Metadata:
+results/references/reference_generation_metadata.json
+
+Registered manifest:
+docs/target_reference_manifest.json
+
+Completed references: 300/300.
+Historical diagnostic matches: 9/9.
+Generated output tokens: 14,825.
+
+All references use pinned target-only FP16 inference,
+SDPA, batch size one and greedy decoding.
+
+The references establish model-output equivalence
+rather than task-level ground truth.
+
+
+## E04c/E05b: Primary paired baseline evaluation
+
+Status: Completed with preserved correctness mismatches.
+
+Runner:
+experiments/baseline/benchmark_primary.py
+
+Raw artifact:
+results/baseline/primary_gamma4/benchmark_gamma4.json
+
+Registered manifest:
+docs/primary_baseline_manifest.json
+
+Configuration:
+- Original target and original draft.
+- FP16 inference.
+- SDPA.
+- Gamma=4.
+- Batch size one.
+- Both models resident.
+- Three timing repetitions per prompt.
+- 300 frozen prompts.
+- Alternating paired execution order.
+
+Completed pairs: 900/900.
+Completed generations: 1,800.
+AR reference matches: 900/900.
+SD reference matches: 879/900.
+Fully matching prompts: 293/300.
+
+Primary unconditional speedup: 1.013750x.
+
+Domain speedups:
+- HumanEval: 1.143162x.
+- GSM8K: 0.898990x.
+- CNN/DailyMail: 1.025922x.
+
+Maximum peak allocated GPU memory: 17.847214 GiB.
+
+All seven divergent prompts remain in the raw evidence.
+
+E04c and E05b share one execution and raw artifact.
+
+
+### Derived analysis
+
+Implementation:
+analysis/analyze_primary_baseline.py
+
+Output:
+results/baseline/primary_gamma4/scientific_analysis.json
+
+Figures:
+- F17a: Primary latency, speedup and exact equivalence.
+- F17b: Input/output-length-dependent speedup.
+- F17c: Per-prompt speedup distributions.
+
+Figure and derived evidence checksums are registered
+in docs/primary_baseline_manifest.json.
+
+Visual inspection remains pending.
+
+
+## Phase 2 closure
+
+Baseline implementation, numerical protocol selection,
+frozen reference generation and primary benchmark
+execution are complete.
+
+The baseline establishes the motivation for component
+profiling, draft distillation and execution optimization.
+
+Residual numerical mismatches are documented rather
+than excluded or concealed.
+
+Future experiments retain the frozen prompt inventory
+and compare against the established FP16 AR references.

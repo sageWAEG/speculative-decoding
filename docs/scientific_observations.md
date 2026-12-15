@@ -1955,3 +1955,204 @@ scientific observations.
 
 The measurements remain preliminary diagnostic
 evidence rather than primary benchmark estimates.
+
+
+# 14. Primary FP16 baseline establishment
+
+## Implementation validation (E25)
+
+### Observation O88: Historical FP16 output reproduction
+
+All 27 generations from the reusable primary inference
+factories reproduce the historical FP16 token sequences
+and decoded texts across nine diagnostic prompts.
+
+### Observation O89: Target-only reference feasibility
+
+Target-only AR and paired AR agree on all nine
+diagnostic prompts. This supports target-only reference
+generation without keeping the draft resident.
+
+### Observation O90: Paired implementation equivalence
+
+The reusable paired FP16 implementation preserves
+exact AR/SD equivalence on all nine diagnostic prompts.
+
+### Observation O91: Target-only memory allocation
+
+Maximum observed target-only AR allocation is
+15.473866 GiB, compared with 17.776726 GiB for paired AR.
+
+The difference between observed maxima is 2.302861 GiB.
+
+### Observation O92: Paired speculative memory allocation
+
+Maximum observed paired SD allocation is 17.846284 GiB,
+approximately 0.069558 GiB above paired AR.
+
+These differences are not isolated memory-component
+measurements.
+
+### Observation O93: Allocated and reserved memory differ
+
+After target-only model release, allocated memory is
+0.007935 GiB while reserved memory remains 14.958984 GiB.
+
+The subsequent paired model loading and generation
+complete successfully. The reason for retained allocator
+reservation is not established.
+
+
+## Frozen target references (E05a)
+
+### Observation O94: Complete FP16 AR reference workload
+
+All 300 frozen prompts produce target-only FP16 AR
+references. All nine historical diagnostic outputs
+are reproduced exactly.
+
+### Observation O95: Domain-dependent output length
+
+The generated reference workload contains 14,825
+output tokens:
+
+- HumanEval: 3,922 tokens.
+- GSM8K: 5,242 tokens.
+- CNN/DailyMail: 5,661 tokens.
+
+Mean output lengths are 39.22, 52.42 and 56.61 tokens,
+respectively.
+
+### Observation O96: Variable stopping behavior
+
+The number of outputs reaching the 64-token cap is
+31 for HumanEval, 68 for GSM8K and 85 for CNN/DailyMail.
+
+Short completions remain part of the benchmark.
+The experiment measures controlled inference latency,
+not full-task completion accuracy.
+
+
+## Primary baseline evaluation (E04c/E05b)
+
+### Observation O97: Complete primary benchmark
+
+The experiment completes 900 paired trials across
+300 prompts and three repetitions, producing 1,800
+measured generations.
+
+### Observation O98: AR reference reproducibility
+
+All 900 paired AR generations reproduce the frozen
+target AR token sequences.
+
+### Observation O99: Residual FP16 speculative divergence
+
+Speculative decoding reproduces the frozen references
+in 879 of 900 paired trials (97.6667%).
+
+Exactly 293 of 300 prompts match in all repetitions.
+Seven prompts diverge in every repetition.
+
+FP16 does not establish universal exact equivalence.
+
+### Observation O100: Domain-dependent correctness
+
+HumanEval: 300/300 matching pairs.
+GSM8K: 282/300 matching pairs.
+CNN/DailyMail: 297/300 matching pairs.
+
+Six GSM8K prompts and one CNN/DailyMail prompt diverge.
+
+### Observation O101: Diagnostic subset limitations
+
+The nine diagnostic prompts retain exact equivalence
+in all 27 paired trials.
+
+Among the remaining 291 prompts, 852 of 873 paired
+trials match the frozen references.
+
+The diagnostic subset therefore does not establish
+correctness over the broader benchmark.
+
+### Observation O102: Limited aggregate acceleration
+
+Overall mean AR latency is 36.179877 ms/token.
+Overall mean SD latency is 35.689153 ms/token.
+
+The unconditional ratio of mean latencies is 1.013750x,
+corresponding to approximately 1.36% lower latency.
+
+### Observation O103: Domain-dependent performance
+
+Unconditional ratios of mean latencies:
+
+- HumanEval: 1.143162x.
+- GSM8K: 0.898990x.
+- CNN/DailyMail: 1.025922x.
+
+The speculative decoder does not consistently accelerate
+all workloads at gamma=4.
+
+### Observation O104: Diagnostic speedup is not representative
+
+The diagnostic nine-prompt subset produces a
+1.191335x ratio of mean latencies.
+
+The remaining 291 prompts produce 1.009285x.
+
+The diagnostic result should not substitute for the
+full-benchmark performance estimate.
+
+### Observation O105: Speedup aggregation matters
+
+The unconditional ratio of mean latencies is 1.013750x.
+
+The mean individual prompt speedup among fully
+matching prompts is 1.153145x.
+
+These statistics differ in aggregation method and
+prompt population. Their difference cannot be
+attributed exclusively to correctness mismatches.
+
+### Observation O106: CNN/DailyMail latency heterogeneity
+
+CNN/DailyMail median paired SD latency is
+24.689283 ms/token while the mean is 38.979651 ms/token.
+
+This motivates examining the latency distribution
+and output-length-dependent generation overhead.
+
+### Observation O107: Primary benchmark memory feasibility
+
+Maximum observed peak allocated memory across the
+primary paired benchmark is 17.847214 GiB.
+
+All 900 paired trials complete on the configured
+A100 40GB inference environment.
+
+
+## Scientific interpretation
+
+The primary baseline establishes workload-dependent
+performance and residual numerical divergence under
+the selected FP16 protocol.
+
+Correctness mismatches remain in raw evidence.
+Unconditional and correctness-conditioned performance
+must be reported separately.
+
+No causal attribution of the seven new divergences
+has been established.
+
+The original research objective remains profiling-guided
+speculative decoding optimization, including draft
+distillation, execution optimization, and their interaction.
+
+Component-level profiling is the next research phase.
+
+Detailed prompt-level analyses, bootstrap confidence
+intervals, output-length groups and divergent prompt
+identities are registered in:
+
+docs/primary_baseline_manifest.json

@@ -1,0 +1,126 @@
+{
+  "experiment_id": "E05a",
+  "metadata": {
+    "path": "results/references/reference_generation_metadata.json",
+    "bytes": 4956,
+    "sha256": "2d35616f34e037f700cd6b238dc0567a30202ddb3c2b91d8c75e222e91a48ec5"
+  },
+  "experiment_signature": {
+    "experiment_id": "E05a",
+    "reference_schema_version": 1,
+    "method": "autoregressive",
+    "target_model_id": "meta-llama/Llama-3.1-8B",
+    "target_revision": "d04e592bb4f6aa9cfee91e2e20afa771667e1d4b",
+    "target_dtype": "float16",
+    "draft_resident": false,
+    "attention_implementation": "sdpa",
+    "device": "cuda:0",
+    "gpu_family": "NVIDIA_A100_40GB",
+    "batch_size": 1,
+    "tokenizer_model_id": "meta-llama/Llama-3.1-8B",
+    "tokenizer_revision": "d04e592bb4f6aa9cfee91e2e20afa771667e1d4b",
+    "tokenizer_configuration": {
+      "source": "target",
+      "use_fast": true,
+      "shared_vocabulary": true,
+      "vocab_size": 128256,
+      "bos_token_id": 128000,
+      "eos_token_id": 128001,
+      "pad_token_id": null
+    },
+    "eos_token_id": 128001,
+    "vocabulary_size": 128256,
+    "protocol_version": 2,
+    "protocol_sha256": "d4f4a01ec9e8281343073f2053f39a280142e90c98b6d99efc871b086b8afa76",
+    "benchmark_manifest_sha256": "edbfbe53847840d672824fbea211c56c0881461a5a5dad505c516ed87cd5ce9d",
+    "input_validation_sha256": "aef67689c94b6fad9c634525f6ad18a10f91c96e8a34dec94f58ea78eeb0149d",
+    "e25_artifact_sha256": "1984a55d4f3e2ada495ebc8d840a5a19925200730151f1666b348f13037371e6",
+    "workload_sha256": "672cad155d1c394fd64e147471ca8c3e8b609c7afecdadcc54dd4729f0f20547",
+    "total_prompts": 300,
+    "generation_config": {
+      "max_new_tokens": 64,
+      "do_sample": false,
+      "temperature": 1.0,
+      "top_p": 1.0,
+      "use_cache": true,
+      "seed": 42
+    },
+    "software": {
+      "torch": "2.7.1+cu126",
+      "transformers": "4.51.3",
+      "cuda_runtime": "12.6"
+    },
+    "source_sha256": {
+      "src/config.py": "0c44527117144993257ae860ea6b9d8ad48d2d1777c8d11eca52d24b02158acb",
+      "src/model_loader.py": "a34cd1d80bb6c700fa65802bfd461bb7d2717757d40fb4216095c4a0c478a4a8",
+      "src/inference_protocol.py": "98b6db28300e8ed010aeb9119d871a9f77666b5bc06c86c909af63dc60449355",
+      "src/primary_inference.py": "e1044f2e9c23cb3892bd7e5e63f0f4a88a8d61312bc7dd93d1299ef7d762fc4f",
+      "src/autoregressive.py": "dca4cfdce852672f8de6fe40e8082de61a23c3ba7a2ea414ce8e0e5fa8e27963",
+      "src/speculative.py": "f0ec1ec4d5b16697f70f0cdf7b5e6792d8c3a7bf26fdb69c77aa17fe08a9db03",
+      "src/generation.py": "c5788abe8ea81f4dc11003ed9e01a849bc57a5d2a5b282547a710519ebe0bea2",
+      "src/metrics.py": "54e094c7e0c01cbd7da095803cd37903a7611c85dbc28b887c0c48d51e6fa2f8",
+      "src/evaluation_data.py": "bb8b69d6192e4579ca3b20f5f48bfb9f3a42c6da04517bfbf90a98b9479ee3a8",
+      "src/evaluation_loader.py": "dd51e89e96a073e374fa09cbc7589065007128750d6b8cbcfb162359021cb3c0",
+      "src/reference_store.py": "053f2d95e98b78c6bd23afabc46c0a6955fa8dec79ab1d1d2e977724ab9b93dc",
+      "src/reference_workload.py": "7560535361146d79450b45996031f724e202d21b669f8edce5d5fee4f18879d6",
+      "configs/models.yaml": "639690701cbd96f3418bd6b4f5bcbd04012a13600318d2dd7a86ea3aa574d220",
+      "configs/evaluation.yaml": "a8202e97591ae552cda379f20eb9819b4367aa6115866e7a43e3cbc96639756e",
+      "configs/inference_protocol.yaml": "d4f4a01ec9e8281343073f2053f39a280142e90c98b6d99efc871b086b8afa76",
+      "experiments/baseline/generate_references.py": "db5a5b65131ad0d33967f8b50d9aef8489df9a87f4b06dd980d016f66a0fe95d"
+    },
+    "primary_performance_measurement": false
+  },
+  "experiment_signature_sha256": "6a14ad4a6829729be85d83b48869830fd5c7dd974395acca615c476308756ca9",
+  "summary": {
+    "completed_prompts": 300,
+    "remaining_prompts": 0,
+    "complete": true,
+    "dataset_counts": {
+      "humaneval": 100,
+      "gsm8k": 100,
+      "cnn_dailymail": 100
+    },
+    "dataset_output_tokens": {
+      "humaneval": 3922,
+      "gsm8k": 5242,
+      "cnn_dailymail": 5661
+    },
+    "total_output_tokens": 14825,
+    "ended_with_eos": {
+      "humaneval": 69,
+      "gsm8k": 32,
+      "cnn_dailymail": 15
+    },
+    "reached_token_cap": {
+      "humaneval": 31,
+      "gsm8k": 68,
+      "cnn_dailymail": 85
+    },
+    "completed_diagnostic_prompts": 9,
+    "historical_token_matches": 9,
+    "historical_text_matches": 9
+  },
+  "reference_files": {
+    "humaneval": {
+      "path": "results/references/humaneval_greedy.jsonl",
+      "records": 100,
+      "bytes": 163420,
+      "sha256": "d525b4c6a3c82ec688020af5fbe8175863521e7135f2ddff7da52cb795b5a7bb"
+    },
+    "gsm8k": {
+      "path": "results/references/gsm8k_greedy.jsonl",
+      "records": 100,
+      "bytes": 172739,
+      "sha256": "7ced0d6dfc2d9e654e5c7898e9d12592b8c5fe37d0ddee94f72a5095873ade99"
+    },
+    "cnn_dailymail": {
+      "path": "results/references/cnn_dailymail_greedy.jsonl",
+      "records": 100,
+      "bytes": 191797,
+      "sha256": "259a3ce22dc1a0e85c4f6d3c97cd8042f288f471f883b071a4432c8bab0bc1b0"
+    }
+  },
+  "execution_git_commits": [
+    "7d3e81c936718e6d019deee092da0415b2f368fb"
+  ]
+}

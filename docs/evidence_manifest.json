@@ -1,6 +1,6 @@
 {
   "manifest_version": 1,
-  "generated_at_utc": "2026-12-14T23:56:49.261906+00:00",
+  "generated_at_utc": "2026-12-15T03:22:40.041088+00:00",
   "artifacts": [
     {
       "evidence_id": "E01-E03",
@@ -131,6 +131,48 @@
       "original_git_commit": null,
       "original_git_status": null,
       "current_runner_sha256": "4f8bfcbfdb35af2550a0e183cf63d8494f0694d66590b9c5505d362a925753c1"
+    },
+    {
+      "evidence_id": "E25",
+      "path": "results/diagnostics/primary_inference_validation_20261215_012153_430747.json",
+      "runner": "experiments/baseline/validate_primary_inference.py",
+      "classification": "primary_fp16_implementation_validation",
+      "runner_recovered_retrospectively": false,
+      "primary_performance_measurement": false,
+      "artifact_sha256": "1984a55d4f3e2ada495ebc8d840a5a19925200730151f1666b348f13037371e6",
+      "artifact_size_bytes": 140542,
+      "original_timestamp_utc": "2026-12-15T01:21:53.430747+00:00",
+      "original_git_commit": "2dea21dd2731aea6f34baeaf0c6100ff58b3a3c2",
+      "original_git_status": "",
+      "current_runner_sha256": "ffa8bf54958332a76adbbb001d66b281c69bbe3ce941036e98799fbc6cacfb53"
+    },
+    {
+      "evidence_id": "E05a",
+      "path": "results/references/reference_generation_metadata.json",
+      "runner": "experiments/baseline/generate_references.py",
+      "classification": "frozen_target_ar_references",
+      "runner_recovered_retrospectively": false,
+      "primary_performance_measurement": false,
+      "artifact_sha256": "2d35616f34e037f700cd6b238dc0567a30202ddb3c2b91d8c75e222e91a48ec5",
+      "artifact_size_bytes": 4956,
+      "original_timestamp_utc": null,
+      "original_git_commit": null,
+      "original_git_status": null,
+      "current_runner_sha256": "db5a5b65131ad0d33967f8b50d9aef8489df9a87f4b06dd980d016f66a0fe95d"
+    },
+    {
+      "evidence_id": "E04c/E05b",
+      "path": "results/baseline/primary_gamma4/benchmark_gamma4.json",
+      "runner": "experiments/baseline/benchmark_primary.py",
+      "classification": "primary_paired_latency_correctness_benchmark",
+      "runner_recovered_retrospectively": false,
+      "primary_performance_measurement": true,
+      "artifact_sha256": "7e0e9f34c68f6b29332eb33c6a59eea888788ce5d4c1324c60dfb3560aa19430",
+      "artifact_size_bytes": 7363267,
+      "original_timestamp_utc": null,
+      "original_git_commit": null,
+      "original_git_status": null,
+      "current_runner_sha256": "15d43c7c4b5c6c5c3252b0a68a5e2bc3515950376e06c6a5621896161e9a51fc"
     },
     {
       "evidence_id": "E24",
