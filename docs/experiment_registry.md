@@ -1231,3 +1231,46 @@ than excluded or concealed.
 
 Future experiments retain the frozen prompt inventory
 and compare against the established FP16 AR references.
+
+
+## E07/E08/E09/E11: Multi-domain component profiling
+
+Status: Completed.
+
+450 clean and 450 instrumented speculative generations.
+
+Thirty prompts, five speculation lengths and three
+repetitions.
+
+All 450 clean/profiled output sequences match.
+
+Stage-level bottleneck shifts from verification
+at gamma=1 toward draft generation at gamma>=4.
+
+## E08b/E10/E12: Focused execution profiling
+
+Status: Completed.
+
+36 attention trials and 12 representative GPU traces.
+
+Includes greedy execution and stochastic sampling.
+
+## Phase 3 consolidated findings
+
+Scientific analysis:
+docs/bottleneck_analysis.md
+
+Evidence and figure manifest:
+docs/component_profiling_manifest.json
+
+Optimal-gamma analysis plan:
+docs/optimal_gamma_model.md
+
+Primary optimization target: draft execution.
+
+Proposed implementation: CUDA Graph acceleration,
+subject to feasibility.
+
+Fallback: focused draft-side kernel fusion.
+
+No optimization performance claim has been established.

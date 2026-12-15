@@ -1,6 +1,6 @@
 {
   "manifest_version": 1,
-  "generated_at_utc": "2026-12-15T03:22:40.041088+00:00",
+  "generated_at_utc": "2026-12-15T06:04:41.568448+00:00",
   "artifacts": [
     {
       "evidence_id": "E01-E03",
@@ -173,6 +173,34 @@
       "original_git_commit": null,
       "original_git_status": null,
       "current_runner_sha256": "15d43c7c4b5c6c5c3252b0a68a5e2bc3515950376e06c6a5621896161e9a51fc"
+    },
+    {
+      "evidence_id": "E07/E08/E09/E11",
+      "path": "results/profiling/component_sweep/component_sweep.json",
+      "runner": "experiments/profiling/profile_components.py",
+      "classification": "multidomain_component_profiling",
+      "runner_recovered_retrospectively": false,
+      "primary_performance_measurement": false,
+      "artifact_sha256": "a95bef3b5b8fa62958a5b00fa8069df96ec2cd2073e73734fe369b4634425121",
+      "artifact_size_bytes": 15510958,
+      "original_timestamp_utc": null,
+      "original_git_commit": null,
+      "original_git_status": null,
+      "current_runner_sha256": "8810110dfd8c8931c9e7737eaac1a6e9e4d4745f7b402cf5f326a6f4b7673623"
+    },
+    {
+      "evidence_id": "E08b/E10/E12",
+      "path": "results/profiling/execution_analysis/execution_analysis.json",
+      "runner": "experiments/profiling/profile_execution.py",
+      "classification": "attention_and_execution_diagnostics",
+      "runner_recovered_retrospectively": false,
+      "primary_performance_measurement": false,
+      "artifact_sha256": "dfdb9099330af55114360a8c26216d6f5d66f6d05e49deeee7c5d927565aed90",
+      "artifact_size_bytes": 3617184,
+      "original_timestamp_utc": "2026-12-15T05:15:47.060292+00:00",
+      "original_git_commit": "81f5ab1ad3f87a3bbbdc89448d116fbad4c7ccca",
+      "original_git_status": null,
+      "current_runner_sha256": "ccd8f36c987bb4197ab0422542694000e3a37985366630413b828dd287b4d2c0"
     },
     {
       "evidence_id": "E24",

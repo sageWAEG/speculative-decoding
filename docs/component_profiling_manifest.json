@@ -1,0 +1,191 @@
+{
+  "phase": 3,
+  "raw_artifacts": [
+    {
+      "path": "results/profiling/component_sweep/component_sweep.json",
+      "bytes": 15510958,
+      "sha256": "a95bef3b5b8fa62958a5b00fa8069df96ec2cd2073e73734fe369b4634425121"
+    },
+    {
+      "path": "results/profiling/execution_analysis/execution_analysis.json",
+      "bytes": 3617184,
+      "sha256": "dfdb9099330af55114360a8c26216d6f5d66f6d05e49deeee7c5d927565aed90"
+    }
+  ],
+  "traces": [
+    {
+      "path": "results/profiling/execution_analysis/trace_01_greedy.json",
+      "bytes": 54853523,
+      "sha256": "694f001b3bf6423bbae4986e5e9d89209a0e9c9b6f04460ac135f5b14c1b375c"
+    },
+    {
+      "path": "results/profiling/execution_analysis/trace_01_stochastic.json",
+      "bytes": 91174261,
+      "sha256": "4236952a577d333aab503357179e4d66b52ed670521af8fbf40376c3db129aaf"
+    },
+    {
+      "path": "results/profiling/execution_analysis/trace_02_greedy.json",
+      "bytes": 238648797,
+      "sha256": "17c251fbcb47a00a0faf0f520b1699279de34f326acdb728c3115d92f3e5369c"
+    },
+    {
+      "path": "results/profiling/execution_analysis/trace_02_stochastic.json",
+      "bytes": 265119038,
+      "sha256": "99244ae17e50f1a0ab62994ff18abdae11fe24eb5f604c2136027b9f88000346"
+    },
+    {
+      "path": "results/profiling/execution_analysis/trace_03_greedy.json",
+      "bytes": 30903718,
+      "sha256": "3787b48165a23cc987b0a0af48169d938f146e52de8eefcbea5459b170c1965f"
+    },
+    {
+      "path": "results/profiling/execution_analysis/trace_03_stochastic.json",
+      "bytes": 32868239,
+      "sha256": "3f9ff4bad1311ea73a498c94b8fccc8d40984641945eab86f81c8a6a2f38b6e0"
+    },
+    {
+      "path": "results/profiling/execution_analysis/trace_04_greedy.json",
+      "bytes": 262445428,
+      "sha256": "bac840b8fb7ccef1c1f0a191656f9ff76976da2bbd322d40f9720da45b626fe6"
+    },
+    {
+      "path": "results/profiling/execution_analysis/trace_04_stochastic.json",
+      "bytes": 32659594,
+      "sha256": "c604cbf5d0a71b5206085830020ffe68f6baad5a5522998058e1010f2dd9a6f5"
+    },
+    {
+      "path": "results/profiling/execution_analysis/trace_05_greedy.json",
+      "bytes": 15387651,
+      "sha256": "72eff7fcd3e4f5c6579c126c0c6aa696adaf5559d31a1ae83de384a69d4b9065"
+    },
+    {
+      "path": "results/profiling/execution_analysis/trace_05_stochastic.json",
+      "bytes": 175777395,
+      "sha256": "dd9f116653744680a16fa8c4ee7d706cf02a0bb7166d9eb8704dcb555fac56f2"
+    },
+    {
+      "path": "results/profiling/execution_analysis/trace_06_greedy.json",
+      "bytes": 211953755,
+      "sha256": "ebe51d34f7ef03b7239a848123d2dc27fb12efd25bc62a861909bcbd5f674d3f"
+    },
+    {
+      "path": "results/profiling/execution_analysis/trace_06_stochastic.json",
+      "bytes": 213462359,
+      "sha256": "7c51199aa5e47b6f0f81dbeb91b8744ac9d4224d6d0557773cf2bf398eb18473"
+    }
+  ],
+  "operator_tables": [
+    {
+      "path": "results/profiling/execution_analysis/operators_01_greedy.txt",
+      "bytes": 8777,
+      "sha256": "2d38310c160dd73dded708c41645df572933f857289f2ecdaea7d4ffca1eac34"
+    },
+    {
+      "path": "results/profiling/execution_analysis/operators_01_stochastic.txt",
+      "bytes": 8774,
+      "sha256": "d65c106781959829131d1d011e8a8220e95d318518319ddf6dbe5427c846de24"
+    },
+    {
+      "path": "results/profiling/execution_analysis/operators_02_greedy.txt",
+      "bytes": 8774,
+      "sha256": "1ec9d060f954dae15399a015d1e4ee49193e48d834a6dc8c4fa305c991dce6a5"
+    },
+    {
+      "path": "results/profiling/execution_analysis/operators_02_stochastic.txt",
+      "bytes": 8774,
+      "sha256": "fa4f70a9a90f2d2d1f27d31afe6663453225a19dede7720d012f641e97196dad"
+    },
+    {
+      "path": "results/profiling/execution_analysis/operators_03_greedy.txt",
+      "bytes": 8776,
+      "sha256": "d61c1452c3e4770eff82450c4da9d66c10a2ce8ab01ff0f4d5fad453401b6c67"
+    },
+    {
+      "path": "results/profiling/execution_analysis/operators_03_stochastic.txt",
+      "bytes": 8776,
+      "sha256": "644e04d02e710250a958e03f944c2545cedfa2953a39489182ada7c7445d1fd9"
+    },
+    {
+      "path": "results/profiling/execution_analysis/operators_04_greedy.txt",
+      "bytes": 8774,
+      "sha256": "5b7b1d230a3a5b7572d601ddd7ef902e7bd168a49cf07183278fde89d9185257"
+    },
+    {
+      "path": "results/profiling/execution_analysis/operators_04_stochastic.txt",
+      "bytes": 8776,
+      "sha256": "7c923a2d3538cf28411ca7b19581e329adde343c792767bf5b8b5026f04f250c"
+    },
+    {
+      "path": "results/profiling/execution_analysis/operators_05_greedy.txt",
+      "bytes": 8777,
+      "sha256": "f53bdeac02b3b929c2d76c8356d47da541f8c49b7a75616e7f23a420159b402b"
+    },
+    {
+      "path": "results/profiling/execution_analysis/operators_05_stochastic.txt",
+      "bytes": 8774,
+      "sha256": "d2fb3ae4cc3247c43e1e6f42509d534e04e2b933ceacfdc1f09fa9652776d6e4"
+    },
+    {
+      "path": "results/profiling/execution_analysis/operators_06_greedy.txt",
+      "bytes": 8774,
+      "sha256": "87d806c17bd5ea7b59429d004e8387d15b0148a604f74fa326c1f542a6494839"
+    },
+    {
+      "path": "results/profiling/execution_analysis/operators_06_stochastic.txt",
+      "bytes": 8774,
+      "sha256": "daa798d817c4626f46f607d379abec7581420ffb3ec5f3132af25ca3a162acaa"
+    }
+  ],
+  "figures": [
+    {
+      "path": "figures/component_profiling/F04_component_bottleneck_shift.pdf",
+      "bytes": 17533,
+      "sha256": "c03676241ca38942df6be05ec49550961a6aa45153052154c42c77b07c98a8a0"
+    },
+    {
+      "path": "figures/component_profiling/F04_component_bottleneck_shift.png",
+      "bytes": 89236,
+      "sha256": "3f3cc7bf485b2edf35bbfbc74cf554e1d037aef5754d795f22c1fff63b1e4feb"
+    },
+    {
+      "path": "figures/component_profiling/F07_multidomain_acceptance_progress.pdf",
+      "bytes": 20637,
+      "sha256": "0c4dce9a8032779248901b4f97c4aa9178ac8adad58463f66974f52444f381ff"
+    },
+    {
+      "path": "figures/component_profiling/F07_multidomain_acceptance_progress.png",
+      "bytes": 188035,
+      "sha256": "6c011c1731cbb28b111128d7fa4fcbc6c4cf15b755ec3e4536dbbb2c84c13eef"
+    },
+    {
+      "path": "figures/component_profiling/F12_iteration_and_length_dependence.pdf",
+      "bytes": 19138,
+      "sha256": "55122762d9083c9d6090e66287a89a999d25de97d0bf2658cbe908381a478c0d"
+    },
+    {
+      "path": "figures/component_profiling/F12_iteration_and_length_dependence.png",
+      "bytes": 172847,
+      "sha256": "788f693ba33745f3ec49a0f9e363d8504636e90832b8f6fe85d427fe45c33017"
+    }
+  ],
+  "analysis_implementation": {
+    "path": "analysis/analyze_component_sweep.py",
+    "bytes": 6604,
+    "sha256": "5ec366ab299203cc8e7f6b7e5c418ebf11d25c6b67c13c096e35c393078f3957"
+  },
+  "scientific_analysis": {
+    "path": "docs/bottleneck_analysis.md",
+    "bytes": 5914,
+    "sha256": "73a374f27c16561e5a992622afe17005316d37ca012abd303004f10d1b2141b8"
+  },
+  "optimal_gamma_plan": {
+    "path": "docs/optimal_gamma_model.md",
+    "bytes": 2497,
+    "sha256": "da058aca8a9f7b27352f9297e9c57c2704c847b7424ac67b92df5a8a5b17b105"
+  },
+  "optimization_target": "draft_execution",
+  "proposed_optimization": "draft_cuda_graphs",
+  "fallback": "draft_kernel_fusion",
+  "optimization_feasibility_confirmed": false,
+  "figure_visual_inspection_complete": false
+}

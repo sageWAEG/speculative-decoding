@@ -168,6 +168,38 @@ ARTIFACTS.extend([
 ])
 
 
+ARTIFACTS.extend([
+    {
+        "evidence_id": "E07/E08/E09/E11",
+        "path": (
+            "results/profiling/component_sweep/"
+            "component_sweep.json"
+        ),
+        "runner": (
+            "experiments/profiling/"
+            "profile_components.py"
+        ),
+        "classification": "multidomain_component_profiling",
+        "runner_recovered_retrospectively": False,
+        "primary_performance_measurement": False,
+    },
+    {
+        "evidence_id": "E08b/E10/E12",
+        "path": (
+            "results/profiling/execution_analysis/"
+            "execution_analysis.json"
+        ),
+        "runner": (
+            "experiments/profiling/"
+            "profile_execution.py"
+        ),
+        "classification": "attention_and_execution_diagnostics",
+        "runner_recovered_retrospectively": False,
+        "primary_performance_measurement": False,
+    },
+])
+
+
 NUMERICAL_MANIFEST = (
     ROOT / "docs/numerical_correctness_manifest.json"
 )
