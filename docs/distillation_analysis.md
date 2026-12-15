@@ -347,3 +347,88 @@ Git commit efd2e0c.
 
 Phase 4 closure requires evidence preservation,
 figure inspection, and a recorded draft selection.
+
+## Final E15b statistical results
+
+Paired prompt-level bootstrap, 10,000 replicates,
+seed 42, stratified by domain.
+
+### Pooled latency speedup
+
+| Comparison | Estimate | 95% CI |
+|---|---:|---:|
+| A -> B1 | 1.046171 | [1.014197, 1.082451] |
+| A -> B2 | 1.025160 | [0.995064, 1.061972] |
+| B1 -> B2 | 0.979916 | [0.955672, 1.005380] |
+
+### Mean per-generation latency speedup
+
+| Comparison | Estimate | 95% CI |
+|---|---:|---:|
+| A -> B1 | 1.048861 | [1.011151, 1.103236] |
+| A -> B2 | 1.066910 | [1.012248, 1.143917] |
+| B1 -> B2 | 1.017208 | [0.987218, 1.056871] |
+
+### Acceptance improvement (percentage points)
+
+| Comparison | Estimate | 95% CI |
+|---|---:|---:|
+| A -> B1 | 4.995304 | [1.897463, 8.381277] |
+| A -> B2 | 3.321312 | [0.344707, 6.942595] |
+| B1 -> B2 | -1.673991 | [-4.273725, 1.243430] |
+
+### Interpretation
+
+Hard-target KD provides evidence of improved pooled
+latency, mean per-generation latency, acceptance,
+and effective decoding progress relative to A.
+
+Hybrid KD provides evidence of improved acceptance
+and mean per-generation latency relative to A.
+Its pooled speedup interval includes 1.
+
+The direct hard-versus-hybrid comparisons do not
+establish superiority of either method.
+
+Hard KD has the stronger pooled performance point
+estimate, while hybrid KD has the stronger
+mean per-generation latency point estimate.
+
+These are individual, unadjusted percentile
+bootstrap intervals, conditional on the selected
+30-prompt workload.
+
+### Prompt-level latency heterogeneity
+
+- A -> B1: 18 faster, 12 slower.
+- A -> B2: 16 faster, 14 slower.
+- B1 -> B2: 11 faster, 19 slower.
+
+Do not treat repeated generations as independent
+prompts or generalize these findings beyond the
+evaluated workload without further evidence.
+
+## Evidence preservation checkpoint
+
+Scientific analysis and initial evidence inventory
+committed at d82d243.
+
+Six primary artifact checksums verified.
+
+Evidence inventory: 525 files, 4.797781 GiB.
+
+Portable backup:
+phase4_distillation_20261215_202432.tar.gz
+
+Archive size: approximately 95 MB.
+
+Archive integrity and SHA256 verification passed.
+
+The archive preserves both selected adapters,
+teacher response datasets, raw E15/E15b records,
+scientific analysis, figures and logs.
+
+Full merged model weights remain in scratch.
+
+Final model selection and final evidence inventory
+update remain pending E15c.
