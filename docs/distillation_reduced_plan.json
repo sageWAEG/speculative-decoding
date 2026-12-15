@@ -1,0 +1,15 @@
+{
+  "experiment_id": "E13b",
+  "original_inventory_size": 20000,
+  "original_training_count": 10000,
+  "original_validation_count": 500,
+  "revised_training_count": 5000,
+  "revised_validation_count": 250,
+  "selection_method": "first_n_from_original_frozen_random_order",
+  "reuse_existing_teacher_checkpoints": true,
+  "teacher_generation_configuration_changed": false,
+  "student_training_epochs": 2,
+  "evaluation_benchmark_changed": false,
+  "reason": "Reduce computational cost and prioritize the execution optimization and factorial experiments.",
+  "teacher_signature_sha256": "a105c4c485432e1beba5cc8f2e5a66c5e1fb1998088134fc53c2a583df0f8995"
+}
