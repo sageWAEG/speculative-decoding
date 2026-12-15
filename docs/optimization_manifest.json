@@ -1,0 +1,732 @@
+{
+  "phase": 5,
+  "status": "optimization_frozen",
+  "optimization": "persistent_static_cache_cuda_graph_candidates",
+  "implementation_commit": "4b5005c",
+  "matched_evaluation_commit": "c13a3f6",
+  "cache_buckets": [
+    256,
+    512,
+    1024,
+    2048,
+    4096
+  ],
+  "cache_pool_bytes": 260046848,
+  "batch_size": 1,
+  "dtype": "float16",
+  "attention": "sdpa",
+  "transformers": "4.51.3",
+  "torch": "2.7.1+cu126",
+  "supported_decoding": [
+    "greedy"
+  ],
+  "target_verification_modified": false,
+  "graph_initialization_excluded_from_primary_latency": true,
+  "configurations": {
+    "A": {
+      "draft": "original",
+      "optimized": false
+    },
+    "B": {
+      "draft": "B1",
+      "optimized": false
+    },
+    "C": {
+      "draft": "original",
+      "optimized": true
+    },
+    "D": {
+      "draft": "B1",
+      "optimized": true
+    }
+  },
+  "distilled_model_path": "checkpoints/distillation/student_merged_fp16",
+  "distilled_model_weights_sha256": "605c2248932857ad56f2d0cc7e6c6661b332622b74c5ef78be087ea3383dfa0b",
+  "implementation_sha256": {
+    "src/graph_candidate_generator.py": "8375192b7eccd9dc84def37e0701cf70d23c31ac4dab2c0112874c5bc1dc9a78",
+    "src/cuda_graph_decoder.py": "7af6beb4af94391217361bce430719888787a4f5b852ffda8030d372ddc6251f",
+    "src/speculative.py": "f0ec1ec4d5b16697f70f0cdf7b5e6792d8c3a7bf26fdb69c77aa17fe08a9db03",
+    "src/autoregressive.py": "dca4cfdce852672f8de6fe40e8082de61a23c3ba7a2ea414ce8e0e5fa8e27963",
+    "src/component_profiler.py": "9ecb6b6022c73d4230c202f2312bf1de7d981284e3944f005f759532c9676881",
+    "src/instrumentation.py": "d5c2a703416bb403dc3c57efe6cc0c3ef54b613e8cb206d4d43281f87a0d1716",
+    "experiments/optimization/cuda_graph_feasibility.py": "5dd851edee1782a20517a926c70a540a49b8ac15a006e8578517be9a02bcc7ee"
+  },
+  "experimental_artifact_sha256": {
+    "results/optimization/e16a/cuda_graph_feasibility.json": "9f2d1ff084510722ff059138eec90ab77034c464267dc6a6cd87d0b0820cc29a",
+    "results/optimization/e16b/graph_decoder_correctness.json": "59b22d5391ac0c44fdb5a618ad5049fe2e599e842c595afab23957de6e107801",
+    "results/optimization/e17/graph_integration.json": "686551ef8fcf23514f5f4f74e28ab172428265653c25f314253be4640a740394",
+    "results/optimization/e18/matched_optimization.json": "d4717d221f64f28e3b5f0492ab027182ce113e62568f5ac9cbbf219d4d220bfe",
+    "results/optimization/analysis/scientific_analysis.json": "8a1dd588ecb4915cb932a047f7a328d987fa6312ac5f0e1db6eddb971f374b61",
+    "docs/final_draft_selection.json": "9f83abe3df12cf3abcfc77858383c2e50b17515bbeabfcf4c5ae5d598e2aa6bb"
+  },
+  "scientific_analysis_source_sha256": "913c1352c6d59cce1dc5081457e91ca6ca474ae4176e0599d04813df638b7a82",
+  "scientific_document_sha256": "b072f8ff73e964efc211709ba0c9ff71eb97cb59c6e0db28b29ba2f794c88d3b",
+  "experimental_workload": {
+    "E16a_timed_forward_steps": 2304,
+    "E16b_correctness_cases": 14,
+    "E17_generations": 120,
+    "E18_generations": 720
+  },
+  "statistical_results": {
+    "pooled.A_latency": {
+      "estimate": 29.66352552335552,
+      "ci95_low": 27.849265430675278,
+      "ci95_high": 32.25741336344432
+    },
+    "pooled.B_latency": {
+      "estimate": 28.05072490657752,
+      "ci95_low": 26.409898916817596,
+      "ci95_high": 30.390237991073946
+    },
+    "pooled.C_latency": {
+      "estimate": 19.086431999682226,
+      "ci95_low": 17.958665395957944,
+      "ci95_high": 20.751642409800578
+    },
+    "pooled.D_latency": {
+      "estimate": 18.311053976803016,
+      "ci95_low": 17.246102905192824,
+      "ci95_high": 19.856129682546964
+    },
+    "pooled.KD_speedup": {
+      "estimate": 1.0574958623047854,
+      "ci95_low": 1.0259029361651604,
+      "ci95_high": 1.0937380149597506
+    },
+    "pooled.optimization_speedup": {
+      "estimate": 1.5541681925594786,
+      "ci95_low": 1.5277956197502789,
+      "ci95_high": 1.5757545133013917
+    },
+    "pooled.optimization_after_KD_speedup": {
+      "estimate": 1.5319011642974243,
+      "ci95_low": 1.509698096876713,
+      "ci95_high": 1.5498319939304215
+    },
+    "pooled.KD_after_optimization_speedup": {
+      "estimate": 1.0423448057037832,
+      "ci95_low": 1.0133377244550936,
+      "ci95_high": 1.0767302671993348
+    },
+    "pooled.combined_speedup": {
+      "estimate": 1.6199791427044097,
+      "ci95_low": 1.5689362889337717,
+      "ci95_high": 1.6759652062923962
+    },
+    "pooled.combined_latency_reduction_percent": {
+      "estimate": 38.27081018274162,
+      "ci95_low": 36.26254889589659,
+      "ci95_high": 40.332890188212986
+    },
+    "pooled.optimization_saving_original": {
+      "estimate": 10.577093523673295,
+      "ci95_low": 9.810094893606434,
+      "ci95_high": 11.60935002474296
+    },
+    "pooled.optimization_saving_distilled": {
+      "estimate": 9.739670929774505,
+      "ci95_low": 9.096362048021637,
+      "ci95_high": 10.592131490774248
+    },
+    "pooled.additive_interaction_ms_per_token": {
+      "estimate": -0.8374225938987898,
+      "ci95_low": -1.2774689022977295,
+      "ci95_high": -0.42484460713712224
+    },
+    "pooled.multiplicative_interaction_ratio": {
+      "estimate": 0.9856727036567489,
+      "ci95_low": 0.9773292307572302,
+      "ci95_high": 0.9938202734746753
+    },
+    "mean.A_latency": {
+      "estimate": 58.166353907805814,
+      "ci95_low": 42.647139455366705,
+      "ci95_high": 73.89158044577604
+    },
+    "mean.B_latency": {
+      "estimate": 54.86256687401203,
+      "ci95_low": 39.75635198677305,
+      "ci95_high": 69.79423605622263
+    },
+    "mean.C_latency": {
+      "estimate": 40.944260527694375,
+      "ci95_low": 28.569231631961657,
+      "ci95_high": 53.758841037404125
+    },
+    "mean.D_latency": {
+      "estimate": 39.15051434619116,
+      "ci95_low": 27.018917934717077,
+      "ci95_high": 51.56570427514017
+    },
+    "mean.KD_speedup": {
+      "estimate": 1.060219330265401,
+      "ci95_low": 1.0214232527481275,
+      "ci95_high": 1.1178074733074128
+    },
+    "mean.optimization_speedup": {
+      "estimate": 1.4206228945925778,
+      "ci95_low": 1.348833420383959,
+      "ci95_high": 1.5186996728375055
+    },
+    "mean.optimization_after_KD_speedup": {
+      "estimate": 1.4013242939514396,
+      "ci95_low": 1.3321279685627594,
+      "ci95_high": 1.499978343403617
+    },
+    "mean.KD_after_optimization_speedup": {
+      "estimate": 1.0458166696264037,
+      "ci95_low": 1.0110040643174703,
+      "ci95_high": 1.09989741748295
+    },
+    "mean.combined_speedup": {
+      "estimate": 1.4857111044178313,
+      "ci95_low": 1.3844582310178508,
+      "ci95_high": 1.636584577630303
+    },
+    "mean.combined_latency_reduction_percent": {
+      "estimate": 32.692163568916364,
+      "ci95_low": 27.769579626611172,
+      "ci95_high": 38.89713897594691
+    },
+    "mean.optimization_saving_original": {
+      "estimate": 17.22209338011144,
+      "ci95_low": 13.678948497129044,
+      "ci95_high": 20.865023942033165
+    },
+    "mean.optimization_saving_distilled": {
+      "estimate": 15.712052527820873,
+      "ci95_low": 12.470224196590433,
+      "ci95_high": 18.967967181727936
+    },
+    "mean.additive_interaction_ms_per_token": {
+      "estimate": -1.5100408522905653,
+      "ci95_low": -2.6499591687926225,
+      "ci95_high": -0.6530628408251233
+    },
+    "mean.multiplicative_interaction_ratio": {
+      "estimate": 0.9864153951660245,
+      "ci95_low": 0.9774142317050896,
+      "ci95_high": 0.9943267485134902
+    },
+    "A.acceptance_rate": {
+      "estimate": 0.7204100652376515,
+      "ci95_low": 0.6445106005860116,
+      "ci95_high": 0.7829295985088316
+    },
+    "A.effective_progress": {
+      "estimate": 3.759856630824373,
+      "ci95_low": 3.446801819884919,
+      "ci95_high": 4.016509984331766
+    },
+    "A.candidate_ms_per_token": {
+      "estimate": 19.345468115898438,
+      "ci95_low": 18.180462132299848,
+      "ci95_high": 20.9794251758011
+    },
+    "A.candidate_share": {
+      "estimate": 0.6492595403685266,
+      "ci95_low": 0.6426190522865561,
+      "ci95_high": 0.6543577578565307
+    },
+    "A.target_preparation_ms_per_token": {
+      "estimate": 0.1883118146936364,
+      "ci95_low": 0.17598009341275223,
+      "ci95_high": 0.20535934022591326
+    },
+    "A.target_preparation_share": {
+      "estimate": 0.006319993991433863,
+      "ci95_low": 0.006232161083056444,
+      "ci95_high": 0.006390497279740011
+    },
+    "A.target_forward_ms_per_token": {
+      "estimate": 10.164674674665356,
+      "ci95_low": 9.466962956509336,
+      "ci95_high": 11.203174495535167
+    },
+    "A.target_forward_share": {
+      "estimate": 0.3411399490429099,
+      "ci95_low": 0.3360603383565599,
+      "ci95_high": 0.3477384547404335
+    },
+    "A.post_forward_ms_per_token": {
+      "estimate": 0.09774693367990343,
+      "ci95_low": 0.08562653076173458,
+      "ci95_high": 0.11509715076256516
+    },
+    "A.post_forward_share": {
+      "estimate": 0.0032805165971296324,
+      "ci95_low": 0.003056329233874403,
+      "ci95_high": 0.003548738486565063
+    },
+    "A.target_minus_candidate_share_pp": {
+      "estimate": -30.81195913256167,
+      "ci95_low": -31.829738074422973,
+      "ci95_high": -29.487798814212365
+    },
+    "B.acceptance_rate": {
+      "estimate": 0.7703631010794897,
+      "ci95_low": 0.6943067703791104,
+      "ci95_high": 0.8337982706250017
+    },
+    "B.effective_progress": {
+      "estimate": 3.9141791044776117,
+      "ci95_low": 3.6142766726943942,
+      "ci95_high": 4.15625
+    },
+    "B.candidate_ms_per_token": {
+      "estimate": 18.177252269960515,
+      "ci95_low": 17.131783417945748,
+      "ci95_high": 19.633918528568202
+    },
+    "B.candidate_share": {
+      "estimate": 0.6465940322001742,
+      "ci95_low": 0.6403184297818024,
+      "ci95_high": 0.6514962934256786
+    },
+    "B.target_preparation_ms_per_token": {
+      "estimate": 0.17751200258978064,
+      "ci95_low": 0.16707298052951214,
+      "ci95_high": 0.19206795274825014
+    },
+    "B.target_preparation_share": {
+      "estimate": 0.00631438678485719,
+      "ci95_low": 0.006221461112813034,
+      "ci95_high": 0.00638984907618936
+    },
+    "B.target_forward_ms_per_token": {
+      "estimate": 9.668827325986385,
+      "ci95_low": 9.071381138037523,
+      "ci95_high": 10.545479252687123
+    },
+    "B.target_forward_share": {
+      "estimate": 0.34393570351050334,
+      "ci95_low": 0.339086768548751,
+      "ci95_high": 0.350184013703454
+    },
+    "B.post_forward_ms_per_token": {
+      "estimate": 0.08871900864374005,
+      "ci95_low": 0.07791521918632006,
+      "ci95_high": 0.10425598878176566
+    },
+    "B.post_forward_share": {
+      "estimate": 0.003155877504465233,
+      "ci95_low": 0.002934653648382246,
+      "ci95_high": 0.0034290467332898614
+    },
+    "B.target_minus_candidate_share_pp": {
+      "estimate": -30.265832868967085,
+      "ci95_low": -31.238312559646893,
+      "ci95_high": -29.01323780903378
+    },
+    "C.acceptance_rate": {
+      "estimate": 0.7240411599625819,
+      "ci95_low": 0.651156762404887,
+      "ci95_high": 0.7840196130708825
+    },
+    "C.effective_progress": {
+      "estimate": 3.773381294964029,
+      "ci95_low": 3.469920877775835,
+      "ci95_high": 4.021282315259666
+    },
+    "C.candidate_ms_per_token": {
+      "estimate": 8.73250098262973,
+      "ci95_low": 8.270705186939603,
+      "ci95_high": 9.402359139943043
+    },
+    "C.candidate_share": {
+      "estimate": 0.4583404286207057,
+      "ci95_low": 0.4517819317864693,
+      "ci95_high": 0.463691477276048
+    },
+    "C.target_preparation_ms_per_token": {
+      "estimate": 0.20043619452941067,
+      "ci95_low": 0.18838046385442145,
+      "ci95_high": 0.21723486031171005
+    },
+    "C.target_preparation_share": {
+      "estimate": 0.010520240592523567,
+      "ci95_low": 0.010325073074637606,
+      "ci95_high": 0.010675409216030139
+    },
+    "C.target_forward_ms_per_token": {
+      "estimate": 10.023591740077588,
+      "ci95_low": 9.380842987443627,
+      "ci95_high": 10.97614908483994
+    },
+    "C.target_forward_share": {
+      "estimate": 0.5261055616947221,
+      "ci95_low": 0.5209942715732624,
+      "ci95_high": 0.5324117323513733
+    },
+    "C.post_forward_ms_per_token": {
+      "estimate": 0.09590555577854676,
+      "ci95_low": 0.08454020600108025,
+      "ci95_high": 0.11233447258919337
+    },
+    "C.post_forward_share": {
+      "estimate": 0.005033769092048663,
+      "ci95_low": 0.004679233170777322,
+      "ci95_high": 0.005454918618168525
+    },
+    "C.target_minus_candidate_share_pp": {
+      "estimate": 6.776513307401643,
+      "ci95_low": 5.730142233327765,
+      "ci95_high": 8.061093696062175
+    },
+    "D.acceptance_rate": {
+      "estimate": 0.7703631010794897,
+      "ci95_low": 0.6943067703791104,
+      "ci95_high": 0.8337982706250017
+    },
+    "D.effective_progress": {
+      "estimate": 3.9141791044776117,
+      "ci95_low": 3.6142766726943942,
+      "ci95_high": 4.15625
+    },
+    "D.candidate_ms_per_token": {
+      "estimate": 8.340015362899646,
+      "ci95_low": 7.8929335489536685,
+      "ci95_high": 8.961166085342402
+    },
+    "D.candidate_share": {
+      "estimate": 0.45689645794941014,
+      "ci95_low": 0.4500354359887522,
+      "ci95_high": 0.46249555769954226
+    },
+    "D.target_preparation_ms_per_token": {
+      "estimate": 0.19087594270251612,
+      "ci95_low": 0.17954400757945277,
+      "ci95_high": 0.20670636050322136
+    },
+    "D.target_preparation_share": {
+      "estimate": 0.010456880273445076,
+      "ci95_low": 0.010227086410053737,
+      "ci95_high": 0.010636357718198772
+    },
+    "D.target_forward_ms_per_token": {
+      "estimate": 9.634629876567402,
+      "ci95_low": 9.034112904165886,
+      "ci95_high": 10.510551831518862
+    },
+    "D.target_forward_share": {
+      "estimate": 0.5278201625190673,
+      "ci95_low": 0.5225195980452574,
+      "ci95_high": 0.5343993071373072
+    },
+    "D.post_forward_ms_per_token": {
+      "estimate": 0.08810109437496881,
+      "ci95_low": 0.07746881205659646,
+      "ci95_high": 0.10347395254989361
+    },
+    "D.post_forward_share": {
+      "estimate": 0.004826499258077484,
+      "ci95_low": 0.004474595385174855,
+      "ci95_high": 0.005259745166289329
+    },
+    "D.target_minus_candidate_share_pp": {
+      "estimate": 7.092370456965713,
+      "ci95_low": 6.004588005597126,
+      "ci95_high": 8.43186102831463
+    },
+    "KD_acceptance_gain_pp": {
+      "estimate": 4.995303584183819,
+      "ci95_low": 1.9417165006030814,
+      "ci95_high": 8.45387321410569
+    },
+    "KD_after_graph_acceptance_gain_pp": {
+      "estimate": 4.632194111690779,
+      "ci95_low": 1.514990824633994,
+      "ci95_high": 8.25406849060332
+    },
+    "A_to_C_candidate_speedup": {
+      "estimate": 2.2153410751833307,
+      "ci95_low": 2.1575250432677557,
+      "ci95_high": 2.2651361103534304
+    },
+    "B_to_D_candidate_speedup": {
+      "estimate": 2.179522636231772,
+      "ci95_low": 2.124688413153402,
+      "ci95_high": 2.2256923879893007
+    },
+    "A_to_C_target_speedup": {
+      "estimate": 1.0140750878772997,
+      "ci95_low": 1.0063083741732373,
+      "ci95_high": 1.0234395293788143
+    },
+    "B_to_D_target_speedup": {
+      "estimate": 1.0035494305289459,
+      "ci95_low": 1.0005624724753697,
+      "ci95_high": 1.0065620852253445
+    }
+  },
+  "bootstrap": {
+    "replicates": 10000,
+    "seed": 42,
+    "unit": "prompt_cluster",
+    "stratified_by": "dataset",
+    "interval": "percentile_95",
+    "multiplicity_adjustment": false
+  },
+  "domain_results": {
+    "cnn_dailymail": {
+      "prompts": 10,
+      "metrics": {
+        "pooled.A_latency": 26.493272182563732,
+        "pooled.B_latency": 26.040375934358515,
+        "pooled.C_latency": 18.115878219486884,
+        "pooled.D_latency": 17.95404173743551,
+        "pooled.KD_speedup": 1.0173920779541301,
+        "pooled.optimization_speedup": 1.4624337755850807,
+        "pooled.optimization_after_KD_speedup": 1.4503907429413176,
+        "pooled.KD_after_optimization_speedup": 1.0090139303683323,
+        "pooled.combined_speedup": 1.4756160518065018,
+        "pooled.combined_latency_reduction_percent": 32.23169409306951,
+        "pooled.optimization_saving_original": 8.377393963076848,
+        "pooled.optimization_saving_distilled": 8.086334196923005,
+        "pooled.additive_interaction_ms_per_token": -0.2910597661538432,
+        "pooled.multiplicative_interaction_ratio": 0.9917650748739409,
+        "mean.A_latency": 89.90608120050726,
+        "mean.B_latency": 89.50846987134972,
+        "mean.C_latency": 68.985454452078,
+        "mean.D_latency": 68.94441581821792,
+        "mean.KD_speedup": 1.004442164297178,
+        "mean.optimization_speedup": 1.3032614181437647,
+        "mean.optimization_after_KD_speedup": 1.2982700456459295,
+        "mean.KD_after_optimization_speedup": 1.0005952423176416,
+        "mean.combined_speedup": 1.3040371744907935,
+        "mean.combined_latency_reduction_percent": 23.31506957303693,
+        "mean.optimization_saving_original": 20.920626748429257,
+        "mean.optimization_saving_distilled": 20.564054053131798,
+        "mean.additive_interaction_ms_per_token": -0.3565726952974586,
+        "mean.multiplicative_interaction_ratio": 0.9961700911050183,
+        "A.acceptance_rate": 0.8811188811188811,
+        "A.effective_progress": 4.4520547945205475,
+        "A.candidate_ms_per_token": 16.76995692913349,
+        "A.candidate_share": 0.6305399377909132,
+        "A.target_preparation_ms_per_token": 0.1572242377965878,
+        "A.target_preparation_share": 0.005911533436753236,
+        "A.target_forward_ms_per_token": 9.602146759033204,
+        "A.target_forward_share": 0.3610347388299974,
+        "A.post_forward_ms_per_token": 0.06685722273129684,
+        "A.post_forward_share": 0.002513789942336087,
+        "A.target_minus_candidate_share_pp": -26.950519896091578,
+        "B.acceptance_rate": 0.8936170212765957,
+        "B.effective_progress": 4.4520547945205475,
+        "B.candidate_ms_per_token": 16.361940301748422,
+        "B.candidate_share": 0.6268936409105876,
+        "B.target_preparation_ms_per_token": 0.1569114914918557,
+        "B.target_preparation_share": 0.006011928560302151,
+        "B.target_forward_ms_per_token": 9.515406059852014,
+        "B.target_forward_share": 0.36457458220684663,
+        "B.post_forward_ms_per_token": 0.0657681066256303,
+        "B.post_forward_share": 0.00251984832226355,
+        "B.target_minus_candidate_share_pp": -26.2319058703741,
+        "C.acceptance_rate": 0.8811188811188811,
+        "C.effective_progress": 4.4520547945205475,
+        "C.candidate_ms_per_token": 8.336627146402995,
+        "C.candidate_share": 0.4613353835786253,
+        "C.target_preparation_ms_per_token": 0.17251853105349418,
+        "C.target_preparation_share": 0.009546894841317804,
+        "C.target_forward_ms_per_token": 9.494145703438,
+        "C.target_forward_share": 0.5253905773795773,
+        "C.post_forward_ms_per_token": 0.06735189327826867,
+        "C.post_forward_share": 0.003727144200479599,
+        "C.target_minus_candidate_share_pp": 6.405519380095198,
+        "D.acceptance_rate": 0.8936170212765957,
+        "D.effective_progress": 4.4520547945205475,
+        "D.candidate_ms_per_token": 8.229283588115985,
+        "D.candidate_share": 0.45941028382126203,
+        "D.target_preparation_ms_per_token": 0.16886879187363846,
+        "D.target_preparation_share": 0.00942731633592701,
+        "D.target_forward_ms_per_token": 9.448675912710337,
+        "D.target_forward_share": 0.5274844202795502,
+        "D.post_forward_ms_per_token": 0.0658825845290453,
+        "D.post_forward_share": 0.0036779795632606647,
+        "D.target_minus_candidate_share_pp": 6.807413645828819,
+        "KD_acceptance_gain_pp": 1.2498140157714555,
+        "KD_after_graph_acceptance_gain_pp": 1.2498140157714555,
+        "A_to_C_candidate_speedup": 2.0115997314776424,
+        "B_to_D_candidate_speedup": 1.9882581668927914,
+        "A_to_C_target_speedup": 1.011375542251905,
+        "B_to_D_target_speedup": 1.0070623807778094
+      }
+    },
+    "gsm8k": {
+      "prompts": 10,
+      "metrics": {
+        "pooled.A_latency": 35.400194511542175,
+        "pooled.B_latency": 32.230144987996226,
+        "pooled.C_latency": 21.99566421422002,
+        "pooled.D_latency": 20.502486506001468,
+        "pooled.KD_speedup": 1.0983566634505244,
+        "pooled.optimization_speedup": 1.609416936300393,
+        "pooled.optimization_after_KD_speedup": 1.5720115205812646,
+        "pooled.KD_after_optimization_speedup": 1.072829103327612,
+        "pooled.combined_speedup": 1.7266293286514232,
+        "pooled.combined_latency_reduction_percent": 42.08368968335282,
+        "pooled.optimization_saving_original": 13.404530297322154,
+        "pooled.optimization_saving_distilled": 11.727658481994759,
+        "pooled.additive_interaction_ms_per_token": -1.6768718153273952,
+        "pooled.multiplicative_interaction_ratio": 0.9767584055595234,
+        "mean.A_latency": 51.938339639261564,
+        "mean.B_latency": 45.216867778324925,
+        "mean.C_latency": 32.39185350697154,
+        "mean.D_latency": 28.982098071501575,
+        "mean.KD_speedup": 1.1486496564487518,
+        "mean.optimization_speedup": 1.6034383345208425,
+        "mean.optimization_after_KD_speedup": 1.5601654396024276,
+        "mean.KD_after_optimization_speedup": 1.1176504001559093,
+        "mean.combined_speedup": 1.7920834962025445,
+        "mean.combined_latency_reduction_percent": 44.19902855424888,
+        "mean.optimization_saving_original": 19.54648613229002,
+        "mean.optimization_saving_distilled": 16.23476970682335,
+        "mean.additive_interaction_ms_per_token": -3.3117164254666704,
+        "mean.multiplicative_interaction_ratio": 0.9730124358469038,
+        "A.acceptance_rate": 0.5456570155902004,
+        "A.effective_progress": 3.1120689655172415,
+        "A.candidate_ms_per_token": 23.46485100170926,
+        "A.candidate_share": 0.6597503109866545,
+        "A.target_preparation_ms_per_token": 0.2288635274600014,
+        "A.target_preparation_share": 0.00643484944371647,
+        "A.target_forward_ms_per_token": 11.73544940966098,
+        "A.target_forward_share": 0.32996017733195904,
+        "A.post_forward_ms_per_token": 0.13709591880839728,
+        "A.post_forward_share": 0.0038546622376699783,
+        "A.target_minus_candidate_share_pp": -32.97901336546955,
+        "B.acceptance_rate": 0.6210268948655256,
+        "B.effective_progress": 3.3425925925925926,
+        "B.candidate_ms_per_token": 21.181171898335382,
+        "B.candidate_share": 0.6551544666613076,
+        "B.target_preparation_ms_per_token": 0.20829219583659292,
+        "B.target_preparation_share": 0.006442682356199576,
+        "B.target_forward_ms_per_token": 10.82154123054427,
+        "B.target_forward_share": 0.3347209071990848,
+        "B.post_forward_ms_per_token": 0.119037399826948,
+        "B.post_forward_share": 0.0036819437834080355,
+        "B.target_minus_candidate_share_pp": -32.04335594622228,
+        "C.acceptance_rate": 0.5528089887640449,
+        "C.effective_progress": 3.139130434782609,
+        "C.candidate_ms_per_token": 10.062765156872578,
+        "C.candidate_share": 0.4580034096169444,
+        "C.target_preparation_ms_per_token": 0.2394956826393184,
+        "C.target_preparation_share": 0.01090056634805101,
+        "C.target_forward_ms_per_token": 11.53629417454657,
+        "C.target_forward_share": 0.5250705928159154,
+        "C.post_forward_ms_per_token": 0.1323843841627584,
+        "C.post_forward_share": 0.006025431219089172,
+        "C.target_minus_candidate_share_pp": 6.706718319897098,
+        "D.acceptance_rate": 0.6210268948655256,
+        "D.effective_progress": 3.3425925925925926,
+        "D.candidate_ms_per_token": 9.292436107484038,
+        "D.candidate_share": 0.4547748006803654,
+        "D.target_preparation_ms_per_token": 0.2239330152835652,
+        "D.target_preparation_share": 0.010959353522949314,
+        "D.target_forward_ms_per_token": 10.799369706341434,
+        "D.target_forward_share": 0.5285246138759571,
+        "D.post_forward_ms_per_token": 0.11731087721175654,
+        "D.post_forward_share": 0.0057412319207282795,
+        "D.target_minus_candidate_share_pp": 7.374981319559165,
+        "KD_acceptance_gain_pp": 7.536987927532524,
+        "KD_after_graph_acceptance_gain_pp": 6.821790610148071,
+        "A_to_C_candidate_speedup": 2.3318492120114165,
+        "B_to_D_candidate_speedup": 2.2793992504587974,
+        "A_to_C_target_speedup": 1.0172633630957348,
+        "B_to_D_target_speedup": 1.0020530387240856
+      }
+    },
+    "humaneval": {
+      "prompts": 10,
+      "metrics": {
+        "pooled.A_latency": 26.7968446170799,
+        "pooled.B_latency": 25.69423115059686,
+        "pooled.C_latency": 17.062181721763057,
+        "pooled.D_latency": 16.451334513314862,
+        "pooled.KD_speedup": 1.0429128803279029,
+        "pooled.optimization_speedup": 1.570540336169327,
+        "pooled.optimization_after_KD_speedup": 1.5618326361184423,
+        "pooled.KD_after_optimization_speedup": 1.0371305566702693,
+        "pooled.combined_speedup": 1.628855373124406,
+        "pooled.combined_latency_reduction_percent": 38.60719518137209,
+        "pooled.optimization_saving_original": 9.734662895316841,
+        "pooled.optimization_saving_distilled": 9.242896637281998,
+        "pooled.additive_interaction_ms_per_token": -0.4917662580348434,
+        "pooled.multiplicative_interaction_ratio": 0.994455602412528,
+        "mean.A_latency": 32.65464088364858,
+        "mean.B_latency": 29.86236297236143,
+        "mean.C_latency": 21.455473624033555,
+        "mean.D_latency": 19.525029148853967,
+        "mean.KD_speedup": 1.0935049216926167,
+        "mean.optimization_speedup": 1.5219725024886037,
+        "mean.optimization_after_KD_speedup": 1.5294401224550398,
+        "mean.KD_after_optimization_speedup": 1.0988702480525052,
+        "mean.combined_speedup": 1.6724503013387442,
+        "mean.combined_latency_reduction_percent": 40.207490817542904,
+        "mean.optimization_saving_original": 11.199167259615027,
+        "mean.optimization_saving_distilled": 10.337333823507464,
+        "mean.additive_interaction_ms_per_token": -0.8618334361075632,
+        "mean.multiplicative_interaction_ratio": 1.00490654065972,
+        "A.acceptance_rate": 0.8165680473372781,
+        "A.effective_progress": 4.033333333333333,
+        "A.candidate_ms_per_token": 17.554679999978063,
+        "A.candidate_share": 0.6520337395747419,
+        "A.target_preparation_ms_per_token": 0.1758167573462067,
+        "A.target_preparation_share": 0.006530364425469184,
+        "A.target_forward_ms_per_token": 9.106195041737061,
+        "A.target_forward_share": 0.3382315374799318,
+        "A.post_forward_ms_per_token": 0.08627082466312895,
+        "A.post_forward_share": 0.00320435851985722,
+        "A.target_minus_candidate_share_pp": -31.380220209481006,
+        "B.acceptance_rate": 0.850609756097561,
+        "B.effective_progress": 4.172413793103448,
+        "B.candidate_ms_per_token": 16.815162473336834,
+        "B.candidate_share": 0.6537917087696581,
+        "B.target_preparation_ms_per_token": 0.1653453809499084,
+        "B.target_preparation_share": 0.00642880729340695,
+        "B.target_forward_ms_per_token": 8.659825099948572,
+        "B.target_forward_share": 0.3367033686840273,
+        "B.post_forward_ms_per_token": 0.0791159891912541,
+        "B.post_forward_share": 0.003076115252907653,
+        "B.target_minus_candidate_share_pp": -31.70883400856308,
+        "C.acceptance_rate": 0.8165680473372781,
+        "C.effective_progress": 4.033333333333333,
+        "C.candidate_ms_per_token": 7.763998585582956,
+        "C.candidate_share": 0.4559274070693358,
+        "C.target_preparation_ms_per_token": 0.18658706346052956,
+        "C.target_preparation_share": 0.010957003031171135,
+        "C.target_forward_ms_per_token": 8.99324568791385,
+        "C.target_forward_share": 0.5281128200154329,
+        "C.post_forward_ms_per_token": 0.0851922865385742,
+        "C.post_forward_share": 0.005002769884060151,
+        "C.target_minus_candidate_share_pp": 7.218541294609709,
+        "D.acceptance_rate": 0.850609756097561,
+        "D.effective_progress": 4.172413793103448,
+        "D.candidate_ms_per_token": 7.491982134276294,
+        "D.candidate_share": 0.4570671242470813,
+        "D.target_preparation_ms_per_token": 0.17770437470699693,
+        "D.target_preparation_share": 0.01084130021371157,
+        "D.target_forward_ms_per_token": 8.642795054818425,
+        "D.target_forward_share": 0.5272753472128168,
+        "D.post_forward_ms_per_token": 0.07894485221476157,
+        "D.post_forward_share": 0.004816228326390347,
+        "D.target_minus_candidate_share_pp": 7.020822296573548,
+        "KD_acceptance_gain_pp": 3.4041708760282896,
+        "KD_after_graph_acceptance_gain_pp": 3.4041708760282896,
+        "A_to_C_candidate_speedup": 2.2610359605906574,
+        "B_to_D_candidate_speedup": 2.244421058668359,
+        "A_to_C_target_speedup": 1.0125593537353266,
+        "B_to_D_target_speedup": 1.001970432599886
+      }
+    }
+  },
+  "prompt_wins": {
+    "KD_faster_than_A": 25,
+    "Graph_faster_than_A": 30,
+    "Combined_faster_than_A": 30,
+    "Combined_faster_than_Graph": 23,
+    "negative_additive_interaction": 24
+  },
+  "universal_exact_equivalence_established": false,
+  "additional_phase5_gpu_experiments_required": false,
+  "figure_visual_inspection_completed": false,
+  "next_phase": 6
+}
