@@ -738,3 +738,328 @@ checks remain outstanding.
 
 No model weights were loaded and no GPU inference
 was performed during this validation.
+
+
+---
+
+## E24: Multi-domain numerical correctness investigation
+
+### Evidence inventory
+
+Numerical correctness manifest:
+docs/numerical_correctness_manifest.json
+
+General evidence manifest:
+docs/evidence_manifest.json
+
+Primary inference protocol:
+configs/inference_protocol.yaml
+
+Protocol amendment revision:
+8164a12
+
+| Evidence | Description | Execution revision | Status |
+|---|---|---|---|
+| E24 | Original BF16 multi-domain pilot | 2069a4c | Collected; correctness mismatches |
+| E24b | BF16 repeatability | 2069a4c | Collected; mismatches reproduced |
+| E24c | First-divergence target-score diagnostic | e9dc44e | Collected |
+| E24c-repeat1 | Repeated score diagnostic | e9dc44e | Collected |
+| E24c-repeat2 | Repeated score diagnostic | e9dc44e | Collected |
+| E24d-1 | BF16 SDPA gamma-1 diagnostic | 98d7b57 | Collected |
+| E24d-2 | BF16 eager gamma-4 diagnostic | 98d7b57 | Collected |
+| E24e | FP16 SDPA gamma-4 diagnostic | d5e6058 | Collected |
+| E24e-repeat | FP16 cross-node repeatability | d5e6058 | Collected |
+
+### Experiment implementations
+
+- experiments/baseline/multidomain_pilot.py
+- experiments/baseline/diagnose_divergence.py
+- experiments/baseline/diagnose_configuration.py
+
+Evidence registration implementations:
+
+- scripts/build_numerical_correctness_manifest.py
+- scripts/build_evidence_manifest.py
+
+Historical implementation checksums are recorded
+separately from current runner checksums.
+
+### Experimental purpose
+
+Establish GPU memory feasibility for the selected
+multi-domain evaluation workload and investigate
+exact greedy output equivalence between target
+autoregressive decoding and speculative decoding.
+
+The investigation was extended after the original
+pilot revealed reproducible output divergence.
+
+### Diagnostic workload
+
+Nine prompts selected from the frozen benchmark.
+
+For each dataset, records were sorted by input-token
+length and source index.
+
+Zero-based ranks 0, 49 and 99 were selected.
+
+| Dataset | Source index | Input tokens |
+|---|---:|---:|
+| HumanEval | 23 | 39 |
+| HumanEval | 146 | 115 |
+| HumanEval | 129 | 392 |
+| GSM8K | 758 | 30 |
+| GSM8K | 451 | 61 |
+| GSM8K | 1209 | 167 |
+| CNN/DailyMail | 3753 | 185 |
+| CNN/DailyMail | 7574 | 868 |
+| CNN/DailyMail | 9196 | 2180 |
+
+Total input tokens: 4037.
+
+The frozen benchmark inventory was not modified.
+
+### Common experimental controls
+
+- NVIDIA A100-SXM4-40GB.
+- Batch size one.
+- Pinned original target and draft checkpoints.
+- Shared pinned target tokenizer.
+- Greedy decoding.
+- Seed 42.
+- Maximum new tokens: 64.
+- KV caching enabled.
+- Constant speculation schedule.
+- Both models resident during paired timing.
+- Alternating AR-first and SD-first execution order.
+- Separate untimed warm-up.
+- Exact generated-token comparison.
+
+### Numerical configuration results
+
+| Evidence | Precision | Attention | Gamma | Exact pairs | AR matches original BF16 AR | SD matches original BF16 AR |
+|---|---|---|---:|---:|---:|---:|
+| E24 | BF16 | SDPA | 4 | 4/9 | 9/9 | 4/9 |
+| E24b | BF16 | SDPA | 4 | 4/9 | 9/9 | 4/9 |
+| E24d-1 | BF16 | SDPA | 1 | 5/9 | 9/9 | 5/9 |
+| E24d-2 | BF16 | eager | 4 | 5/9 | 5/9 | 6/9 |
+| E24e | FP16 | SDPA | 4 | 9/9 | 6/9 | 6/9 |
+| E24e-repeat | FP16 | SDPA | 4 | 9/9 | 6/9 | 6/9 |
+
+Exact equivalence is defined relative to the
+autoregressive output under the same configuration.
+
+Cross-precision reference preservation is a
+separate measurement.
+
+### Prompt-level equivalence
+
+| Prompt | BF16 SDPA g4 | BF16 SDPA g1 | BF16 eager g4 | FP16 SDPA g4 |
+|---|---|---|---|---|
+| HumanEval/23 | No | Yes | No | Yes |
+| HumanEval/146 | Yes | Yes | Yes | Yes |
+| HumanEval/129 | No | No | No | Yes |
+| GSM8K/758 | No | No | No | Yes |
+| GSM8K/451 | Yes | Yes | Yes | Yes |
+| GSM8K/1209 | No | No | No | Yes |
+| CNN/DM 185 tokens | Yes | Yes | Yes | Yes |
+| CNN/DM 868 tokens | No | No | Yes | Yes |
+| CNN/DM 2180 tokens | Yes | Yes | Yes | Yes |
+
+### First-divergence measurements
+
+Zero-based generated-token positions.
+
+| Prompt | BF16 SDPA g4 | BF16 SDPA g1 | BF16 eager g4 |
+|---|---:|---:|---:|
+| HumanEval/23 | 6 | Match | 6 |
+| HumanEval/129 | 1 | 1 | 19 |
+| GSM8K/758 | 31 | 31 | 36 |
+| GSM8K/1209 | 2 | 3 | 2 |
+| CNN/DM 868 tokens | 27 | 27 | Match |
+
+Both original and repeated BF16 SDPA gamma-4
+executions reproduced all AR and SD token sequences.
+
+All five cross-method divergence positions reproduced.
+
+### E24c: Detailed target-score evidence
+
+Failing case: HumanEval/129.
+
+Passing control: HumanEval/146.
+
+Both methods reproduce historical outputs when
+raw logits and processed scores are collected.
+
+At generated-token index zero, both prompts exhibit
+zero maximum absolute target-logit discrepancy over
+128256 compared vocabulary entries.
+
+At generated-token index one:
+
+| Measurement | HumanEval/129 | HumanEval/146 |
+|---|---:|---:|
+| AR top-two margin | 0.0625 | 0.875 |
+| SD top-two margin | 0.0625 | 0.875 |
+| Maximum absolute logit difference | 0.125 | 0.1015625 |
+| Mean absolute logit difference | 0.016207197681 | 0.017628896981 |
+| Raw argmax agreement | No | Yes |
+| Processed argmax agreement | No | Yes |
+
+For HumanEval/129:
+
+| Token ID | AR logit | SD logit |
+|---|---:|---:|
+| 674 | 15.1250 | 15.0625 |
+| 308 | 15.0625 | 15.1250 |
+
+AR emitted token 674.
+
+SD emitted token 308.
+
+Both emitted tokens agree with their respective
+processed target-score argmax.
+
+The immediate divergence mechanism is a target-logit
+preference reversal.
+
+The underlying kernel-level computational cause
+has not been fully isolated.
+
+All three score-diagnostic artifacts contain
+identical recorded result summaries.
+
+The three executions overlapped within one GPU
+allocation and are not independent hardware replications.
+
+### FP16 repeatability
+
+Original FP16 execution:
+
+- Host: b-19-5.
+- Slurm job: 78413.
+- Exact equivalence: 9/9.
+
+Repeated FP16 execution:
+
+- Host: b-19-7.
+- Slurm job: 78444.
+- Exact equivalence: 9/9.
+
+All nine AR output sequences reproduced exactly.
+
+All nine SD output sequences reproduced exactly.
+
+All five original BF16 mismatches resolved.
+
+No new cross-method mismatches observed.
+
+Three FP16 AR outputs differ from their original
+BF16 AR outputs.
+
+### FP16 diagnostic performance
+
+| Prompt | Original speedup | Repeated speedup |
+|---|---:|---:|
+| HumanEval/23 | 1.214446 | 1.213037 |
+| HumanEval/146 | 1.495244 | 1.460722 |
+| HumanEval/129 | 0.711012 | 0.732491 |
+| GSM8K/758 | 1.113148 | 1.108812 |
+| GSM8K/451 | 1.011556 | 1.010175 |
+| GSM8K/1209 | 1.153546 | 1.152892 |
+| CNN/DM 185 tokens | 1.462978 | 1.448436 |
+| CNN/DM 868 tokens | 1.400590 | 1.407098 |
+| CNN/DM 2180 tokens | 1.379759 | 1.367884 |
+
+All FP16 paired timings preserve exact generated-token
+equivalence on the diagnostic workload.
+
+Eight prompts accelerated in both executions.
+
+HumanEval/129 exhibited a slowdown in both executions.
+
+These are diagnostic timings, not primary estimates
+of full-benchmark performance.
+
+### GPU memory feasibility
+
+| Configuration | Maximum peak allocated GiB |
+|---|---:|
+| BF16 SDPA gamma 4 | 17.846049 |
+| BF16 SDPA gamma 1 | 17.844159 |
+| BF16 eager gamma 4 | 19.136119 |
+| FP16 SDPA gamma 4 | 17.847214 |
+
+All completed paired experiments fit within the
+available A100 memory for the tested workload.
+
+### Evidence validation
+
+- Nine completed raw artifacts verified.
+- 73 historical source checksum comparisons passed.
+- 36 unique commit/source combinations verified.
+- Six completed paired-workload executions.
+- 108 paired diagnostic generations.
+- 12 score-collection diagnostic generations.
+- Both BF16 and FP16 repeatability checks passed.
+- Three score-diagnostic result summaries reproduced.
+- Nine E24 artifacts registered in the general manifest.
+- Total registered raw evidence artifacts: 19.
+- Cross-manifest provenance validation passed.
+
+The earlier interrupted E24 attempt is outside the
+completed-artifact inventory.
+
+### Methodological amendment
+
+Adopt FP16/SDPA for subsequent primary inference
+experiments under protocol version 2.
+
+Retain gamma 4 as the primary speculation length.
+
+Preserve original checkpoint identities, tokenizer,
+frozen prompts and historical BF16 evidence.
+
+Define the primary correctness reference as target
+autoregressive generation under FP16/SDPA.
+
+Do not pool historical BF16 timings with primary
+FP16 timing results.
+
+The numerical configuration was selected using
+nine frozen benchmark prompts.
+
+Report results separately for:
+
+- All 300 frozen prompts.
+- The nine numerical diagnostic prompts.
+- The remaining 291 previously unused prompts.
+
+Do not resample the benchmark based on correctness
+or performance.
+
+The new protocol must be explicitly consumed by
+subsequent primary inference runners.
+
+### Remaining limitations
+
+- Universal exact greedy equivalence is not established.
+- FP16 equivalence has been tested on nine unique prompts.
+- FP16 equivalence at other gamma values remains unverified.
+- Distilled and optimized inference remain unverified.
+- FP16 numerical-range behavior is not comprehensively tested.
+- Only one original failing prompt received detailed score analysis.
+- E24c retained score summaries rather than full logit vectors.
+- E24c recorded runner-only source checksums.
+- Attention and precision changes can alter target AR outputs.
+- Detailed component-level timing remains unmeasured.
+- The 64-token output limit is a controlled workload limit.
+- Full task-level quality evaluation has not been performed.
+
+### Derived scientific figures
+
+F16a-F16f are planned.
+
+Figure generation and validation will be registered
+separately after execution.

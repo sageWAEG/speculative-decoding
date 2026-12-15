@@ -121,6 +121,56 @@ ARTIFACTS.append({
     "runner_recovered_retrospectively": False,
 })
 
+NUMERICAL_MANIFEST = (
+    ROOT / "docs/numerical_correctness_manifest.json"
+)
+
+
+def load_numerical_entries():
+
+    if not NUMERICAL_MANIFEST.exists():
+
+        raise FileNotFoundError(
+            "Generate numerical correctness manifest first."
+        )
+
+    manifest = json.loads(
+        NUMERICAL_MANIFEST.read_text()
+    )
+
+    entries = []
+
+    for artifact in manifest["registered_artifacts"]:
+
+        path = ROOT / artifact["path"]
+
+        assert sha256(path) == artifact["sha256"]
+
+        entries.append({
+            "evidence_id": artifact["registration_id"],
+            "path": artifact["path"],
+            "runner": artifact["runner"],
+            "classification": artifact["classification"],
+
+            "runner_recovered_retrospectively": False,
+
+            "execution_runner_sha256":
+                artifact["execution_runner_sha256"],
+
+            "execution_git_commit":
+                artifact["execution_git_commit"],
+
+            "source_provenance_scope":
+                artifact["source_provenance_scope"],
+
+            "primary_performance_measurement": False,
+        })
+
+    assert len(entries) == 9
+
+    return entries
+
+
 PENDING_RUNNERS = []
 
 
@@ -136,7 +186,14 @@ def main():
 
     records = []
 
-    for entry in ARTIFACTS:
+    entries = ARTIFACTS + load_numerical_entries()
+
+    assert len({
+        entry["path"]
+        for entry in entries
+    }) == len(entries)
+
+    for entry in entries:
 
         artifact_path = ROOT / entry["path"]
 
@@ -225,7 +282,9 @@ def main():
             "Runner checksums describe current saved runners.",
             "Recovered runners were saved retrospectively.",
             "Missing historical provenance remains null.",
-            "This manifest covers initial validation evidence.",
+            "This manifest covers registered research evidence.",
+            "Historical and current runner checksums may differ.",
+            "E24 numerical diagnostics are not primary benchmark measurements.",
         ],
     }
 

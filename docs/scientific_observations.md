@@ -1356,3 +1356,578 @@ F15e: Selected workload composition.
 
 The figures describe input workloads,
 not inference latency or computational costs.
+
+
+---
+
+# 13. Multi-domain numerical correctness investigation
+
+Evidence: E24 through E24e-repeat.
+
+Numerical correctness manifest:
+docs/numerical_correctness_manifest.json
+
+Experiment registry:
+docs/experiment_registry.md
+
+Primary inference protocol:
+configs/inference_protocol.yaml
+
+## 13.1. Original BF16 multi-domain pilot
+
+### Observation O48: The selected diagnostic workload fits within GPU memory
+
+All nine paired trials completed on a single
+A100 40GB GPU.
+
+The longest diagnostic prompt contains 2180 input tokens.
+
+Both pretrained models remained resident.
+
+No out-of-memory errors occurred.
+
+This establishes memory feasibility for the observed
+pilot configuration, not every possible inference setup.
+
+### Observation O49: BF16 speculative decoding does not reproduce all target AR outputs
+
+Only four of nine BF16/SDPA/gamma-4 pairs
+exhibited exact generated-token equivalence.
+
+Five prompts exhibited different continuations.
+
+The original experiment completed with correctness
+mismatches and intentionally returned exit status 2.
+
+### Observation O50: Divergence occurs across multiple context-length regimes
+
+Observed failing input lengths:
+
+39, 392, 30, 167 and 868 tokens.
+
+Failures occur in all three tested domains.
+
+The longest selected prompt, containing 2180 input
+tokens, preserves exact equivalence.
+
+Long context alone does not explain observed divergence.
+
+### Observation O51: Unequal output lengths can distort speedup interpretation
+
+For HumanEval/129:
+
+- AR generated 12 tokens.
+- SD generated 64 tokens.
+- AR latency: approximately 36.851 ms/token.
+- SD latency: approximately 28.817 ms/token.
+
+The apparent per-token speedup is approximately 1.279x.
+
+The continuations differ and SD requires substantially
+more total generation time.
+
+This is not a correctness-preserving acceleration.
+
+### Observation O52: Matched BF16 pairs exhibit heterogeneous acceleration
+
+The four exactly matching pairs exhibit measured
+speedups ranging approximately from 1.017x to 1.547x.
+
+These are descriptive results for the matching cases.
+
+They must not be substituted for an unbiased estimate
+over the complete diagnostic workload.
+
+### Observation O53: Original paired peak allocation remains below 18 GiB
+
+Maximum observed allocated memory:
+17.846049 GiB.
+
+Maximum observed reserved memory:
+18.046875 GiB.
+
+Allocated memory and reserved memory are distinct.
+
+Both measurements include the resident target
+and draft models.
+
+## 13.2. BF16 repeatability
+
+### Observation O54: Autoregressive outputs reproduce across allocations
+
+All nine original BF16 AR token sequences reproduced
+exactly in the second execution.
+
+Slurm allocations: 78221 and 78388.
+
+Both executions used hostname b-19-11.
+
+### Observation O55: Speculative outputs reproduce across allocations
+
+All nine original BF16 SD token sequences reproduced
+exactly in the second execution.
+
+Within-method repeatability does not imply
+cross-method equivalence.
+
+### Observation O56: First-divergence positions are reproducible
+
+All five failing prompts retain their original
+first-divergence positions.
+
+HumanEval/23: 6.
+
+HumanEval/129: 1.
+
+GSM8K/758: 31.
+
+GSM8K/1209: 2.
+
+CNN/DM 868 tokens: 27.
+
+Positions use zero-based indexing.
+
+### Observation O57: Peak memory measurements reproduce
+
+Per-prompt peak allocated and reserved memory
+measurements reproduce to the recorded precision.
+
+The maximum allocated memory is 17.846049 GiB
+in both BF16 executions.
+
+### Observation O58: Performance ordering is stable despite timing variation
+
+All nine prompts retain their original acceleration
+or slowdown classification across the two BF16 runs.
+
+Timing values nevertheless vary.
+
+Mismatching pairs remain diagnostic performance
+measurements rather than correctness-preserving results.
+
+## 13.3. First-divergence target-score analysis
+
+### Observation O59: Score collection preserves historical outputs
+
+All three diagnostic executions reproduce the
+historical AR and SD output sequences.
+
+Two prompts and two methods were evaluated per execution.
+
+All 12 instrumented generation outputs reproduce.
+
+### Observation O60: Recorded numerical summaries are reproducible
+
+The three diagnostic result objects are exactly identical.
+
+Canonical result SHA256:
+
+648ce23bccfe4d8d4ddbca1911f150ba4940eeddd70fe239837e35387330367b
+
+This establishes reproducibility of recorded summaries.
+
+It does not establish cross-run bitwise equality of
+unrecorded full vocabulary vectors.
+
+### Observation O61: Initial target predictions agree exactly
+
+For HumanEval/129 and HumanEval/146, the first
+generated token is token 262 under both methods.
+
+Maximum absolute target-logit difference: zero.
+
+Compared finite vocabulary entries: 128256.
+
+This holds for the first generated token of
+both inspected prompts.
+
+### Observation O62: A raw target argmax reversal explains the diagnosed divergence
+
+At generated-token index one of HumanEval/129:
+
+- AR target argmax: token 674.
+- SD target argmax: token 308.
+
+Both methods emit their own processed target argmax.
+
+The preference reversal is present in the raw
+target logits before generation-score processing.
+
+### Observation O63: The competing logits differ by one BF16 representable step
+
+For HumanEval/129:
+
+AR scores for tokens 674 and 308:
+15.125 and 15.0625.
+
+SD scores for tokens 674 and 308:
+15.0625 and 15.125.
+
+The signed preference margin reverses
+from +0.0625 to -0.0625.
+
+At this magnitude, 0.0625 is one BF16
+representable spacing interval.
+
+This is consistent with reduced-precision sensitivity.
+
+It does not isolate the operation responsible.
+
+### Observation O64: Average logit discrepancy alone does not determine argmax stability
+
+Mean absolute logit differences at generated-token
+index one:
+
+- HumanEval/129: 0.016207197681.
+- HumanEval/146: 0.017628896981.
+
+The passing control has a larger mean discrepancy
+than the failing case.
+
+Nevertheless, its winning token remains stable.
+
+### Observation O65: Measured margins explain the different stability outcomes
+
+Let m be the unique AR winner's top-two logit margin.
+
+Let epsilon be the maximum absolute difference
+between AR and SD vocabulary logits.
+
+A sufficient argmax-preservation condition is:
+
+m > 2 * epsilon.
+
+HumanEval/129:
+
+m = 0.0625.
+
+2 * epsilon = 0.25.
+
+The sufficient condition is not satisfied.
+
+HumanEval/146:
+
+m = 0.875.
+
+2 * epsilon = 0.203125.
+
+The sufficient condition is satisfied.
+
+The condition is sufficient rather than necessary.
+
+## 13.4. Verification-length and attention sensitivity
+
+### Observation O66: Reducing speculation length improves observed equivalence
+
+Changing gamma from four to one under BF16/SDPA
+increases exact equivalence from 4/9 to 5/9.
+
+All nine original AR sequences are preserved.
+
+### Observation O67: Gamma one does not eliminate divergence
+
+HumanEval/23 changes from mismatching to matching.
+
+Four other mismatches remain.
+
+No originally matching prompt becomes mismatching.
+
+Gamma one does not necessarily reproduce ordinary
+single-token target execution.
+
+### Observation O68: Attention backend affects equivalence
+
+Changing BF16 attention from SDPA to eager
+at gamma four increases exact equivalence to 5/9.
+
+The resolved case is the 868-token CNN/DM prompt.
+
+### Observation O69: Autoregressive outputs depend on attention implementation
+
+Four of nine eager AR outputs differ from the
+original SDPA AR outputs.
+
+Model checkpoints and nominal precision remain unchanged.
+
+Numerical execution-path dependence is therefore
+not exclusive to speculative decoding.
+
+### Observation O70: Original-reference preservation differs from within-configuration equivalence
+
+Eager SD reproduces six original BF16/SDPA AR sequences.
+
+Eager SD reproduces only five corresponding eager AR sequences.
+
+These two correctness definitions must remain separate.
+
+### Observation O71: Three prompts remain divergent across tested BF16 configurations
+
+Persistently divergent prompts:
+
+- HumanEval/129.
+- GSM8K/758.
+- GSM8K/1209.
+
+Neither tested BF16 configuration change resolves them.
+
+### Observation O72: Eager attention increases observed peak allocation
+
+BF16 eager gamma-four maximum peak allocation:
+19.136119 GiB.
+
+Original BF16 SDPA gamma-four maximum:
+17.846049 GiB.
+
+Increase: approximately 1.290070 GiB.
+
+All tested configurations remain feasible for
+the observed pilot workload.
+
+### Observation O73: Neither gamma reduction nor backend substitution fully resolves the issue
+
+Both alternative BF16 configurations produce 5/9
+exactly matching pairs.
+
+They resolve different original failures.
+
+Neither provides complete diagnostic equivalence.
+
+## 13.5. FP16 precision sensitivity
+
+### Observation O74: FP16 achieves complete pilot equivalence
+
+FP16/SDPA/gamma-four produces exact AR/SD
+token-sequence equivalence on all nine prompts.
+
+### Observation O75: All five original BF16 mismatches resolve under FP16
+
+Every original failing diagnostic prompt
+exhibits within-configuration FP16 equivalence.
+
+This is empirical evidence of numerical-configuration
+sensitivity, not a universal correctness guarantee.
+
+### Observation O76: FP16 introduces no new pilot mismatches
+
+All four originally matching prompts remain
+exactly matching under FP16.
+
+### Observation O77: Changing precision changes some autoregressive references
+
+Six FP16 AR sequences match original BF16 AR sequences.
+
+Three differ:
+
+- HumanEval/23.
+- GSM8K/1209.
+- CNN/DM 868 tokens.
+
+The reference must therefore specify its
+numerical execution configuration.
+
+### Observation O78: FP16 resolves HumanEval/129 while preserving its original AR reference
+
+Both FP16 methods generate the same 12-token
+continuation as the original BF16 AR method.
+
+The original BF16 SD continuation contained 64 tokens.
+
+### Observation O79: Correctness-preserving speculative decoding can be slower
+
+HumanEval/129 FP16 timings:
+
+AR: 36.526738 ms/token.
+
+SD: 51.372921 ms/token.
+
+Speedup: 0.711012x.
+
+The two outputs are identical.
+
+The mechanism of this slowdown requires
+acceptance and component-level profiling.
+
+### Observation O80: Most FP16 diagnostic prompts exhibit speculative acceleration
+
+Eight of nine FP16 pairs exhibit speedup greater than one.
+
+All nine pairs preserve exact output equivalence.
+
+The selected workload is diagnostic rather than
+a random estimate of full-benchmark performance.
+
+### Observation O81: Improved equivalence requires essentially unchanged allocated memory
+
+Original BF16 maximum peak allocation:
+17.846049 GiB.
+
+FP16 maximum peak allocation:
+17.847214 GiB.
+
+Difference: approximately 0.001165 GiB.
+
+No meaningful increase in observed peak allocation
+is associated with the FP16 diagnostic configuration.
+
+## 13.6. FP16 cross-node repeatability
+
+### Observation O82: Complete FP16 equivalence reproduces on a second compute node
+
+Original host: b-19-5.
+
+Repeat host: b-19-7.
+
+Original Slurm allocation: 78413.
+
+Repeat Slurm allocation: 78444.
+
+Both executions exhibit 9/9 exact equivalence.
+
+### Observation O83: FP16 autoregressive outputs reproduce exactly
+
+All nine original FP16 AR token sequences
+reproduce under the second allocation.
+
+### Observation O84: FP16 speculative outputs reproduce exactly
+
+All nine original FP16 SD token sequences
+reproduce under the second allocation.
+
+### Observation O85: Cross-precision preservation reproduces
+
+The same six FP16 AR sequences match their
+original BF16 references in both executions.
+
+The other three remain different.
+
+### Observation O86: FP16 peak memory measurements reproduce
+
+Maximum peak allocated memory in both executions:
+
+17.847213745117188 GiB.
+
+Recorded per-prompt allocated memory values also reproduce.
+
+### Observation O87: Correctness-preserving speedup ordering reproduces
+
+Eight prompts accelerate in both FP16 executions.
+
+HumanEval/129 slows down in both.
+
+Its speedup changes from 0.711012x to 0.732491x.
+
+The same nine prompts are reused.
+
+These repetitions are not additional independent
+workload samples.
+
+## 13.7. Numerical correctness hypotheses
+
+H08: Numerical execution differences can change
+the target argmax during speculative verification.
+
+Status: directly supported for HumanEval/129.
+
+H08a: Reduced-precision arithmetic contributes
+to observed target-prediction divergence.
+
+Status: supported by FP16 configuration results
+and observed BF16-scale margins.
+
+The effect of precision cannot be completely separated
+from associated kernel and execution-path changes.
+
+H08b: Verification-block execution contributes
+to numerical output differences.
+
+Status: supported by gamma sensitivity.
+
+Exact operation-level cause remains unresolved.
+
+H08c: Attention backend affects target predictions.
+
+Status: supported by eager versus SDPA comparisons,
+including changes to ordinary AR outputs.
+
+H08d: Cache handling or deterministic execution-state
+effects contribute to observed divergence.
+
+Status: unresolved.
+
+The investigation does not establish an error
+in the speculative acceptance algorithm.
+
+The diagnosed immediate mechanism is a raw target
+argmax reversal with correct processed-argmax selection.
+
+Hypotheses H01-H07 retain their previously recorded
+status and limitations.
+
+## 13.8. Methodological decision
+
+Adopt protocol version 2 for primary inference.
+
+Primary inference precision: FP16.
+
+Primary attention implementation: SDPA.
+
+Primary gamma: 4.
+
+Primary correctness reference: FP16 target AR.
+
+Original target and draft checkpoints remain unchanged.
+
+All earlier BF16 experiments remain part of
+the historical research evidence.
+
+Do not pool BF16 and FP16 timing measurements
+in primary optimization-effect estimates.
+
+Training precision may differ from inference precision,
+provided the final comparison protocol is consistent.
+
+Nine frozen benchmark prompts contributed to
+numerical configuration selection.
+
+The remaining 291 prompts provide a previously unused
+evaluation subset for this configuration decision.
+
+Report both subsets separately and report the complete
+300-prompt workload.
+
+No prompt replacement or performance-based resampling
+is permitted.
+
+Exact equivalence remains an empirical measurement
+rather than an assumed property.
+
+## 13.9. Research questions generated by numerical evidence
+
+| Question | Required evidence | Research connection |
+|---|---|---|
+| Does FP16 equivalence generalize beyond the pilot? | Full frozen benchmark evaluation | Correctness |
+| Does FP16 equivalence hold at other gamma values? | Multi-gamma paired comparisons | RQ1 |
+| Why does short-output HumanEval/129 slow down? | Acceptance and stage timings | RQ1 |
+| Does draft distillation preserve FP16 target outputs? | Original/distilled correctness comparisons | RQ2 |
+| Does execution optimization alter target predictions? | Optimized versus reference correctness | RQ3 |
+| Does improved acceptance shift latency bottlenecks? | Before/after component profiling | RQ1/RQ2 |
+| Do the two optimization effects compound? | Controlled factorial evaluation | RQ4 |
+
+Further preliminary precision searches are not planned
+unless subsequent evidence identifies a specific blocker.
+
+## 13.10. Scientific figures
+
+Planned derived figures:
+
+- F16a: Original BF16 speedup and correctness.
+- F16b: Numerical configuration correctness matrix.
+- F16c: Measured target-logit preference reversal.
+- F16d: Argmax margins and numerical perturbation bounds.
+- F16e: FP16 repeatability and paired speedup.
+- F16f: Peak allocated memory across configurations.
+
+These figures are not yet registered as generated files.
+
+All plotted measurements must be derived from
+verified numerical investigation artifacts.
