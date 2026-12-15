@@ -1927,7 +1927,31 @@ Planned derived figures:
 - F16e: FP16 repeatability and paired speedup.
 - F16f: Peak allocated memory across configurations.
 
-These figures are not yet registered as generated files.
+All six figure families have been generated in
+PDF and PNG formats.
 
-All plotted measurements must be derived from
-verified numerical investigation artifacts.
+Plotting implementation:
+analysis/plot_numerical_correctness.py
+
+Derived artifact manifest:
+docs/numerical_correctness_derived_manifest.json
+
+A 54-row numerical summary CSV preserves the
+configuration-specific prompt measurements.
+
+All nine source artifact checksums and all 13 derived
+artifact checksums passed independent validation.
+
+Source-to-CSV numerical agreement, speedup
+recomputation and correctness counts passed.
+
+All derived files and their manifest were backed up.
+
+Visual inspection remains pending.
+
+These figures visualize previously registered
+observations O48-O87 and do not introduce additional
+scientific observations.
+
+The measurements remain preliminary diagnostic
+evidence rather than primary benchmark estimates.

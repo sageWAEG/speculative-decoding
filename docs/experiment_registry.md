@@ -1059,7 +1059,51 @@ subsequent primary inference runners.
 
 ### Derived scientific figures
 
-F16a-F16f are planned.
+Plotting implementation:
+analysis/plot_numerical_correctness.py
 
-Figure generation and validation will be registered
-separately after execution.
+Derived artifact manifest:
+docs/numerical_correctness_derived_manifest.json
+
+Generated figure families:
+
+| Figure | Description |
+|---|---|
+| F16a | Original BF16 speedup and output correctness |
+| F16b | Numerical configuration correctness matrix |
+| F16c | First-divergence target-logit preference reversal |
+| F16d | Argmax margin and numerical perturbation bound |
+| F16e | FP16 cross-node speedup repeatability |
+| F16f | Maximum peak allocated GPU memory |
+
+Generated outputs:
+
+- Six PDF figures.
+- Six PNG figures.
+- One numerical summary CSV with 54 rows.
+- One derived artifact manifest.
+
+Independent validation:
+
+- Nine raw source artifact checksums verified.
+- All 13 derived artifact checksums verified.
+- Six PDF format checks passed.
+- Six PNG integrity checks passed.
+- All 54 execution/prompt identities verified.
+- Source-to-CSV numerical agreement passed.
+- Independent speedup recomputation passed.
+- Configuration-specific correctness counts passed.
+
+All 13 derived files and the derived manifest were
+backed up outside scratch storage.
+
+Backup directory:
+~/research_backups/speculative-decoding/figures/numerical_correctness
+
+Visual inspection remains pending.
+
+The figures describe preliminary diagnostic evidence,
+not final held-out benchmark performance.
+
+The original numerical correctness manifest remains
+unchanged as the historical source for this analysis.

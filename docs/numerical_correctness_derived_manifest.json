@@ -1,0 +1,165 @@
+{
+  "manifest_version": 1,
+  "evidence_series": "E24",
+  "classification": "numerical_correctness_derived_analysis",
+  "generated_at_utc": "2026-12-15T00:06:49.157155+00:00",
+  "analysis_git_commit": "b576c20641b66b338d22326336ca671a75e0e22c",
+  "analysis_git_status": "?? analysis/plot_numerical_correctness.py",
+  "source_manifest": {
+    "path": "docs/numerical_correctness_manifest.json",
+    "bytes": 91747,
+    "sha256": "ce366b3afdc929ab0b05fb4aadb0e7122b8cd14606f9b2228864af55570f95db"
+  },
+  "plotting_implementation": {
+    "path": "analysis/plot_numerical_correctness.py",
+    "bytes": 21156,
+    "sha256": "b769b0cf4163c8d7dc8f74b19e3fed060ab20740d7960b93f2cb54dacd8fdcf7"
+  },
+  "source_artifacts": [
+    {
+      "registration_id": "E24",
+      "path": "results/baseline/multidomain_pilot_20261214_195744_185862.json",
+      "sha256": "7e2ab95e8abf42163633934e4dec1b81d481003063e5b1fd3a8a5d1c72a2978d"
+    },
+    {
+      "registration_id": "E24b",
+      "path": "results/baseline/multidomain_pilot_20261214_215402_752768.json",
+      "sha256": "5ace55a9ae1e38196ca088ee702dff99cb46906aeaf25009a7da1dad55e4cbac"
+    },
+    {
+      "registration_id": "E24c",
+      "path": "results/diagnostics/first_divergence_20261214_221240_755415.json",
+      "sha256": "6f15cb32b1bc1f7d8d59ad86330da3b091a2c77accc4ea19f3c3f6d3bf91901d"
+    },
+    {
+      "registration_id": "E24c-repeat1",
+      "path": "results/diagnostics/first_divergence_20261214_221252_392135.json",
+      "sha256": "831065d198716e0eacf8cd00e7bfed888a448b0519e2541a5a0c3285b7795103"
+    },
+    {
+      "registration_id": "E24c-repeat2",
+      "path": "results/diagnostics/first_divergence_20261214_221302_230936.json",
+      "sha256": "17f4ae7fee7deacae7800441f2e852c52b4818ceca3eb39cf3496c27c922b98f"
+    },
+    {
+      "registration_id": "E24d-1",
+      "path": "results/diagnostics/configuration_sdpa_gamma1_20261214_224126_870810.json",
+      "sha256": "31790f89dff029f5d10bba93f1d0a73a63e3e24c8345e57e4758ae70fabee10f"
+    },
+    {
+      "registration_id": "E24d-2",
+      "path": "results/diagnostics/configuration_eager_gamma4_20261214_224509_213416.json",
+      "sha256": "9e17dcb0354a4aed5bb5d2bda1277e0a3edc75ba96ea910c9e6e644481e8dd06"
+    },
+    {
+      "registration_id": "E24e",
+      "path": "results/diagnostics/configuration_fp16_sdpa_gamma4_20261214_231402_400683.json",
+      "sha256": "75cd4f4fe00f82d082d58f0cc56ed120e3e36b16474395c63ba0aeea529e9d1a"
+    },
+    {
+      "registration_id": "E24e-repeat",
+      "path": "results/diagnostics/configuration_fp16_sdpa_gamma4_20261214_232824_303276.json",
+      "sha256": "7f82a03c750e7def15f7d9d61ae8d7c174dbff8a9f9b61822deab3b411369b88"
+    }
+  ],
+  "software": {
+    "matplotlib": "3.10.1",
+    "numpy": "1.26.4"
+  },
+  "derived_artifacts": {
+    "pdf_figures": [
+      {
+        "path": "figures/numerical_correctness/F16a_bf16_speedup_correctness.pdf",
+        "bytes": 18121,
+        "sha256": "1787bae88df517bfccf8364517397327ea2a0a8dc3676be505feadb9e4a03ffc"
+      },
+      {
+        "path": "figures/numerical_correctness/F16b_configuration_correctness_matrix.pdf",
+        "bytes": 17710,
+        "sha256": "5eb41b5cf6fea230bac313d3fd00dbf7dece3d98989d81753fa9d9ce855c0536"
+      },
+      {
+        "path": "figures/numerical_correctness/F16c_target_logit_preference_reversal.pdf",
+        "bytes": 16777,
+        "sha256": "f810c4ea0b4dbca9f263eade249d0b7410785b517c488c277fec102b461f3b8f"
+      },
+      {
+        "path": "figures/numerical_correctness/F16d_argmax_stability_bound.pdf",
+        "bytes": 15740,
+        "sha256": "a2197069407f5678188d0dd63a35ea236320d1b3a5739c48d9496d99871fdc37"
+      },
+      {
+        "path": "figures/numerical_correctness/F16e_fp16_speedup_repeatability.pdf",
+        "bytes": 16375,
+        "sha256": "f32c38144de755d01f855ce26e06b9ca5080f5c182a9d7d46b9c64403d2539c1"
+      },
+      {
+        "path": "figures/numerical_correctness/F16f_configuration_peak_memory.pdf",
+        "bytes": 15910,
+        "sha256": "3b22bf8a80760726616071399a0a87bc0f706f40935e598911c70245479c327d"
+      }
+    ],
+    "png_figures": [
+      {
+        "path": "figures/numerical_correctness/F16a_bf16_speedup_correctness.png",
+        "bytes": 170359,
+        "sha256": "1fad08dcc780ebb5b87d9f0dfb43d96e77d30f33ea8c760856054406e5726595"
+      },
+      {
+        "path": "figures/numerical_correctness/F16b_configuration_correctness_matrix.png",
+        "bytes": 145677,
+        "sha256": "11e11310b1211d6ff70c172a9610ff596c44165f542e4ebebd3fb791f15abe70"
+      },
+      {
+        "path": "figures/numerical_correctness/F16c_target_logit_preference_reversal.png",
+        "bytes": 118516,
+        "sha256": "c0d30c2dea93c19b032623fdfa305686aa3b03069202592fd01a4e17cd1ca299"
+      },
+      {
+        "path": "figures/numerical_correctness/F16d_argmax_stability_bound.png",
+        "bytes": 85409,
+        "sha256": "750cb6e221ded31901b16a6ce9cd9b36897262ca7cff954e6ded776bece08826"
+      },
+      {
+        "path": "figures/numerical_correctness/F16e_fp16_speedup_repeatability.png",
+        "bytes": 154323,
+        "sha256": "63564343180c87a1fb307b825d732aa6a9594d3fa1b2485a78e18badd6ef856b"
+      },
+      {
+        "path": "figures/numerical_correctness/F16f_configuration_peak_memory.png",
+        "bytes": 104096,
+        "sha256": "7a984ef7ba2459520165f1fe730c4c175ef462e33cd0ebb03966490bedb7ea36"
+      }
+    ],
+    "summary_csv": [
+      {
+        "path": "figures/numerical_correctness/numerical_correctness_summary.csv",
+        "bytes": 10181,
+        "sha256": "ac983b612b27f9237198dfae36fe33eefac11419bfb11cddafdc4600293d3c55"
+      }
+    ]
+  },
+  "validation": {
+    "source_artifacts_verified": 9,
+    "figure_families": 6,
+    "pdf_files": 6,
+    "png_files": 6,
+    "csv_files": 1,
+    "csv_rows": 54,
+    "speedup_values_verified": 54,
+    "gpu_execution": false,
+    "model_weights_loaded": false,
+    "figure_visual_inspection_complete": false
+  },
+  "limitations": [
+    "Diagnostic figures reuse nine selected prompts.",
+    "Repeated runs are not independent workload samples.",
+    "BF16 and FP16 timings are not pooled.",
+    "Mismatching BF16 speedups are not correctness-preserving.",
+    "No confidence intervals are estimated from these diagnostic trials.",
+    "The stability condition is sufficient rather than necessary.",
+    "Peak allocated memory is not total device memory usage.",
+    "Visual inspection remains pending."
+  ],
+  "regeneration_command": "python analysis/plot_numerical_correctness.py"
+}
