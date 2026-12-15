@@ -1,0 +1,43 @@
+{
+  "phase": 4,
+  "status": "completed",
+  "completed_at_utc": "2026-12-15T21:17:37.374183+00:00",
+  "scientific_work_completed": true,
+  "additional_gpu_experiments_required": false,
+  "scientific_documentation_commit": "83984a8",
+  "selected_distilled_model": "B1",
+  "selection_policy": "post_hoc_parsimony",
+  "original_strict_selection_rule_satisfied": false,
+  "selected_model_path": "checkpoints/distillation/student_merged_fp16",
+  "selected_model_weights_sha256": "605c2248932857ad56f2d0cc7e6c6661b332622b74c5ef78be087ea3383dfa0b",
+  "scientific_evidence": {
+    "docs/final_draft_selection.json": "9f83abe3df12cf3abcfc77858383c2e50b17515bbeabfcf4c5ae5d598e2aa6bb",
+    "docs/distillation_manifest.json": "e2517ac8fe4c432682dbd3a27367264169862a3caacd9b4f4ab4f58597ca7643",
+    "docs/distillation_evidence_inventory.json": "d489b89f11279f46e5c49bcfe1665581fb36a68c2e0f243183b46e256c83fe6c"
+  },
+  "evidence_files": 1283,
+  "evidence_size_gib": 4.801743987947702,
+  "evaluation_generations": {
+    "E15": 360,
+    "E15b": 540,
+    "E15c": 750,
+    "total": 1650
+  },
+  "initial_backup": {
+    "path": "/home/xs701/research_backups/speculative-decoding/phase4_distillation_20261215_202432.tar.gz",
+    "previous_verification_passed": true
+  },
+  "supplemental_backup": {
+    "path": "/home/xs701/research_backups/speculative-decoding/phase4_final_selection_20261215_211639.tar.gz",
+    "bytes": 1264015,
+    "sha256": "fa93ad5fe81c96cfda1386d714c9e2f3274a677b4de0526b6220acda9e32efe3",
+    "integrity_verified": true
+  },
+  "figure_generation_completed": true,
+  "figure_visual_inspection_completed": false,
+  "figure_visual_inspection_deferred_to_phase7": true,
+  "hybrid_model_preserved": true,
+  "universal_exact_equivalence_established": false,
+  "next_phase": 5,
+  "next_step": "5.1 CUDA Graph feasibility"
+}
