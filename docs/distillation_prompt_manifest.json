@@ -1,0 +1,76 @@
+{
+  "experiment_id": "E13_prompt_preparation",
+  "timestamp_utc": "2026-12-15T06:25:35.418738+00:00",
+  "dataset_id": "Open-Orca/SlimOrca",
+  "dataset_revision": "ce9ed009ef3292bac33d3520afaf5ec804066120",
+  "dataset_fingerprint": "bc2468176b4aa80e",
+  "source_records": 517982,
+  "source_metadata_sha256": "73ffaa169db17d75e5a668474493821c58547cfb839870aef728d29cebaeaad5",
+  "runner_sha256": "6b536aa46b4be99d20c76c725e8709c7b75bee017393aea812f4ddfdc6d2ae4d",
+  "evaluation_manifest_sha256": "edbfbe53847840d672824fbea211c56c0881461a5a5dad505c516ed87cd5ce9d",
+  "seed": 42,
+  "minimum_prompt_tokens": 8,
+  "maximum_prompt_tokens": 512,
+  "unique_selected_prompts": 20000,
+  "selection_method": "seeded_random_traversal_first_eligible",
+  "filter_counts": {
+    "scanned": 22462,
+    "selected": 20000,
+    "too_long": 2415,
+    "duplicate": 47
+  },
+  "evaluation_prompts_screened": 300,
+  "overlap_shingle_words": 12,
+  "existing_gpt_responses_used": false,
+  "pilot_is_training_subset": true,
+  "model_weights_loaded": false,
+  "gpu_execution": false,
+  "files": {
+    "train": {
+      "path": "data/train/distillation_train.jsonl",
+      "records": 10000,
+      "bytes": 22641130,
+      "sha256": "a8351217b5d2bc4696c8a6ad191b2f79b51fe04472be41450df31c1950cedbc3",
+      "minimum_input_tokens": 17,
+      "maximum_input_tokens": 512,
+      "mean_input_tokens": 176.3999,
+      "total_input_tokens": 1763999
+    },
+    "validation": {
+      "path": "data/train/distillation_validation.jsonl",
+      "records": 500,
+      "bytes": 1145578,
+      "sha256": "cea6110d1b1108ffa4df4de189e11d87156dd98f35969613522121f1d8e8de7d",
+      "minimum_input_tokens": 37,
+      "maximum_input_tokens": 509,
+      "mean_input_tokens": 178.462,
+      "total_input_tokens": 89231
+    },
+    "reserve": {
+      "path": "data/train/distillation_reserve.jsonl",
+      "records": 9500,
+      "bytes": 21209159,
+      "sha256": "df6633bb7a9dc38d95e379d9f326ed6d04444ff0235c3e839ef5e55f4a80a81e",
+      "minimum_input_tokens": 18,
+      "maximum_input_tokens": 512,
+      "mean_input_tokens": 173.42557894736842,
+      "total_input_tokens": 1647543
+    },
+    "pilot": {
+      "path": "data/train/teacher_pilot.jsonl",
+      "records": 100,
+      "bytes": 214631,
+      "sha256": "991343d2da597ee2bcb798e38438ba34d7fe783a190ae44c42898d2be7f30dcd",
+      "minimum_input_tokens": 37,
+      "maximum_input_tokens": 512,
+      "mean_input_tokens": 165.34,
+      "total_input_tokens": 16534
+    }
+  },
+  "limitations": [
+    "Single-turn conversations only.",
+    "Lexical overlap screening is not semantic deduplication.",
+    "Original model pretraining contamination is unknown.",
+    "Filter counts describe scanned records only."
+  ]
+}

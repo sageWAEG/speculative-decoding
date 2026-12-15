@@ -1,0 +1,10 @@
+{
+  "dataset_id": "Open-Orca/SlimOrca",
+  "revision": "ce9ed009ef3292bac33d3520afaf5ec804066120",
+  "split": "train",
+  "records": 517982,
+  "columns": [
+    "conversations"
+  ],
+  "fingerprint": "bc2468176b4aa80e"
+}
