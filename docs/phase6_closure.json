@@ -1,0 +1,25 @@
+{
+  "phase": 6,
+  "status": "completed",
+  "completed_at_utc": "2026-12-16T06:36:31.471877+00:00",
+  "scientific_documentation_commit": "f97b63a2469f5e3c64d09ed11ed624ce5fa15af5",
+  "manifest_sha256": "e799248b2f7a7c83bd97bee597183762e301f6f7f5d0962b8c80302938b7a8ab",
+  "inventory_sha256": "d92c2ad406475690d8a203b68b93d4f8bcb53b0a728a66e458caca64d783152b",
+  "evidence_files": 124,
+  "evidence_bytes": 564057968,
+  "planned_greedy_gpu_experiments_completed": true,
+  "phase6_generations": 14400,
+  "scientific_analysis_completed": true,
+  "cost_model_dataset_completed": true,
+  "predictive_model_evaluation_completed": false,
+  "figure_visual_inspection_completed": false,
+  "figure_visual_inspection_deferred_to_phase7": true,
+  "backup": {
+    "path": "/home/xs701/research_backups/speculative-decoding/phase6_factorial_20261216_063503.tar.gz",
+    "bytes": 90635141,
+    "sha256": "a7e57c0549d26a7e10a656a2389e7aac3b1b3d2f85022a80591695a82ffd58b8",
+    "integrity_verified": true
+  },
+  "next_phase": 7,
+  "next_step": "Predictive cost-and-progress mathematical model"
+}
