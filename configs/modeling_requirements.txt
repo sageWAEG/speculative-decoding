@@ -1,0 +1,2 @@
+# Additional CPU modeling dependency used in Phase 7.
+scikit-learn==1.6.1
