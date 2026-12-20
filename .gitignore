@@ -25,7 +25,7 @@ cache/
 # Runtime outputs
 logs/
 results/
-figures/
+/figures/
 wandb/
 slurm-*.out
 
@@ -38,3 +38,15 @@ slurm-*.out
 .vscode/
 .idea/
 .DS_Store
+
+# LaTeX build artifacts
+/report/*.aux
+/report/*.bbl
+/report/*.blg
+/report/*.log
+/report/*.out
+/report/*.toc
+/report/*.fls
+/report/*.fdb_latexmk
+/report/*.synctex.gz
+/report/*.tar.gz
