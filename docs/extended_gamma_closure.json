@@ -1,0 +1,21 @@
+{
+  "experiment_id": "E21b",
+  "status": "completed",
+  "closed_at_utc": "2026-12-20T02:24:51.287453+00:00",
+  "supplemental_experiment": true,
+  "documentation_commit": "6dbf4d4731ffc92c35ea541ef0d3ff573d152325",
+  "completed_generations": 2160,
+  "completed_blocks": 24,
+  "unique_prompts": 90,
+  "common_correct_prompts": 88,
+  "evidence_files": 37,
+  "bootstrap_replicates": 10000,
+  "manifest_sha256": "5cf13781171ec312f79e45dff7e8404b7dbdeef2857dd3fa0696bcc781e46b82",
+  "backup_path": "/home/xs701/research_backups/speculative-decoding/e21b_extended_gamma_20261219_212414.tar.gz",
+  "backup_sha256": "04b0b790d3c7d7402a202b856818461405208f107f1d0c6237689b0d3f497977",
+  "backup_integrity": "PASS",
+  "original_phase6_closure_sha256": "a063a79d4b8ca46d2273c96ea1070ba3eafc1d209af0da123519b4e5017f241f",
+  "primary_finding": "No statistically supported pooled-latency improvement beyond gamma 8 was observed in either optimized configuration; gamma 16 produced deterioration.",
+  "global_optimum_established": false,
+  "adaptive_policy_validated_by_supplemental_experiment": false
+}
