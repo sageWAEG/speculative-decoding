@@ -1,0 +1,152 @@
+{
+  "phase": 7,
+  "status": "completed",
+  "scope": "Empirical cost-and-progress modeling",
+  "modeling_gammas": [
+    1,
+    2,
+    4,
+    6,
+    8
+  ],
+  "conditions": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "unique_prompts": 90,
+  "request_records": 5400,
+  "iteration_records": 79086,
+  "prediction_rows": 10800,
+  "cross_validation_folds": 5,
+  "selection_records": 11520,
+  "common_correct_prompts": 87,
+  "model_retrained_on_extended_gamma_grid": false,
+  "adaptive_speedup_established": false,
+  "expected_artifact_checksums": {
+    "results/factorial/analysis/cost_model_dataset.json": "527eef1920cf1f457559aef0ce9f468d7ebe1f01fb28c00b96ed44e3e5c46042",
+    "results/modeling/model_fitting_summary.json": "37d8080bc1cd61e30d7a2f5c69fa085df4d6b3629443d71002424a902a83960e",
+    "results/modeling/model_evaluation_summary.json": "364c8bdb9deb9fad3efb28334c489d62189233aae9548a471314e5472bcfa495",
+    "figures/modeling/F20_model_prediction_error.pdf": "43fb8c14aeb9beff76fcd356880c31ab10667d4bbf216be9151ba6673a1bdd66",
+    "figures/modeling/F20_model_prediction_error.png": "9673aa72b578af685e2c582f0cacadc17f9857cc7ebf99b4fc7fc2388bed8551",
+    "figures/modeling/F21_held_out_gamma_policy.pdf": "bbaaef87f28bcdefd3eb8f94cb3a475e334bdf57b41db828af24b9aa838cc9b4",
+    "figures/modeling/F21_held_out_gamma_policy.png": "2a8ce7844177435e2bada951da6a540f9a19ee247fec4b343c66ffeff97f67eb",
+    "figures/modeling/F22_output_length_error.pdf": "7cb81b24a5d13ef017536eb620969cca6d68222ecc4012cbf278a73c21af0a65",
+    "figures/modeling/F22_output_length_error.png": "cb2e412765c841aed64af474763dd587b55d5d7065a6ddd7aa29d5d8b898d4ca"
+  },
+  "evidence_files": {
+    "analysis/build_cost_model_dataset.py": {
+      "bytes": 21813,
+      "sha256": "7798b18c151d1fa88b897bfc23dcc4267a8549171b11cf4a87bfbb0d77e9b6e7"
+    },
+    "analysis/evaluate_gamma_policy.py": {
+      "bytes": 24887,
+      "sha256": "c098a163f5c7a7de9caa7764fea6cfdae11d092c22055a7f602b07ae4304e92a"
+    },
+    "analysis/fit_cost_progress_model.py": {
+      "bytes": 22732,
+      "sha256": "167ebe564f9ebaf4cecba54e1dc6c61a17efda1b34f0496074e8cb5f0a0cc3a3"
+    },
+    "configs/modeling_requirements.txt": {
+      "bytes": 74,
+      "sha256": "da6c6e90768e97b29b20325af82f5f748f373389c92079f5abdf4f8e72879845"
+    },
+    "docs/modeling_analysis.md": {
+      "bytes": 6127,
+      "sha256": "8e86398324ce1a688391fa36a4f1db430f98b6bc6c71e4629657c154e8dc54f3"
+    },
+    "docs/phase6_closure.json": {
+      "bytes": 1077,
+      "sha256": "a063a79d4b8ca46d2273c96ea1070ba3eafc1d209af0da123519b4e5017f241f"
+    },
+    "docs/predictive_latency_model.md": {
+      "bytes": 4934,
+      "sha256": "0d97cbb1f3aeee9a6a226b80dfd672ada0a63bec7f5edbbbad500cb0d3c24da3"
+    },
+    "figures/modeling/F20_model_prediction_error.pdf": {
+      "bytes": 15393,
+      "sha256": "43fb8c14aeb9beff76fcd356880c31ab10667d4bbf216be9151ba6673a1bdd66"
+    },
+    "figures/modeling/F20_model_prediction_error.png": {
+      "bytes": 136508,
+      "sha256": "9673aa72b578af685e2c582f0cacadc17f9857cc7ebf99b4fc7fc2388bed8551"
+    },
+    "figures/modeling/F21_held_out_gamma_policy.pdf": {
+      "bytes": 16121,
+      "sha256": "bbaaef87f28bcdefd3eb8f94cb3a475e334bdf57b41db828af24b9aa838cc9b4"
+    },
+    "figures/modeling/F21_held_out_gamma_policy.png": {
+      "bytes": 163541,
+      "sha256": "2a8ce7844177435e2bada951da6a540f9a19ee247fec4b343c66ffeff97f67eb"
+    },
+    "figures/modeling/F22_output_length_error.pdf": {
+      "bytes": 14890,
+      "sha256": "7cb81b24a5d13ef017536eb620969cca6d68222ecc4012cbf278a73c21af0a65"
+    },
+    "figures/modeling/F22_output_length_error.png": {
+      "bytes": 67502,
+      "sha256": "cb2e412765c841aed64af474763dd587b55d5d7065a6ddd7aa29d5d8b898d4ca"
+    },
+    "logs/modeling/model_evaluation.log": {
+      "bytes": 21484,
+      "sha256": "3c2b5470b1143b5c4df7dddab9c95f15ac23f15e5a6d277c8836a4f4a1aa9a6a"
+    },
+    "logs/modeling/model_fitting.log": {
+      "bytes": 5003,
+      "sha256": "1baaeb14232228a3fd830bc39a6f045fe09de6849262d62057607f5f40aff779"
+    },
+    "results/factorial/analysis/cost_model_dataset.json": {
+      "bytes": 25420,
+      "sha256": "527eef1920cf1f457559aef0ce9f468d7ebe1f01fb28c00b96ed44e3e5c46042"
+    },
+    "results/factorial/analysis/e21_iteration_costs.csv": {
+      "bytes": 33901984,
+      "sha256": "9db632ba8083acda3d0018f71609ac58e674829c9e26783a8c77851c9c3eef1b"
+    },
+    "results/factorial/analysis/e21_prefix_survival.csv": {
+      "bytes": 40357,
+      "sha256": "18ba3a16b1df4f430cadfa5e501250f64610cf9942acd0bc228a9bdcacd6e2c1"
+    },
+    "results/factorial/analysis/e21_request_costs.csv": {
+      "bytes": 3954418,
+      "sha256": "de1de195f883bcec9071f063becd8fe7bd5d1b7de2b238b983dcd7c536218f19"
+    },
+    "results/modeling/descriptive_full_fit.json": {
+      "bytes": 79704,
+      "sha256": "27d30030f4692f87f02974b40d3084fe41166b6e88ddfb09df27f16fb3f0406f"
+    },
+    "results/modeling/fitted_fold_parameters.json": {
+      "bytes": 998998,
+      "sha256": "8247ed5895a14be49d204c275647fa418f87ef3eade1db407f6e5a58b981ef75"
+    },
+    "results/modeling/held_out_policy_selections.csv": {
+      "bytes": 1974539,
+      "sha256": "22cf16063f89c49f62a3e1dc64a7536696d90fe8164ef9233e698044f9144ddc"
+    },
+    "results/modeling/held_out_policy_summary.csv": {
+      "bytes": 70183,
+      "sha256": "804fdfec48f3177115546bad5f48cb739038e5ee52d4e4a14c447328f484120f"
+    },
+    "results/modeling/model_evaluation_summary.json": {
+      "bytes": 312633,
+      "sha256": "364c8bdb9deb9fad3efb28334c489d62189233aae9548a471314e5472bcfa495"
+    },
+    "results/modeling/model_fitting_summary.json": {
+      "bytes": 5466,
+      "sha256": "37d8080bc1cd61e30d7a2f5c69fa085df4d6b3629443d71002424a902a83960e"
+    },
+    "results/modeling/out_of_fold_predictions.csv": {
+      "bytes": 10957442,
+      "sha256": "8420c437168b9e5cc24fa19eebac2fb63ba1f636cb4e9c0d3fe7572c07db383b"
+    },
+    "results/modeling/prediction_errors.csv": {
+      "bytes": 21073,
+      "sha256": "a340f01a2a9d22208aa756e5daf0af59a1f564d69ed8716f506fb3cdeddecea5"
+    },
+    "results/modeling/prompt_fold_assignments.csv": {
+      "bytes": 2858,
+      "sha256": "26c3b1e7d9f2eef35db1330dabbe478fe911c458149413c80e8a5ba789797f6f"
+    }
+  }
+}

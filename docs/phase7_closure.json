@@ -1,0 +1,27 @@
+{
+  "phase": 7,
+  "status": "completed",
+  "closed_at_utc": "2026-12-20T02:47:30.406050+00:00",
+  "modeling_documentation_commit": "da79d40",
+  "repository_commit_at_closure": "605d34f278376a70b4883f714a125577b63379cd",
+  "model_fitting_completed": true,
+  "policy_evaluation_completed": true,
+  "modeling_gammas": [
+    1,
+    2,
+    4,
+    6,
+    8
+  ],
+  "unique_prompts": 90,
+  "common_correct_prompts": 87,
+  "manifest_sha256": "c9a6e7dcacfeb36ca529d427171836e85e04462f7054d336d192a62fa4e398af",
+  "evidence_files": 28,
+  "backup_path": "/home/xs701/research_backups/speculative-decoding/phase7_modeling_20261219_214723.tar.gz",
+  "backup_sha256": "3e0c1a2a3e19707917a64f3f09fe160cc0bf35fffdc75125e3f7ccf35e7d9fa2",
+  "backup_integrity": "PASS",
+  "figure_files_verified": true,
+  "figure_visual_inspection_completed_by_this_step": false,
+  "adaptive_speedup_established": false,
+  "additional_gpu_experiments_required": false
+}
